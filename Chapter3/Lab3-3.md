@@ -33,9 +33,9 @@ student@lfs458-node-1a0a:~$ kubectl describe node | grep -i taint
 Taints: node-role.kubernetes.io/master:NoSchedule  
 Taints: <none>  
 ```
-student@lfs458-node-1a0a:~$ kubectl taint nodes --all node-role.kubernetes.io/masternode/
+student@lfs458-node-1a0a:~$ kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
-lfs458-node-1a0a untainted  
+node/lfs458-node-1a0a untainted  
 error: taint "node-role.kubernetes.io/master:" not found  
 
 4. これでマスタノードはあらゆるPod を実行できるようになったはずですが、見慣れないTaint がまだあるかもしれません。これはKubernetes 1.12.0 で導入された機能で、新しく追加したノードに自動的に追加するTaint です。その後のバージョンで再表示されるようになりました。確認し、Taint が存在していたら、削除します。スケジューラが残りのPod を再デプロイするまで1～2 分かかります。
@@ -45,9 +45,9 @@ student@lfs458-node-1a0a:~$ kubectl describe node | grep -i taint
 Taints: node.kubernetes.io/not-ready:NoSchedule  
 Taints: <none>  
 ```
-student@lfs458-node-1a0a:~$ kubectl taint nodes --all node.kubernetes.io/not-
+student@lfs458-node-1a0a:~$ kubectl taint nodes --all node.kubernetes.io/not-ready-
 ```
-readynode/lfs58-node-1a0a untainted  
+node/lfs58-node-1a0a untainted  
 error: taint "node.kubernetes.io/not-ready:" not found  
 
 5. DNS とCalico の使用準備が完了しているかどうかを確認します。すべてのステータスがRunning となっているはずです。Pending からの移行には1～2 分かかる場合もあります。  
