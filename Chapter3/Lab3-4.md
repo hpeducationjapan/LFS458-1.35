@@ -163,7 +163,6 @@ student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 <html>  
 <head>  
 <title>Welcome to nginx!</title>  
-< style>
 < 省略>
 ```
 student@lfs458-node-1a0a:~$ curl 192.168.1.5:80
@@ -228,8 +227,6 @@ student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 <html>  
 <head>  
 <title>Welcome to nginx!</title>  
-< style>    
-body  
-< 省略>  
+<省略>  
 
 以上  
