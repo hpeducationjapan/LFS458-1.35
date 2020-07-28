@@ -134,15 +134,9 @@ root@lfs459-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.ya
 10. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。ファイル内には多くの設定があります。少し時間を取り、ファイル全体を確認しましょう。CALICO_IPV4POOL_CIDR は、その値がいかなるものでも、次のステップで実行するkubeadm init に与える値と一致しなければいけません。
 ```
 root@lfs458-node-1a0a:~# less calico.yaml
-calico.yaml
-1 ....
-2 # The default IPv4 pool to create on startup if none exists. Pod IPs will be
-3 # chosen from this range. Changing this value after installation will have
-4 # no effect. This should fall within `--cluster-cidr`.
-5 - name: CALICO_IPV4POOL_CIDR
-6 value: "192.168.0.0/16"
-7 ....
 ```
+![chap3-1](/uploads/ed573a04d02100cb39eb2e069dfaa64e/chap3-1.png)
+
 11. マスタサーバのプライマリインターフェイスのIP アドレスを探します。次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。
 ```
 root@lfs458-node-1a0a:~# ip addr show
