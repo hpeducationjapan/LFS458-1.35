@@ -163,19 +163,20 @@ student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 <html>  
 <head>  
 <title>Welcome to nginx!</title>  
-<style>  
-< 省略>  
+< style>
+< 省略>
 ```
-student@lfs458-node-1a0a:~$ curl 192.168.1.5:80student@lfs458-node-1a0a:
+student@lfs458-node-1a0a:~$ curl 192.168.1.5:80
 ```
-
 21. Deployment を1 つのウェブサーバから3 つのウェブサーバにスケールアップしましょう。
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment nginx
 ```
 NAME READY UP-TO-DATE AVAILABLE AGE  
 nginx 1/1 1 1 12m  
-student@lfs458-node-1a0a:~$ kubectl scale deployment nginx --replicas=3  
+```
+student@lfs458-node-1a0a:~$ kubectl scale deployment nginx --replicas=3
+```
 deployment.apps/nginx scaled  
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment nginx
@@ -227,8 +228,8 @@ student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 <html>  
 <head>  
 <title>Welcome to nginx!</title>  
-<style>  
+< style>    
 body  
 < 省略>  
-
-以上
+  
+以上  
