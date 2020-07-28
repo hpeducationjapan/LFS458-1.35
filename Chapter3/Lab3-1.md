@@ -159,14 +159,9 @@ root@lfs458-node-1a0a:~# vim /etc/hosts
 13. クラスタ用の設定ファイルを作成しましょう。多くのオプションが含まれていますが、設定するのはコントロールプレーンのエンドポイント、デプロイするソフトウェアのバージョン、podSubnet の値のみです。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなくノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。
 ```
 root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
-kubeadm-config.yaml
-1 apiVersion: kubeadm.k8s.io/v1beta2
-2 kind: ClusterConfiguration
-3 kubernetesVersion: 1.17.1 #<-- 最新の安定版
-4 controlPlaneEndpoint: "k8smaster:6443" #<-- IP アドレスではなくノードのエイリアス名
-5 networking:
-6 podSubnet: 192.168.0.0/16 #<-- Calico 設定ファイルのIP アドレスの範囲
 ```
+![chap3-2](/uploads/2e7c358cef78428eb989e806179c40fc/chap3-2.png)
+
 14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。Kubernetes のバージョンによっては出力が異なっているかもしれ
 ません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。こ
 の情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネ
