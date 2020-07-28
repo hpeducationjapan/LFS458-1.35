@@ -31,9 +31,10 @@ root@lfs458-worker:~# apt-mark hold kubeadm kubelet kubectl
 2. master サーバのIP アドレスを見つけます。インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。
 ```
 student@lfs458-node-1a0a:~$ ip addr show ens4 | grep inet
-inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4
-inet6 fe80::4001:aff:fe8e:2/64 scope link
 ```
+inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
+inet6 fe80::4001:aff:fe8e:2/64 scope link  
+
 3. 現時点では、join コマンドをマスタノードからコピー＆ペーストしましょう。このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。
 ```
 student@lfs458-node-1a0a:~$ sudo kubeadm token list
