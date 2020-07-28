@@ -159,11 +159,11 @@ listening on tunl0, link-type EN10MB (Ethernet), capture size...
 ```
 student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 ```
-<!DOCTYPE html>  
-<html>  
-<head>  
-<title>Welcome to nginx!</title>  
-< 省略>
+\<\!DOCTYPE html\>  
+\<html\>  
+\<head\>  
+\<title\>Welcome to nginx\!\<\/title\>  
+\<省略\>
 ```
 student@lfs458-node-1a0a:~$ curl 192.168.1.5:80
 ```
@@ -223,10 +223,10 @@ nginx 192.168.0.3:80,192.168.1.6:80,192.168.1.7:80 12m
 ```
 student@lfs458-node-1a0a:~$ curl 10.100.61.122:80
 ```
-<!DOCTYPE html>  
-<html>  
-<head>  
-<title>Welcome to nginx!</title>  
-<省略>  
+\<\!DOCTYPE html\>  
+\<html\>  
+\<head\>  
+\<title\>Welcome to nginx\!\<\/\title\>  
+\<省略\>  
 
 以上  
