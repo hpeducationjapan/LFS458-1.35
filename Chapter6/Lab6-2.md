@@ -1,31 +1,34 @@
-課題6.2: プロキシを利用する
-API を利用するもう1 つの方法はプロキシを利用する方法です。プロキシはノードから起動することも、Pod 内からサイドカーを利用
-して起動することもできます。次の手順では、ループバックアドレスで待ち受けするプロキシを起動します。curl を利用してAPI サーバ
-にアクセスします。curl リクエストがプロキシ経由で成功し、クラスタ外からは成功しない場合、原因はAPI 処理部分ではなく、認証と
-認可の段階にあるかもしれません。
-1. まず、プロキシを起動しましょう。デフォルトでフォアグラウンドで起動するようになっています。利用できるオプションは複数あり
-ます。まずは、help の出力内容を確認します。
+# 課題6.2: プロキシを利用する
+
+API を利用するもう1 つの方法はプロキシを利用する方法です。プロキシはノードから起動することも、Pod 内からサイドカーを利用して起動することもできます。次の手順では、ループバックアドレスで待ち受けするプロキシを起動します。curl を利用してAPI サーバにアクセスします。curl リクエストがプロキシ経由で成功し、クラスタ外からは成功しない場合、原因はAPI 処理部分ではなく、認証と認可の段階にあるかもしれません。  
+
+**1. まず、プロキシを起動しましょう。デフォルトでフォアグラウンドで起動するようになっています。利用できるオプションは複数あります。まずは、help の出力内容を確認します。**
+```
 student@lfs458-node-1a0a:~$ kubectl proxy -h
-Creates a proxy server or application-level gateway between localhost
-and the Kubernetes API Server. It also allows serving static content
-over specified HTTP path. All incoming data enters through one port
-and gets forwarded to the remote kubernetes API Server port, except
-for the path matching the static content path.
-Examples:
+```
+Creates a proxy server or application-level gateway between localhost  
+and the Kubernetes API Server. It also allows serving static content  
+over specified HTTP path. All incoming data enters through one port  
+and gets forwarded to the remote kubernetes API Server port, except  
+for the path matching the static content path.  
+Examples:  
 # To proxy all of the kubernetes api and nothing else, use:
 $ kubectl proxy --api-prefix=/
 < 省略>
-2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可
-能性があります。
+
+**2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可能性があります。**
+
 student@lfs458-node-1a0a:~$ kubectl proxy --api-prefix=/ &
 [1] 22500
 Starting to serve on 127.0.0.1:8001
-3. プロキシコマンド実行時に表示されたIP アドレスとポート番号を指定して、curl コマンドを実行します。出力内容はプロキシを
-通さない場合と同じになるはずです。ただし、見た目は多少異なっているかもしれません。
+
+**3. プロキシコマンド実行時に表示されたIP アドレスとポート番号を指定して、curl コマンドを実行します。出力内容はプロキシを通さない場合と同じになるはずです。ただし、見た目は多少異なっているかもしれません。**
+
 student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/
 < 省略>
-4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、
-今回はプロキシが代わりにリクエストをしているため成功するはずです。
+
+**4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
+
 student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 {
 "kind": "NamespaceList",
@@ -78,8 +81,9 @@ Pods Statuses: 0 Running / 1 Succeeded / 0 Failed
 student@lfs458-node-1a0a:~$ kubectl get job
 NAME COMPLETIONS DURATION AGE
 sleepy 1/1 5s 17s
-3. Job の設定情報を確認しましょう。Job の実行方法を変更する3 つのパラメータがあり、これらは-o yaml オプションをつけると
-確認できます。backoffLimit、completions、parallelism の3 つです。次はこれらのパラメータを追加していきます。
+
+**3. Job の設定情報を確認しましょう。Job の実行方法を変更する3 つのパラメータがあり、これらは-o yaml オプションをつけると確認できます。backoffLimit、completions、parallelism の3 つです。次はこれらのパラメータを追加していきます。**
+
 student@lfs458-node-1a0a:~$ kubectl get jobs.batch sleepy -o yaml
 < 省略>
 uid: c2c3a80d-d0fc-11e8-947a-42010a800002
@@ -90,7 +94,9 @@ parallelism: 1
 selector:
 matchLabels:
 < 省略>
-4. Job はCompleted の状態でAGE が増え続けているでしょう。Job を削除します。
+
+**4. Job はCompleted の状態でAGE が増え続けているでしょう。Job を削除します。**
+
 student@lfs458-node-1a0a:~$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
 5. YAML を編集します。completions: パラメータを追加し、5 に設定します。
@@ -105,26 +111,33 @@ job.yaml
 7 spec:
 8 containers:
 9 < 省略>
-6. Job を再作成し、確認しましょう。COMPLETIONS が0/5 から始まることがわかるでしょう。
+
+**6. Job を再作成し、確認しましょう。COMPLETIONS が0/5 から始まることがわかるでしょう。**
+
 student@lfs458-node-1a0a:~$ kubectl create -f job.yaml
 job.batch/sleepy created
 student@lfs458-node-1a0a:~$ kubectl get jobs.batch
 NAME COMPLETIONS DURATION AGE
 sleepy 0/5 5s 5s
-7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。
+
+**7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。**
+
 student@lfs458-node-1a0a:~$ kubectl get pods
 NAME READY STATUS RESTARTS AGE
 sleepy-z5tnh 0/1 Completed 0 8s
 sleepy-zd692 1/1 Running 0 3s
 < 省略>
-8. しばらく待ってから再度確認をすると、すべてのJob が完了しているはずです。確認ができたら、Job を削除します。
+
+**8. しばらく待ってから再度確認をすると、すべてのJob が完了しているはずです。確認ができたら、Job を削除します。**
+
 student@lfs458-node-1a0a:~$ kubectl get jobs
 NAME COMPLETIONS DURATION AGE
 sleepy 5/5 26s 10m
 student@lfs458-node-1a0a:~$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
-9. 再度YAML を編集しましょう。今回はparallelism: パラメータを追加します。Pod を一度に2 つずつデプロイするように2 に
-設定します。
+
+**9. 再度YAML を編集しましょう。今回はparallelism: パラメータを追加します。Pod を一度に2 つずつデプロイするように2 に設定します。**
+
 student@lfs458-node-1a0a:~$ vim job.yaml
 CHAPTER 6. API オブジェクト
 job.yaml
@@ -136,7 +149,9 @@ job.yaml
 6 template:
 7 spec:
 8 < 省略>
-10. Job を再作成します。Pod が合計5 つになるまで、2 つずつデプロイされるはずです。
+
+**10. Job を再作成します。Pod が合計5 つになるまで、2 つずつデプロイされるはずです。**
+
 student@lfs458-node-1a0a:~$ kubectl create -f job.yaml
 job.batch/sleepy created
 student@lfs458-node-1a0a:~$ kubectl get pods
@@ -147,9 +162,9 @@ sleepy-xjqnf 1/1 Running 0 5s
 student@lfs458-node-1a0a:~$ kubectl get jobs
 NAME COMPLETIONS DURATION AGE
 sleepy 3/5 11s 11s
-11. 特定の秒数が経過した時点でJob を停止するパラメータを追加しましょう。activeDeadlineSeconds: を15 に設定します。起
-動して15 秒経ったら、Job と関連するすべてのPod が停止します。また、sleep コマンドの引数を5 に増やし、15 秒のうちに実
-行できるPod の数を減らしてみます（3 秒ならPod は5 回まで、5 秒ならPod は3 回まで実行できるはずです）。
+
+**11. 特定の秒数が経過した時点でJob を停止するパラメータを追加しましょう。activeDeadlineSeconds: を15 に設定します。起動して15 秒経ったら、Job と関連するすべてのPod が停止します。また、sleep コマンドの引数を5 に増やし、15 秒のうちに実行できるPod の数を減らしてみます（3 秒ならPod は5 回まで、5 秒ならPod は3 回まで実行できるはずです）。**
+
 student@lfs458-node-1a0a:~$ vim job.yaml
 1 < 省略>
 2
@@ -176,7 +191,9 @@ sleepy 1/5 6s 6s
 student@lfs458-node-1a0a:~$ kubectl get jobs
 NAME COMPLETIONS DURATION AGE
 sleepy 3/5 16s 16s
-13. オブジェクトのYAML 出力のStatus 部分のmessage: の行を確認しましょう。
+
+**13. オブジェクトのYAML 出力のStatus 部分のmessage: の行を確認しましょう。**
+
 student@lfs458-node-1a0a:~$ kubectl get job sleepy -o yaml
 < 省略>
 status:
@@ -190,15 +207,20 @@ type: Failed
 failed: 2
 startTime: 2018-10-16T05:44:59Z
 succeeded: 3
-14. Job を削除します。
+
+**14. Job を削除します。**
+
 student@lfs458-node-1a0a:~$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
-CronJob の作成
+
+**CronJob の作成**
+
 CronJob は、指定した時間にバッチJob を実行するための監視ループを作成します。先ほど作成したJob ファイルを利用します。
-1. Job ファイルを新しいファイルにコピーしましょう。
+**1. Job ファイルを新しいファイルにコピーしましょう。**
+
 student@lfs458-node-1a0a:~$ cp job.yaml cronjob.yaml
-2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作
-業が必要です。
+**2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。**
+
 student@lfs458-node-1a0a:~$ vim cronjob.yaml
 1 apiVersion: batch/v1beta1 #<-- 「v1beta1」になるよう「beta1」を追加
 2 kind: CronJob #<-- この行をCronJob に変更
@@ -216,8 +238,9 @@ student@lfs458-node-1a0a:~$ vim cronjob.yaml
 14 command: ["/bin/sleep"]
 args: ["5"]
 16 restartPolicy: Never
-3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2
-分程かかります。
+
+**3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2分程かかります。**
+
 student@lfs458-node-1a0a:~$ kubectl create -f cronjob.yaml
 cronjob.batch/sleepy created
 student@lfs458-node-1a0a:~$ kubectl get cronjobs.batch
@@ -225,7 +248,9 @@ NAME SCHEDULE SUSPEND ACTIVE LAST SCHEDULE AGE
 sleepy */2 * * * * False 0 <none> 8s
 student@lfs458-node-1a0a:~$ kubectl get jobs.batch
 No resources found.
-4. 2 分後には、Job が起動しているはずです。
+
+**4. 2 分後には、Job が起動しているはずです。**
+
 student@lfs458-node-1a0a:~$ kubectl get cronjobs.batch
 NAME SCHEDULE SUSPEND ACTIVE LAST SCHEDULE AGE
 sleepy */2 * * * * False 0 21s 2m1s
@@ -237,8 +262,9 @@ NAME COMPLETIONS DURATION AGE
 sleepy-1539722040 1/1 5s 5m17s
 sleepy-1539722160 1/1 6s 3m17s
 sleepy-1539722280 1/1 6s 77s
-5. Job が10 秒以上起動したままの場合、停止するようにします。sleep コマンドの引数を30 秒に変更してから、activeDeadlineSeconds:
-の行をコンテナに追加します。
+
+**5. Job が10 秒以上起動したままの場合、停止するようにします。sleep コマンドの引数を30 秒に変更してから、activeDeadlineSeconds:の行をコンテナに追加します。**
+
 student@lfs458-node-1a0a:~$ vim cronjob.yaml
 1 ....
 2 jobTemplate:
@@ -253,7 +279,9 @@ student@lfs458-node-1a0a:~$ vim cronjob.yaml
 11 args: ["30"] #<-- この行を編集
 12 restartPolicy: Never
 13 ....
-6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。
+
+**6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。**
+
 student@lfs458-node-1a0a:~$ kubectl delete cronjobs.batch sleepy
 cronjob.batch "sleepy" deleted
 student@lfs458-node-1a0a:~$ kubectl create -f cronjob.yaml
@@ -274,6 +302,8 @@ sleepy-1539723360 0/1 19s 19s
 student@lfs458-node-1a0a:~$ kubectl get cronjobs.batch
 NAME SCHEDULE SUSPEND ACTIVE LAST SCHEDULE AGE
 sleepy */2 * * * * False 2 31s 2m53s
-7. 最後にCronJob を削除します。
+
+**7. 最後にCronJob を削除します。**
+
 student@lfs458-node-1a0a:~$ kubectl delete cronjobs.batch sleepy
 cronjob.batch "sleepy" deleted
