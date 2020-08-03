@@ -112,6 +112,8 @@ student@lfs458-node-1a0a:~$ vim first.yaml
 ```
 ![chap3-7](/uploads/33121cbe18e8e94371e454ed6c634861/chap3-7.png)
 
+[first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/first.yaml)
+
 **15. オブジェクトをどのように作成したかによって、一旦Deployment を終了して新しく作成するreplace を使用しなければいけない場合があります。**
 ```
 student@lfs458-node-1a0a:~$ kubectl replace -f first.yaml
