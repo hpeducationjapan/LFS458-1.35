@@ -117,6 +117,6 @@ student@lfs458-node-1a0a:$ kubectl delete po curlpod
 ```
 pod "curlpod" deleted  
 
-12. 時間があるようであれば、他のファイルの内容も見てみましょう。
+**12. 時間があるようであれば、他のファイルの内容も見てみましょう。**
 
 以上  
