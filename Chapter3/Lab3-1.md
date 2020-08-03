@@ -166,6 +166,8 @@ root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
 ```
 ![chap3-2](/uploads/2e7c358cef78428eb989e806179c40fc/chap3-2.png)
 
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
+
 **14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。Kubernetes のバージョンによっては出力が異なっているかもしれ
 ません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。こ
 の情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネ
