@@ -6,19 +6,20 @@
 本書では、各ノード用のコマンドを正しく実行できるように、ここで追加するノードにはlfs458-worker をプロンプトとして使用します。
 注意：プロンプトは、ユーザとコマンドを実行するシステムの両者を示します。
 ```
-1. 以前と同じ手順で、2 つ目のノードに接続します。講師と対面でのトレーニングの場合、新しいノードには前と同じ.pemキーと、講師が提供する新しいIP アドレスを利用しましょう。見分けをつけるために、新しいターミナルウィンドウに1 つ目と異なる名前と色を与えるとよいでしょう。プロンプトが似ているためです。  
-注意: コンテナエンジンとしてDocker の代わりにcrio を選択した場合、詳細なインストール手順はこの演習での前述の手順を参照してください。  
+**1. 以前と同じ手順で、2 つ目のノードに接続します。講師と対面でのトレーニングの場合、新しいノードには前と同じ.pemキーと、講師が提供する新しいIP アドレスを利用しましょう。見分けをつけるために、新しいターミナルウィンドウに1 つ目と異なる名前と色を与えるとよいでしょう。プロンプトが似ているためです。**
+
+**注意: コンテナエンジンとしてDocker の代わりにcrio を選択した場合、詳細なインストール手順はこの演習での前述の手順を参照してください。**  
 ```
 student@lfs458-worker:~$ sudo -i
 root@lfs458-worker:~# apt-get update && apt-get upgrade -y
 
 ```
 < 再度、サービスの再起動を許可し、現在ローカルにインストールされているバージョンを維持します>  
-(a) マスタにDocker を選択した場合:
+**(a) マスタにDocker を選択した場合:**
 ```
 root@lfs458-worker:~# apt-get install -y docker.io
 ```
-(b) マスタにcri-o を選択した場合:  
+**(b) マスタにcri-o を選択した場合:  **
 <省略>  
 ```
 root@lfs458-worker:~# apt-get install -y vim
@@ -29,40 +30,40 @@ root@lfs458-worker:~# apt-get update
 root@lfs458-worker:~# apt-get install -y kubeadm=1.17.1-00 kubelet=1.17.1-00 kubectl=1.17.1-00
 root@lfs458-worker:~# apt-mark hold kubeadm kubelet kubectl
 ```
-2. master サーバのIP アドレスを見つけます。インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。
+**2. master サーバのIP アドレスを見つけます。インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。**
 ```
 student@lfs458-node-1a0a:~$ ip addr show ens4 | grep inet
 ```
 inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
 inet6 fe80::4001:aff:fe8e:2/64 scope link  
 
-3. 現時点では、join コマンドをマスタノードからコピー＆ペーストしましょう。このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。
+**3. 現時点では、join コマンドをマスタノードからコピー＆ペーストしましょう。このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。**
 ```
 student@lfs458-node-1a0a:~$ sudo kubeadm token list
 ```
 TOKEN TTL EXPIRES USAGES...  
 27eee4.6e66ff60318da929 23h 2017-11-03T13:27:33Z authe....  
 
-4. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。
+**4. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。**
 ```
 student@lfs458-node-1a0a:~$ sudo kubeadm token create
 ```
 27eee4.6e66ff60318da929
 
-5. ノードを安全にクラスタに追加することを保証するために、マスタノードでDiscovery Token CA Cert Hash を作成し、利用しましょう。これはマスタノード、あるいはCA ファイルのコピーがある場所で実行します。長い出力内容を表示するはずです。
+**5. ノードを安全にクラスタに追加することを保証するために、マスタノードでDiscovery Token CA Cert Hash を作成し、利用しましょう。これはマスタノード、あるいはCA ファイルのコピーがある場所で実行します。長い出力内容を表示するはずです。**
 ```
 student@lfs458-node-1a0a:~$ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
 6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0  
 
-6. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8smaster という名前を割り当てます。
+**6. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8smaster という名前を割り当てます。**
 ```
 root@lfs458-worker:~# vim /etc/hosts
 10.128.0.3 k8smaster #<-- この行を追加
 127.0.0.1 localhost
 ....
 ```
-7. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。マスタサーバのプライベートなIP アドレスと6443 番ポートを利用します。マスタノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。
+**7. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。マスタサーバのプライベートなIP アドレスと6443 番ポートを利用します。マスタノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
 ```
 root@lfs458-worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8smaster:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
 ```
@@ -80,7 +81,7 @@ This node has joined the cluster:
 * The Kubelet was informed of the new secure connection details.  
 Run 'kubectl get nodes' on the control-plane to see this node join the cluster.  
 
-8. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。
+**8. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
 ```
 root@lfs458-worker:~# exit
 student@lfs458-worker:~$ kubectl get nodes
