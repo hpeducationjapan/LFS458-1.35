@@ -113,7 +113,7 @@ root@lfs458-node-1a0a:~# apt-get update
 < 省略>
 ```
 **8. ソフトウェアをインストールします。頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。  
-そのため、ソフトウェアをインストールしたバージョンで固定しましょう。  **
+そのため、ソフトウェアをインストールしたバージョンで固定しましょう。**
 ```
 root@lfs458-node-1a0a:~# apt-get install -y kubeadm=1.17.1-00 kubelet=1.17.1-00 kubectl=1.17.1-00
 < 省略>
@@ -122,10 +122,10 @@ kubelet set on hold.
 kubeadm set on hold.
 kubectl set on hold.
 ```
-**9. Container Networking Interface (CNI) としてどのPod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では1 つのクラスタにつき、Pod ネットワークは1 つしか作成できません。今現在CNI-Genie プロジェクトがこの改善に取り組んでいます。**  
-**コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。  
+**9. Container Networking Interface (CNI) としてどのPod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では1 つのクラスタにつき、Pod ネットワークは1 つしか作成できません。今現在CNI-Genie プロジェクトがこの改善に取り組んでいます。   
+コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。  
 本トレーニングで後ほど必要になるNetwork Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトではCNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待するIPv4 アドレス範囲を設定ファイル内から探します。  
-各ファイルへの短縮URL は次のwget コマンドに表示されています。実際のURL はこちらです: **
+各ファイルへの短縮URL は次のwget コマンドに表示されています。実際のURL はこちらです:** 
 
 https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/rbac-kdd.yaml  
 https://docs.projectcalico.org//manifests/calico.yaml  
@@ -138,6 +138,8 @@ root@lfs459-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.ya
 root@lfs458-node-1a0a:~# less calico.yaml
 ```
 ![chap3-1](/uploads/ed573a04d02100cb39eb2e069dfaa64e/chap3-1.png)
+
+[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/calico.yaml)
 
 **11. マスタサーバのプライマリインターフェイスのIP アドレスを探します。次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。**
 ```
