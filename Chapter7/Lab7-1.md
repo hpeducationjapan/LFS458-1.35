@@ -99,7 +99,7 @@ student@lfs458-node-1a0a:~$ kubectl edit po rs-one-3c6pb
 ```
 ....  
 labels:  
-  system: IsolatedPod #<-- ReplicaOne からIsolatedPod に変更  
+&nbsp; system: IsolatedPod &nbsp; &nbsp;#<-- ReplicaOne からIsolatedPod に変更  
 name: rs-one-3c6pb  
 ....  
 
