@@ -11,31 +11,35 @@ and the Kubernetes API Server. It also allows serving static content
 over specified HTTP path. All incoming data enters through one port  
 and gets forwarded to the remote kubernetes API Server port, except  
 for the path matching the static content path.  
+<br>
 Examples:  
-# To proxy all of the kubernetes api and nothing else, use:
-$ kubectl proxy --api-prefix=/
-< 省略>
+\# To proxy all of the kubernetes api and nothing else, use:  
+$ kubectl proxy --api-prefix=/  
+< 省略>  
 
 **2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可能性があります。**
-
+```
 student@lfs458-node-1a0a:~$ kubectl proxy --api-prefix=/ &
-[1] 22500
-Starting to serve on 127.0.0.1:8001
+```
+[1] 22500  
+Starting to serve on 127.0.0.1:8001  
 
 **3. プロキシコマンド実行時に表示されたIP アドレスとポート番号を指定して、curl コマンドを実行します。出力内容はプロキシを通さない場合と同じになるはずです。ただし、見た目は多少異なっているかもしれません。**
-
+```
 student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/
-< 省略>
+```
+< 省略>  
 
 **4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
-
+```
 student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/v1/namespaces
-{
-"kind": "NamespaceList",
-"apiVersion": "v1",
-"metadata": {
-"selfLink": "/api/v1/namespaces",
-"resourceVersion": "86902"
-< 省略>
+```
+{  
+"kind": "NamespaceList",  
+"apiVersion": "v1",  
+"metadata": {  
+"selfLink": "/api/v1/namespaces",  
+"resourceVersion": "86902"  
+< 省略>  
 
 以上  
