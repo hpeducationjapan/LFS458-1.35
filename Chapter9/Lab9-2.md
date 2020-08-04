@@ -1,0 +1,55 @@
+課題9.2: NFS によるPersistent Volume の作成
+まずNFS サーバをデプロイします。NFS サーバの検証後、Pod がClaim(要求) するNFS のPersistent Volume を作成します。
+1. マスタノードにNFS サーバをインストールしましょう。
+student@lfs458-node-1a0a:~$ sudo apt-get update && sudo \
+apt-get install -y nfs-kernel-server
+< 省略>
+2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。
+student@lfs458-node-1a0a:~$ sudo mkdir /opt/sfw
+student@lfs458-node-1a0a:~$ sudo chmod 1777 /opt/sfw/
+student@lfs458-node-1a0a:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
+3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクト
+リを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへの
+アクセスを限定するこもが可能です。
+student@lfs458-node-1a0a:~$ sudo vim /etc/exports
+/opt/sfw/ *(rw,sync,no_root_squash,subtree_check)
+4. /etc/exportsの設定の変更を反映します。
+student@lfs458-node-1a0a:~$ sudo exportfs -ra
+5. ワーカノードから共有ディレクトリをマウントできることを確認します。
+student@lfs458-worker:~$ sudo apt-get -y install nfs-common
+< 省略>
+student@lfs458-worker:~$ showmount -e k8smaster
+Export list for k8smaster:
+/opt/sfw *
+student@lfs458-worker:~$ sudo mount k8smaster:/opt/sfw /mnt
+student@lfs458-worker:~$ ls -l /mnt
+total 4
+-rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt
+6. マスタノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成し
+たディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラー
+は発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点
+でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。
+student@lfs458-node-1a0a:~$ vim PVol.yaml
+PVol.yaml
+1 apiVersion: v1
+2 kind: PersistentVolume
+3 metadata:
+4 name: pvvol-1
+5 spec:
+6 capacity:
+7 storage: 1Gi
+8 accessModes:
+9 - ReadWriteMany
+10 persistentVolumeReclaimPolicy: Retain
+nfs:
+12 path: /opt/sfw
+13 server: k8smaster #<-- マスタノードと一致させる
+14 readOnly: false
+7. PersistentVolume を作成し、作成できたことを確認しましょう。
+student@lfs458-node-1a0a:~$ kubectl create -f PVol.yaml
+persistentvolume/pvvol-1 created
+student@lfs458-node-1a0a:~$ kubectl get pv
+NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS
+CLAIM STORAGECLASS REASON AGE
+pvvol-1 1Gi RWX Retain Available 4s
+
