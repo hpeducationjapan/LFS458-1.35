@@ -242,7 +242,7 @@ sleepy-1539722040 1/1 5s 5m17s
 sleepy-1539722160 1/1 6s 3m17s  
 sleepy-1539722280 1/1 6s 77s  
 
-**5. CronJob を削除します。**
+**5. CronJob を削除します。(エラーの場合は名前を確認してください)**
 ```
 student@lfs458-node-1a0a:~$ kubectl delete cronjobs.batch sleepy
 ```
