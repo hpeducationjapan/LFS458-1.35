@@ -40,7 +40,9 @@ There are pending nodes to be drained:
 lfs458-worker  
 error: DaemonSet-managed pods (use --ignore-daemonsets to ignore):  
 calico-node-vndn7, kube-proxy-rjjls  
+```
 student@lfs458-node-1a0a:~$ kubectl describe node |grep -i taint  
+```
 Taints: <none>  
 Taints: node.kubernetes.io/unschedulable:NoSchedule  
 
