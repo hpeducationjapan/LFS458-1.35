@@ -69,7 +69,9 @@ replicaset.apps "rs-one" deleted
 student@lfs458-node-1a0a:~$ kubectl describe rs rs-one
 ```
 Error from server (NotFound): replicasets.apps "rs-one" not found  
+```
 student@lfs458-node-1a0a:~$ kubectl get pods  
+```
 NAME READY STATUS RESTARTS AGE  
 rs-one-2p9x4 1/1 Running 0 7m  
 rs-one-3c6pb 1/1 Running 0 7m  
