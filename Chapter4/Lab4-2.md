@@ -71,7 +71,7 @@ student@lfs459-node-1a0a:~$ kubectl -n low-usage-limit get pod limited-hog-25560
 < 省略>  
 spec:  
 containers:  
-- image: vish/stress  
+\- image: vish/stress  
 imagePullPolicy: Always  
 name: stress  
 resources:  
