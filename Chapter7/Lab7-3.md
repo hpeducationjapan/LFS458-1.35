@@ -5,12 +5,13 @@
 **nginx のバージョン**
 
 nginx ソフトウェアは、Kubernetes のアップデートとは異なるタイムラインに則ってアップデートされます。演習で古いバージョンを使用している場合、新しいデフォルトバージョンを利用してください。nginx のバージョンは次のコマンドで閲覧できます：  
-
+```
 sudo docker image ls nginx
+```
 
 **1. まず、前述のセクションで作成したDaemonSet の現在のupdateStrategy の設定を確認します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get ds ds-one -o yaml grep -A 3 Strategy
+student@lfs458-node-1a0a:~$ kubectl get ds ds-one -o yaml | grep -A 3 Strategy
 ```
 &nbsp; updateStrategy:  
 &nbsp; &nbsp; rollingUpdate:  
