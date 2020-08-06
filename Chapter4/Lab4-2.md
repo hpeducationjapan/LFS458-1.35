@@ -35,7 +35,9 @@ limitrange/low-resource-range created
 student@lfs458-node-1a0a:~$ kubectl get LimitRange
 ```
 No resources found in default namespace.  
+```
 student@lfs458-node-1a0a:~$ kubectl get LimitRange --all-namespaces  
+```
 NAMESPACE NAME CREATED AT  
 low-usage-limit low-resource-range 2019-01-08T17:54:22  
 
