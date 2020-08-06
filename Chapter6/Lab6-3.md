@@ -144,7 +144,7 @@ student@lfs458-node-1a0a:~$ vim job.yaml
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-3.yaml)
 
 
-**12. Job を削除し、再作成しましょう。15 秒経過したら、通常は3/5 以上COMPLETIONS が増えないまま、AGE のみが増え続けます。**
+**12. Job を削除し、再作成しましょう。15 秒経過したら、通常は3/5 以上（環境で変わります 2/5かもしれません）COMPLETIONS が増えないまま、AGE のみが増え続けます。**
 ```
 student@lfs458-node-1a0a:~$ kubectl delete jobs.batch sleepy
 ```
