@@ -126,7 +126,9 @@ rs-one-dq5xd 1/1 Running 0 30s ReplicaOne
 student@lfs458-node-1a0a:~$ kubectl delete rs rs-one
 ```
 replicaset.apps "rs-one" deleted  
+```
 student@lfs458-node-1a0a:~$ kubectl get po  
+```
 NAME READY STATUS RESTARTS AGE  
 rs-one-3c6pb 1/1 Running 0 14m  
 rs-one-dq5xd 0/1 Terminating 0 4m  
@@ -136,7 +138,9 @@ rs-one-dq5xd 0/1 Terminating 0 4m
 student@lfs458-node-1a0a:~$ kubectl get rs
 ```
 No resources found in default namespaces.  
+```
 student@lfs458-node-1a0a:~$ kubectl get po  
+```
 NAME READY STATUS RESTARTS AGE  
 rs-one-3c6pb 1/1 Running 0 16m  
 
