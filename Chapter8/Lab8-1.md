@@ -95,5 +95,9 @@ student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-1.yaml)
 
+```
+student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
+```
+deployment.apps/nginx-one created  
 
-引き続き Lab8-2 を実施してください。
+以上  
