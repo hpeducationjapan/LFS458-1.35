@@ -41,7 +41,7 @@ labels:
 app: hog  
 spec:  
 containers:  
-- image: vish/stress  
+\- image: vish/stress  
 imagePullPolicy: Always  
 name: stress  
 resources: {}  
