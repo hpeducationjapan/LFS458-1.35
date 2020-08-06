@@ -222,7 +222,7 @@ student@lfs458-node-1a0a:~$ less .kube/config
 ```
 apiVersion: v1  
 clusters:  
-- cluster:  
+\- cluster:  
 < 省略>  
 
 **16. クラスタにネットワークプラグインの設定を適用します。**
