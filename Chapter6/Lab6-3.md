@@ -171,7 +171,7 @@ student@lfs458-node-1a0a:~$ kubectl get job sleepy -o yaml
 < 省略>  
 status:  
 conditions:  
-- lastProbeTime: 2018-10-16T05:45:14Z  
+\- lastProbeTime: 2018-10-16T05:45:14Z  
 lastTransitionTime: 2018-10-16T05:45:14Z  
 message: Job was active longer than specified deadline  
 reason: DeadlineExceeded  
@@ -191,7 +191,8 @@ job.batch "sleepy" deleted
 
 **CronJob の作成**
 
-CronJob は、指定した時間にバッチJob を実行するための監視ループを作成します。先ほど作成したJob ファイルを利用します。
+CronJob は、指定した時間にバッチJob を実行するための監視ループを作成します。先ほど作成したJob ファイルを利用します。  
+
 **1. Job ファイルを新しいファイルにコピーしましょう。**
 ```
 student@lfs458-node-1a0a:~$ cp job.yaml cronjob.yaml
