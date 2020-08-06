@@ -273,13 +273,13 @@ student@lfs458-node-1a0a:~$ sudo kubeadm config print init-defaults
 ```
 apiVersion: kubeadm.k8s.io/v1beta2  
 bootstrapTokens:  
-- groups:  
-- system:bootstrappers:kubeadm:default-node-token  
+\- groups:  
+\- system:bootstrappers:kubeadm:default-node-token  
 token: abcdef.0123456789abcdef  
 ttl: 24h0m0s  
 usages:  
-- signing  
-- authentication  
+\- signing  
+\- authentication  
 kind: InitConfiguration  
 < 省略>  
 
