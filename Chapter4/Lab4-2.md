@@ -43,9 +43,8 @@ low-usage-limit low-resource-range 2019-01-08T17:54:22
 
 **5. namespace 内に新しいDeployment を作成します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n low-usage-limit \
+student@lfs458-node-1a0a:~$ kubectl -n low-usage-limit create deployment limited-hog --image vish/stress  
 ```
-create deployment limited-hog --image vish/stress  
 deployment.apps/limited-hog created  
 
 **6. 現在のDeployment 一覧を表示します。hog は引き続きdefault のnamespace で起動しています。Calico ネットワークポリシーを使っている場合、次の出力より多くのDeployment が表示される可能性があります。**
