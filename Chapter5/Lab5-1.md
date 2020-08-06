@@ -87,6 +87,9 @@ student@lfs458-node-1a0a:~$ vim curlpod.json
 }  
 }  
 
+[curlpod.json](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter5/labfiles/curlpod.json)
+
+
 **9. 保存したJSON ファイルをXPOST してAPI 呼び出しを行うcurl コマンドを実行します。利用するスケジューラやTaint など、多くの内容を出力されます。出力内容を確認してみましょう。Pod が作成中なので、最後の数行はPending 状態になっているはずです。**
 ```
 student@lfs458-node-1a0a:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.pem https://k8smaster:6443/api/v1/namespaces/default/pods -XPOST -H'Content-Type: application/json' -d@curlpod.json
