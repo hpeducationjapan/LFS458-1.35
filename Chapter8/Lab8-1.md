@@ -96,4 +96,4 @@ student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-1.yaml)
 
 
-以上
+引き続き Lab8-2 を実施してください。
