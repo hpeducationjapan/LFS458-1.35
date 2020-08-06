@@ -183,7 +183,7 @@ Image: nginx:1.11.1
 student@lfs458-node-1a0a:~$ kubectl edit ds ds-two
 ```
 ....  
-- image: nginx:1.12.1-alpine  
+\- image: nginx:1.12.1-alpine  
 .....  
 
 **17. DaemonSet の作成時からの経過時間を確認します。確認したタイミングによりますが、作成時からの経過時間は10 分程になっているはずです。**
