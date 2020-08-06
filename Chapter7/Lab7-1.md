@@ -108,6 +108,7 @@ name: rs-one-3c6pb
 **11. ReplicaSet の中のPod 数を確認します。2 つ起動しているはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get rs  
+```
 NAME DESIRED CURRENT READY AGE  
 rs-one 2 2 2 4m  
 
