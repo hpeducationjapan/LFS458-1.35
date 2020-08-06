@@ -70,8 +70,8 @@ student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-one
 ```
 daemonsets "ds-one"  
 REVISION CHANGE-CAUSE  
-1 <none>  
-2 <none>  
+1 \<none\>  
+2 \<none\>  
 
 **8. DaemonSet のそれぞれのバージョンの設定を確認します。2 つの出力内容の違いはImage: の行のみのはずです。**
 ```
@@ -84,9 +84,9 @@ Containers:
 nginx:  
 Image: nginx:1.11.1  
 Port: 80/TCP  
-Environment: <none>  
-Mounts: <none>  
-Volumes: <none>  
+Environment: \<none\>  
+Mounts: \<none\>  
+Volumes: \<none\>  
 ```
 student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-one --revision=2
 ```
@@ -191,7 +191,7 @@ student@lfs458-node-1a0a:~$ kubectl edit ds ds-two
 student@lfs458-node-1a0a:~$ kubectl get ds ds-two
 ```
 NAME DESIRED CURRENT READY UP-TO-DATE AVAILABLE NODE-SELECTOR AGE  
-ds-two 2 2 2 2 2 <none> 10m  
+ds-two 2 2 2 2 2 \<none\> 10m  
 
 **18. 今度はPod の作成時からの経過時間を確認します。2 つのPod がDaemonSet より直近に作成されているはずです。また、ローリングアップデートではPod を1 つずつ停止・再作成するため、2 つのPod の間に数秒の差があるはずです。**
 ```
@@ -219,8 +219,8 @@ student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-two
 ```
 daemonsets "ds-two"  
 REVISION CHANGE-CAUSE  
-1 <none>  
-2 <none>  
+1 \<none\>  
+2 \<none\>  
 
 **21. 更新の変更点を確認すると、先に確認した履歴と同じであるはずです。今回は更新の実行にPod の削除を必要としませんでした。**
 ```
