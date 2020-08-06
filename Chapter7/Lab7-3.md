@@ -214,7 +214,9 @@ Image: nginx:1.12.1-alpine
 student@lfs458-node-1a0a:~$ kubectl rollout status ds ds-two
 ```
 daemon set "ds-two" successfully rolled out  
+```
 student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-two  
+```
 daemonsets "ds-two"  
 REVISION CHANGE-CAUSE  
 1 <none>  
