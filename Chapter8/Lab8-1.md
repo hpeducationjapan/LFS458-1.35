@@ -76,11 +76,11 @@ curl: (7) Failed to connect to 192.168.1.72 port 8080: Connection refused
 ```
 student@lfs458-node-1a0a:~$ curl 192.168.1.72:80
 ```
-\<\!DOCTYPE html\>
-\<html\>
-\<head\>
-\<title\>Welcome to nginx!\<\/title\>
-\< 省略\>
+\<\!DOCTYPE html\>  
+\<html\>  
+\<head\>  
+\<title\>Welcome to nginx!\<\/title\>  
+\< 省略\>  
 
 **8. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
 ```
