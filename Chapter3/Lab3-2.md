@@ -98,8 +98,10 @@ root@lfs458-worker:~# exit
 student@lfs458-worker:~$ kubectl get nodes
 ```
 The connection to the server localhost:8080 was refused  
-- did you specify the right host or port?  
+\- did you specify the right host or port?  
+```
 student@lfs458-worker:~$ ls -l .kube  
+```
 ls: cannot access '.kube': No such file or directory  
 
 
