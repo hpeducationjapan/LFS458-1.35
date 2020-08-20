@@ -31,6 +31,8 @@ student@lfs458-node-1a0a:~$ sudo exportfs -ra
 ```
 
 **5. ワーカノードから共有ディレクトリをマウントできることを確認します。**
+
+**ワーカーノードで実施**
 ```
 student@lfs458-worker:~$ sudo apt-get -y install nfs-common
 ```
@@ -48,6 +50,9 @@ total 4
 -rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt  
 
 **6. マスタノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
+
+**マスターノードで実施**
+
 ```
 student@lfs458-node-1a0a:~$ vim PVol.yaml
 ```
