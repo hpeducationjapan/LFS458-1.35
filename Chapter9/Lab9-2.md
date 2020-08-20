@@ -18,8 +18,12 @@ student@lfs458-node-1a0a:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
 **3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクトリを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへのアクセスを限定するこもが可能です。**
 ```
 student@lfs458-node-1a0a:~$ sudo vim /etc/exports
-```
-/opt/sfw/  *(rw,sync,no_root_squash,subtree_check)  
+
+以下を追加
+
+/opt/sfw/ *(rw,sync,no_root_squash,subtree_check)
+
+```  
 
 **4. /etc/exportsの設定の変更を反映します。**
 ```
