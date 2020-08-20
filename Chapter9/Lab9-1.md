@@ -146,7 +146,7 @@ student@lfs458-node-1a0a:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |gre
 ```
 student@lfs458-node-1a0a:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
 ```
-Shelby # に続いてあなたのプロンプト  
+Shelby　に続いてあなたのプロンプトが表示されます。  
 
 **11. 利用していたPod とConfigMap を削除しましょう。**
 ```
