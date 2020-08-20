@@ -360,10 +360,7 @@ pvvol-1 1Gi RWX Recycle Available ...
 ```
 student@lfs458-node-1a0a:~$ kubectl -n small create -f pvc.yaml
 ```
-Error from server (Forbidden): error when creating "pvc.yaml":  
-persistentvolumeclaims "pvc-one" is forbidden: exceeded quota:  
-storagequota, requested: requests.storage=200Mi, used:  
-requests.storage=0, limited: requests.storage=100Mi  
+Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumeclaims "pvc-one" is forbidden: exceeded quota: storagequota, requested: requests.storage=200Mi, used: requests.storage=0, limited: requests.storage=100Mi  
 
 **35. resourcequota を編集し、requests.storage を500Mi に増やしましょう。**
 ```
