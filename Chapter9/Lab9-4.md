@@ -134,7 +134,9 @@ student@lfs458-node-1a0a:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count
 300+0 records in  
 300+0 records out  
 314572800 bytes (315 MB, 300 MiB) copied, 0.196794 s, 1.6 GB/s  
+```
 student@lfs458-node-1a0a:~$ kubectl describe ns small  
+```
 < 省略>  
 Resource Quotas  
 Name: storagequota  
