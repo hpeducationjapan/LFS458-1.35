@@ -1,0 +1,7 @@
+  - host: thirdpage.org
+    http:
+      paths:
+      - backend:
+          serviceName: thirdpage
+          servicePort: 80
+        path: /
