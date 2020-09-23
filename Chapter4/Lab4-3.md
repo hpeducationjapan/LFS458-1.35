@@ -96,7 +96,7 @@ student@lfs458-node-1a0a:~$ sudo docker ps | wc -l
 
 **9. 最後にmaint Deployment を削除します。**
 ```
-student@lfs458-worker:~$ kubectl delete deployment maint
+student@lfs458-node-1a0a:~$ kubectl delete deployment maint
 ```
 deployment.apps "maint" deleted  
 
