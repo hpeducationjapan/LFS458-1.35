@@ -178,8 +178,7 @@ root@lfs458-node-1a0a:~# vim /etc/hosts
 ```
 root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
 ```
-![chap3-2](/uploads/2e7c358cef78428eb989e806179c40fc/chap3-2.png)
-
+![chap3-1](/uploads/5977c483f198f39c3e17a9be1b494674/chap3-1.png)
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
 
 **14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
