@@ -20,7 +20,7 @@ API はv1beta バージョンを利用します。kind はDeployment とし、ng
 ```
 student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 ```
-![chap8-1](/uploads/54f852709ea270e9587e78505fb4a6b5/chap8-1.png)
+![chap8-1](/uploads/412e393092fb63f27fabca1e27e84757/chap8-1.png)
 
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-0.yaml)
  
@@ -91,7 +91,7 @@ deployment.apps "nginx-one" deleted
 student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 ```
 
-![chap8-2](/uploads/da1140099e088626656dcb022685fcc8/chap8-2.png)
+![chap8-2](/uploads/ae8afcedd1d3024f2c1d16b62283cf32/chap8-2.png)
 
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-1.yaml)
 
