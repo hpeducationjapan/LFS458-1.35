@@ -145,7 +145,7 @@ root@lfs459-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.ya
 ```
 root@lfs458-node-1a0a:~# less calico.yaml
 ```
-![chap3-1](/uploads/ed573a04d02100cb39eb2e069dfaa64e/chap3-1.png)
+![chap3-1](/uploads/5977c483f198f39c3e17a9be1b494674/chap3-1.png)
 
 [calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/calico.yaml)
 
@@ -178,7 +178,8 @@ root@lfs458-node-1a0a:~# vim /etc/hosts
 ```
 root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
 ```
-![chap3-1](/uploads/5977c483f198f39c3e17a9be1b494674/chap3-1.png)
+![chap3-2](/uploads/352e8c86a5ffb256c7751fa2bf401625/chap3-2.png)
+
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
 
 **14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
