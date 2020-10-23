@@ -40,7 +40,7 @@ student@lfs458-node-1a0a:~$ kubectl get events
 student@lfs458-node-1a0a:~$ kubectl get deployment nginx -o yaml
 ```
 
-![chap3-3](/uploads/8a3f3dae944c2e4f6a09254fca18ff9e/chap3-3.png)
+![chap3-3](/uploads/50370e774e5c01be264b913aadb59c74/chap3-3.png)
 
 **5. 再度コマンドを実行し、出力内容をファイルにリダイレクトします。次にファイルを編集します。creationTimestamp とresourceVersion、selfLink とuid の行を削除します。そして、上記の行が既に削除済みなら40 行あたりにあるはずのstatus: 以降の行を削除します。**
 ```
@@ -72,7 +72,7 @@ student@lfs458-node-1a0a:~$ diff first.yaml second.yaml
 ```
 student@lfs458-node-1a0a:~$ kubectl create deployment two --image=nginx --dry-run -o yaml
 ```
-![chap3-4](/uploads/7333a3a1aaeef90e31409cf12e52033a/chap3-4.png)
+![chap3-4](/uploads/65d09b797def2d07743fd4613bf45c07/chap3-4.png)
 
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment
@@ -84,13 +84,13 @@ nginx 1/1 1 1 7m
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployments nginx --export -o yaml
 ```
-![chap3-5](/uploads/a512081cca4a698fcf2488eff76bf799/chap3-5.png)
+![chap3-5](/uploads/9bd493cd3c756d8a58faea1a0230e480/chap3-5.png)
 
 **11. JSON 出力としても表示することができます。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment nginx --export -o json
 ```
-![chap3-6](/uploads/692d15bca45a507df0fbc2371b835c9a/chap3-6.png)
+![chap3-6](/uploads/e1a66afd6d3e6206b72562f0357f8eb4/chap3-6.png)
 
 **12. 新たにデプロイしたnginx コンテナは軽量なウェブサーバです。このウェブサーバのデフォルトのホーム画面を見るためにService を作成する必要があります。まずコマンドのヘルプを確認しましょう。出力の前半に実行例が表示されます。**
 ```
@@ -110,7 +110,7 @@ See 'kubectl expose -h' for help and examples.
 ```
 student@lfs458-node-1a0a:~$ vim first.yaml
 ```
-![chap3-7](/uploads/33121cbe18e8e94371e454ed6c634861/chap3-7.png)
+![chap3-7](/uploads/f9c20a990d3a0f31638599d62c278b0d/chap3-7.png)
 
 [first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/first.yaml)
 
