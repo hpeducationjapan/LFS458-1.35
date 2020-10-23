@@ -10,7 +10,7 @@
 本講座の演習は、AWS上で起動したUbuntu インスタンスを使って記述しています。  
 柔軟性の観点から、特定のベンダに依存しないように記述しています。AWS でもローカルハードウェアでも仮想マシンでも実行できます。  
 アクセス方法や注意事項はプラットフォームによって違います。  
-VirtualBox については、v1.17.1 以降では（最低限稼働する）最小サイズは、master は3vCPU、メモリ4GB、ディスク5GB、最小インストールのOS、またワーカノードは1vCPU、メモリ2GB、ディスク5GB、最小インストールのOS となります。
+VirtualBox については、v1.18.1 以降では（最低限稼働する）最小サイズは、master は3vCPU、メモリ4GB、ディスク5GB、最小インストールのOS、またワーカノードは1vCPU、メモリ2GB、ディスク5GB、最小インストールのOS となります。
 <br>
 
 ローカルマシンを利用しているなら、各ノードでswap を無効にします。kubeadm コマンドの使用中、警告やエラーとして表示される他の要件もあるかもしれません。多くのコマンドは普通のユーザとして実行しますが、root 権限を要するコマンドもあります。先の演習で紹介した手順に沿ってsudo アクセスを設定します。  
@@ -20,7 +20,7 @@ GCP やAWS を通してノードにリモートアクセスする場合、ロー
 
 Kubernetes の学習中はすべてのファイアウォールを無効にしてください。コンポーネント間の通信に要求されるポート番号リストがありますが、このリストは不完全な場合もあります。GCP を使用している場合は、すべてのポートへのすべての通信を許可するルールをプロジェクトに追加できます。  VirtualBox を使用している場合は、VM 間のネットワークをpromiscuous mode に設定する必要がある点に注意してください。  
 <br>
-次の問題では、Kubernetes をシングルノードにインストールしてから、計算リソースの追加でクラスタを成長させます。2 つのノードの大きさは同じで、vCPU は2 つでメモリは7.5G です。より小さなノードの利用も可能ですが、処理速度は低下し、予期せぬエラーが発生する可能性があります。  
+次の問題では、Kubernetes をシングルノードにインストールしてから、計算リソースの追加でクラスタを成長させます。2 つのノードの大きさは同じで、vCPU は2 つでメモリは4G です。より小さなノードの利用も可能ですが、処理速度は低下し、予期せぬエラーが発生する可能性があります。  
 
 **YAML ファイルとホワイトスペース**
 
@@ -32,8 +32,9 @@ https://training.linuxfoundation.org/cm/LFS458
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-$ wget https://training.linuxfoundation.org/cm/LFS458/LFS458_V1.17.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
-$ tar -xvf LFS458_V1.17.1_SOLUTIONS.tar.bz2
+$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
+$ tar -xvf LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2
+
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
 
@@ -115,7 +116,8 @@ root@lfs458-node-1a0a:~# apt-get update
 頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、ソフトウェアをインストールしたバージョンで固定しましょう。
 
 ```
-root@lfs458-node-1a0a:~# apt-get install -y kubeadm=1.17.1-00 kubelet=1.17.1-00 kubectl=1.17.1-00
+root@lfs458-node-1a0a:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
+
 ```
 < 省略>  
 ```
@@ -130,14 +132,11 @@ kubectl set on hold.
 どのPod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では1 つのクラスタにつき、Pod ネットワークは1 つしか作成できません。今現在CNI-Genie プロジェクトがこの改善に取り組んでいます。   
 コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。    
 本トレーニングで後ほど必要になるNetwork Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトではCNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待するIPv4 アドレス範囲を設定ファイル内から探します。  
-各ファイルへの短縮URL は次のwget コマンドに表示されています。実際のURL はこちらです:  
 
-https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/rbac-kdd.yaml  
-https://docs.projectcalico.org//manifests/calico.yaml  
 
 ```
-root@lfs458-node-1a0a:~# wget https://tinyurl.com/yb4xturm -O rbac-kdd.yaml
-root@lfs459-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.yaml
+root@lfs458-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.yaml
+
 ```
 **10. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
 
@@ -195,21 +194,27 @@ teeを使い、のちの確認のために出力を保存します。
 
 次はkubeadm init の出力です。入力を進める前に次のステップを読みましょう。  
 
-[init] Using Kubernetes version: v1.17.1  
+[init] Using Kubernetes version: v1.18.1  
 [preflight] Running pre-flight checks  
-[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd".
+[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the  
+Docker cgroup driver. The recommended driver is "systemd".  
 ....  
-You can now join any number of the control-plane node running the following command on each as root:  
+You can now join any number of the control-plane node  
+running the following command on each as root:  
+
 kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \  
 --discovery-token-ca-cert-hash sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd \  
 --control-plane --certificate-key 911d41fcada89a18210489afaa036cd8e192b1f122ebb1b79cce1818f642fab8  
 Please note that the certificate-key gives access to cluster sensitive  
 data, keep it secret!  
-As a safeguard, uploaded-certs will be deleted in two hours; If necessary, you can use  
+As a safeguard, uploaded-certs will be deleted in two hours; If  
+necessary, you can use  
 "kubeadm init phase upload-certs --upload-certs" to reload certs afterward.  
-Then you can join any number of worker nodes by running the following on each as root:  
+Then you can join any number of worker nodes by running the following  
+on each as root:  
 kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \  
 --discovery-token-ca-cert-hash sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd  
+
 
 **15. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
@@ -227,14 +232,8 @@ clusters:
 
 **16. クラスタにネットワークプラグインの設定を適用します。**
 
-最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。Calico のより新しいバージョンでは、calico.yaml メインファイルにRBAC を含んでいるかもしれないことに注意しましょう。  
+最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
 
-```
-student@lfs458-node-1a0a:~$ sudo cp /root/rbac-kdd.yaml .
-student@lfs458-node-1a0a:~$ kubectl apply -f rbac-kdd.yaml
-```
-clusterrole.rbac.authorization.k8s.io/calico-node created  
-clusterrolebinding.rbac.authorization.k8s.io/calico-node created  
 ```
 student@lfs458-node-1a0a:~$ sudo cp /root/calico.yaml .
 student@lfs458-node-1a0a:~$ kubectl apply -f calico.yaml
@@ -244,6 +243,7 @@ customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcal
 customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created  
 customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created  
 < 省略>  
+
 
 **17. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
 
