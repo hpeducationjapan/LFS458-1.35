@@ -56,7 +56,7 @@ total 4
 ```
 student@lfs458-node-1a0a:~$ vim PVol.yaml
 ```
-![chap9-6](/uploads/26b2817b31c026accc423b4d0b9bfd90/chap9-6.png)
+![chap9-6](/uploads/0e75b3c7907c5ebf463df2616f6f1cf4/chap9-6.png)
 
 [PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/PVol-0.yaml)
 
