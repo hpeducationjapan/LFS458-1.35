@@ -60,7 +60,7 @@ kind: ConfigMap
 ```
 student@lfs458-node-1a0a:~$ vim simpleshell.yaml
 ```
-![chap9-1](/uploads/dfdc169a832f6c48ab0ff41478f85784/chap9-1.png)
+![chap9-1](/uploads/5515fca0f09300225dcdb284511eac8b/chap9-1.png)
 
 [simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-0.yaml)
 
@@ -83,7 +83,7 @@ pod "shell-demo" deleted
 ```
 student@lfs458-node-1a0a:~$ vim simpleshell.yaml
 ```
-![chap9-2](/uploads/e7a4c24b3cf1e482bbef1e18905d7527/chap9-2.png)
+![chap9-2](/uploads/c380504fe35fc825e3dbec88457174a9/chap9-2.png)
 
 [simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-1.yaml)
 
@@ -108,7 +108,7 @@ pod "shell-demo" deleted
 ```
 student@lfs458-node-1a0a:~$ vim car-map.yaml
 ```
-![chap9-3](/uploads/cb89f3d8f9c071216de2ad198ef4b755/chap9-3.png)
+![chap9-3](/uploads/12846eee335f003f3c4ecfbc27fe7d4b/chap9-3.png)
 
 [car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/car-map.yaml)
 
@@ -122,14 +122,14 @@ configmap/fast-car created
 student@lfs458-node-1a0a:~$ kubectl get configmap fast-car -o yaml
 ```
 
-![chap9-4](/uploads/76f527d63e4394c9fbe5fd7ed5e1a0f4/chap9-4.png)
+![chap9-4](/uploads/3dc86f0c21dfe62bf962989d5e6a831e/chap9-4.png)
 
 
 **9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
 ```
 student@lfs458-node-1a0a:~$ vim simpleshell.yaml
 ```
-![chap9-5](/uploads/dc57e3df29ae72043d11fa811637152c/chap9-5.png)
+![chap9-5](/uploads/c1bd8a3ff10f53e3137a990651889436/chap9-5.png)
 
 [simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-2.yaml)
 
