@@ -16,7 +16,7 @@ No resources found in default namespace.
 ```
 student@lfs458-node-1a0a:~$ vim rs.yaml
 ```
-![chap7-1](/uploads/e2de18acd092fd8d19527fedaf6264a6/chap7-1.png)
+![chap7-1](/uploads/4fada0c1a84a603ec574ad8e24d79a3d/chap7-1.png)
 
 [rs.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter7/labfiles/rs.yaml)
 
