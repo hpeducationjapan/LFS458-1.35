@@ -22,7 +22,9 @@ root@lfs458-worker:~# apt-get install -y docker.io
 ```
 **(b) マスタにcri-o を選択した場合:**
 
-<省略>    
+<省略>  
+続いてKubeadmをインストールします。  
+
 ```
 root@lfs458-worker:~# apt-get install -y vim
 root@lfs458-worker:~# vim /etc/apt/sources.list.d/kubernetes.list
@@ -31,7 +33,7 @@ deb http://apt.kubernetes.io/ kubernetes-xenial main
 
 root@lfs458-worker:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 root@lfs458-worker:~# apt-get update
-root@lfs458-worker:~# apt-get install -y kubeadm=1.17.1-00 kubelet=1.17.1-00 kubectl=1.17.1-00
+root@lfs458-worker:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
 root@lfs458-worker:~# apt-mark hold kubeadm kubelet kubectl
 ```
 
