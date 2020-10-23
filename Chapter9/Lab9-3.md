@@ -12,7 +12,7 @@ No resources found in default namespace.
 ```
 student@lfs458-node-1a0a:~$ vim pvc.yaml
 ```
-![chap9-7](/uploads/c42520f65bc2c25b68b85f06b4289f90/chap9-7.png)
+![chap9-7](/uploads/38d06a1d95a1dbaddf526f0353b9117f/chap9-7.png)
 
 [pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/pvc.yaml)
 
@@ -42,7 +42,7 @@ pvvol-1 1Gi RWX Retain Bound default/pvc-one
 student@lfs458-node-1a0a:~$ cp first.yaml nfs-pod.yaml
 student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
 ```
-![chap9-8](/uploads/de1fa960c4243803c57ac76bbd1a89ee/chap9-8.png)
+![chap9-8](/uploads/1e26a98346453d456b9f94702cc29d0e/chap9-8.png)
 
 [nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/nfs-pod.yaml)
 
