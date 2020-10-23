@@ -8,7 +8,7 @@
 ```
 student@lfs458-node-1a0a:~$ vim job.yaml
 ```
-![chap6-1](/uploads/c29057ce92427efa1261565f4159d3f2/chap6-1.png)
+![chap6-1](/uploads/335168fdd672e3a419ce0d0f98e3c426/chap6-1.png)
 
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-0.yaml)
 
@@ -70,7 +70,7 @@ job.batch "sleepy" deleted
 student@lfs458-node-1a0a:~$ vim job.yaml
 ```
 
-![chap6-2](/uploads/bcbdc0beab488efe259be42e4f89d210/chap6-2.png)
+![chap6-2](/uploads/a09a18344d8dbb1c87a8813f7356d311/chap6-2.png)
 
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-1.yaml)
 
@@ -111,7 +111,7 @@ job.batch "sleepy" deleted
 ```
 student@lfs458-node-1a0a:~$ vim job.yaml
 ```
-![chap6-3](/uploads/df1f03b4c343a6d9377ff59fe6064bd1/chap6-3.png)
+![chap6-3](/uploads/b19f9217aba53145b60fbe375b29785c/chap6-3.png)
 
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-2.yaml)
 
@@ -139,7 +139,7 @@ sleepy 3/5 11s 11s
 ```
 student@lfs458-node-1a0a:~$ vim job.yaml
 ```
-![chap6-4](/uploads/472decccd00d1be6d9942d9dac8bf0fb/chap6-4.png)
+![chap6-4](/uploads/edd37e622c5ea54fddaf4cdb225ad671/chap6-4.png)
 
 [job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-3.yaml)
 
@@ -202,7 +202,7 @@ student@lfs458-node-1a0a:~$ cp job.yaml cronjob.yaml
 ```
 student@lfs458-node-1a0a:~$ vim cronjob.yaml
 ```
-![chap6-5](/uploads/a41ff21861e55936e43cfe22f7836a7f/chap6-5.png)
+![chap6-5](/uploads/ecdb71befe4481852dcf07be6b9f2abc/chap6-5.png)
 
 [cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/cron-job-0.yaml)
 
