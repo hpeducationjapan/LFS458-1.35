@@ -78,7 +78,7 @@ student@lfs458-node-1a0a:.$ python3 -m json.tool v1/serverresources.json
 student@lfs458-node-1a0a:.$ python3 -m json.tool v1/serverresources.json | less
 ```
 
-![chap5-1](/uploads/eb1236a2704ebccda02bb8fe1cbb5471/chap5-1.png)
+![chap5-1](/uploads/7b2eef220f0990953d9f50f798c95172/chap5-1.png)
 
 
 **8. shortName を利用してエンドポイントを表示させます。先ほどのコマンドの出力内容と一致するはずです。**
