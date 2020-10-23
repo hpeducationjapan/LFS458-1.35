@@ -20,7 +20,7 @@ persistentvolume "pvvol-1" deleted
 ```
 student@lfs458-node-1a0a:~$ vim storage-quota.yaml
 ```
-![chap9-9](/uploads/b7d74b6a2fa07b697513ad5d098958d4/chap9-9.png)
+![chap9-9](/uploads/9205809442fcad827acf330532b46392/chap9-9.png)
 
 [storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/storage-quota-0.yaml)
 
@@ -197,7 +197,7 @@ pvvol-1 1Gi RWX Retain Released small/pvc-one 44m
 ```
 student@lfs458-node-1a0a:~$ kubectl get pv/pvvol-1 -o yaml
 ```
-![chap9-10](/uploads/927b8e03d241b3953fb0de227a93564d/chap9-10.png)
+![chap9-10](/uploads/3371b87adc24fc8e7898a86fa58b4c17/chap9-10.png)
 
 
 **18. 現時点ではオブジェクトを削除し、再作成する必要があります。削除プラグインは現在開発中です。まず、Retain ポリシーを利用するVolume を再作成しましょう。**
@@ -259,7 +259,7 @@ resourcequota "storagequota" deleted
 ```
 student@lfs458-node-1a0a:~$ vim storage-quota.yaml
 ```
-![chap9-11](/uploads/da196535331d7e53c98965afd204c545/chap9-11.png)
+![chap9-11](/uploads/47d0cdfac6c70743c6fd9225860eefe1/chap9-11.png)
 
 [storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/storage-quota-1.yaml)
 
@@ -324,7 +324,7 @@ persistentvolume "pvvol-1" deleted
 ```
 student@lfs458-node-1a0a:~$ vim PVol.yaml
 ```
-![chap9-12](/uploads/8f00dd3bb8cd072743760499d3839527/chap9-12.png)
+![chap9-12](/uploads/9f7d5ecf9d5d8a61e82b833774f0f6bf/chap9-12.png)
 
 [PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/PVol-1.yaml)
 
@@ -366,7 +366,7 @@ Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumec
 ```
 student@lfs458-node-1a0a:~$ kubectl -n small edit resourcequota
 ```
-![chap9-13](/uploads/a6e54d2d66c045dea44ac4871012e8d2/chap9-13.png)
+![chap9-13](/uploads/b5af7c0f2a0fe25af067a3a2983ec33e/chap9-13.png)
 
 
 **36. PVC を再作成してみましょう。今回は成功するはずです。次に、Deployment を再作成します。**
