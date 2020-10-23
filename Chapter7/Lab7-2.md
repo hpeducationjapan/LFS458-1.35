@@ -10,7 +10,7 @@ student@lfs458-node-1a0a:~$ cp rs.yaml ds.yaml
 student@lfs458-node-1a0a:~$ vim ds.yaml
 ```
 
-![chap7-2](/uploads/941811b17c52851ebe63a9ddc8904880/chap7-2.png)
+![chap7-2](/uploads/f4604fad700ea2165a4d4d89c4c050b4/chap7-2.png)
 
 [ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter7/labfiles/ds.yaml)
 
