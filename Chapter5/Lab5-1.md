@@ -64,7 +64,7 @@ student@lfs458-node-1a0a:~$ curl --cert ./client.pem --key ./client-key.pem --ca
 < 省略>  
 
 
-**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。このファイルをtar ファイル内に含まれています。**
+**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。このファイルはLFS458-JP 内に含まれています。**
 ```
 student@lfs458-node-1a0a:~$ vim curlpod.json
 ```
