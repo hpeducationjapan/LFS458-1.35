@@ -36,6 +36,6 @@ ds-one-z31r4 1/1 Running 0 2m
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-b1dcv | grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
 以上
