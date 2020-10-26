@@ -35,11 +35,11 @@ student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/
 student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 ```
 {  
-"kind": "NamespaceList",  
-"apiVersion": "v1",  
-"metadata": {  
-"selfLink": "/api/v1/namespaces",  
-"resourceVersion": "86902"  
+&emsp;&emsp;"kind": "NamespaceList",  
+&emsp;&emsp;"apiVersion": "v1",  
+&emsp;&emsp;"metadata": {  
+&emsp;&emsp;&emsp;&emsp;"selfLink": "/api/v1/namespaces",  
+&emsp;&emsp;&emsp;&emsp;"resourceVersion": "86902"  
 < 省略>  
 
 以上  
