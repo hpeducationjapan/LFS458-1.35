@@ -170,16 +170,16 @@ student@lfs458-node-1a0a:~$ kubectl get job sleepy -o yaml
 ```
 < 省略>  
 status:  
-conditions:  
-\- lastProbeTime: 2018-10-16T05:45:14Z  
-lastTransitionTime: 2018-10-16T05:45:14Z  
-message: Job was active longer than specified deadline  
-reason: DeadlineExceeded  
-status: "True"  
-type: Failed  
-failed: 2  
-startTime: 2018-10-16T05:44:59Z  
-succeeded: 3  
+&emsp;&emsp;conditions:  
+&emsp;&emsp;\- lastProbeTime: 2018-10-16T05:45:14Z  
+&emsp;&emsp;&emsp;&emsp;lastTransitionTime: 2018-10-16T05:45:14Z  
+&emsp;&emsp;&emsp;&emsp;message: Job was active longer than specified deadline  
+&emsp;&emsp;&emsp;&emsp;reason: DeadlineExceeded  
+&emsp;&emsp;&emsp;&emsp;status: "True"  
+&emsp;&emsp;&emsp;&emsp;type: Failed  
+&emsp;&emsp;failed: 2  
+&emsp;&emsp;startTime: 2018-10-16T05:44:59Z  
+&emsp;&emsp;succeeded: 3  
 
 **14. Job を削除します。**
 ```
