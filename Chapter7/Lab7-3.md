@@ -56,7 +56,7 @@ ds-one-z31r4 1/1 Running 0 4m8s
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-xc86w |grep Image:
 ```
-Image: nginx:1.12.1-alpine  
+Image: nginx:1.16.1-alpine  
 
 **6. 古い方のPod で実行しているイメージを確認します。バージョンはまだ1.15.1 と表示されるはずです。**
 ```
