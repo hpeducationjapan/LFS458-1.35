@@ -220,7 +220,7 @@ student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-two
 daemonsets "ds-two"  
 REVISION CHANGE-CAUSE  
 1 \<none\>  
-2 \<none\>  
+2 kubectl edit ds ds-two --record=true  
 
 **21. 更新の変更点を確認すると、先に確認した履歴と同じであるはずです。今回は更新の実行にPod の削除を必要としませんでした。**
 ```
