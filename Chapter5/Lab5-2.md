@@ -58,19 +58,19 @@ student@lfs458-node-1a0a:./k8smaster_6443$ find .
 student@lfs458-node-1a0a:.$ python3 -m json.tool v1/serverresources.json
 ```
 {  
-"apiVersion": "v1",  
-"groupVersion": "v1",  
-"kind": "APIResourceList",  
-"resources": [  
-{  
-"kind": "Binding",  
-"name": "bindings",  
-"namespaced": true,  
-"singularName": "",  
-"verbs": [  
-"create"  
-]  
-},  
+&emsp;&emsp;"apiVersion": "v1",  
+&emsp;&emsp;"groupVersion": "v1",  
+&emsp;&emsp;"kind": "APIResourceList",  
+&emsp;&emsp;"resources": [  
+&emsp;&emsp;&emsp;&emsp;{  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"kind": "Binding",  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"name": "bindings",  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"namespaced": true,  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"singularName": "",  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"verbs": [  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"create"  
+&emsp;&emsp;&emsp;&emsp;]  
+&emsp;&emsp;},  
 < 省略>  
 
 **7. 多くのオブジェクトにはshortName（略称）があります。これによってコマンドラインでの利用が容易になります。Endpoint を表示するためのshortName を見つけましょう。**
@@ -93,11 +93,11 @@ kubernetes 10.128.0.3:6443 3h
 student@lfs458-node-1a0a:.$ python3 -m json.tool v1/serverresources.json | grep kind
 ```
 "kind": "APIResourceList",  
-"kind": "Binding",  
-"kind": "ComponentStatus",  
-"kind": "ConfigMap",  
-"kind": "Endpoints",  
-"kind": "Event",  
+&emsp;&emsp;"kind": "Binding",  
+&emsp;&emsp;"kind": "ComponentStatus",  
+&emsp;&emsp;"kind": "ConfigMap",  
+&emsp;&emsp;"kind": "Endpoints",  
+&emsp;&emsp;"kind": "Event",  
 < 省略>  
 
 **10. 他のファイルを見ると、9 個表示されます。**
@@ -105,10 +105,10 @@ student@lfs458-node-1a0a:.$ python3 -m json.tool v1/serverresources.json | grep 
 student@lfs458-node-1a0a:$ python3 -m json.tool apps/v1/serverresources.json | grep kind  
 ```
 "kind": "APIResourceList",  
-"kind": "ControllerRevision",  
-"kind": "DaemonSet",  
-"kind": "DaemonSet",  
-"kind": "Deployment",  
+&emsp;&emsp;"kind": "ControllerRevision",  
+&emsp;&emsp;"kind": "DaemonSet",  
+&emsp;&emsp;"kind": "DaemonSet",  
+&emsp;&emsp;"kind": "Deployment",  
 < 省略>  
 
 **11. システムリソースを解放するため、curlpod を削除します。**
