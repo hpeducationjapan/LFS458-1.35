@@ -61,15 +61,15 @@ student@lfs458-node-1a0a:~$ export token=$(kubectl describe secret default-token
 student@lfs458-node-1a0a:~$ curl https://k8smaster:6443/apis --header "Authorization: Bearer $token" -k
 ```
 {  
-"kind": "APIGroupList",  
-"apiVersion": "v1",  
-"groups": [  
-{  
-"name": "apiregistration.k8s.io",  
-"versions": [  
-{  
-"groupVersion": "apiregistration.k8s.io/v1",  
-"version": "v1"  
+&emsp;&emsp;"kind": "APIGroupList",  
+&emsp;&emsp;"apiVersion": "v1",  
+&emsp;&emsp;"groups": [  
+&emsp;&emsp;&emsp;&emsp;{  
+&emsp;&emsp;&emsp;&emsp;"name": "apiregistration.k8s.io",  
+&emsp;&emsp;&emsp;&emsp;"versions": [  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;{  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"groupVersion": "apiregistration.k8s.io/v1",  
+&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"version": "v1"  
 < 省略>  
 
 **6. 同じコマンドで、今度はAPI v1 の情報を表示します。ただし、パスが/apis から/api/v1 に変わっていることに注意しましょう。**
