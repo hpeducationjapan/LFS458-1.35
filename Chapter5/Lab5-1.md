@@ -44,7 +44,7 @@ student@lfs458-node-1a0a:~$ echo $key | base64 -d - > ./client-key.pem
 student@lfs458-node-1a0a:~$ echo $auth | base64 -d - > ./ca.pem
 ```
 
-**6. 設定ファイルからAPI サーバのURL を確認します。**
+**6. 設定ファイルからAPI サーバのURL を確認します。ホスト名やIP アドレスが異なる場合があります。**
 ```
 student@lfs458-node-1a0a:~$ kubectl config view |grep server
 ```
