@@ -45,8 +45,8 @@ service/nginx exposed
 student@lfs458-node-1a0a:~$ kubectl get svc
 ```
 NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE  
-Kubernetes ClusterIP 10.96.0.1 <none> 443/TCP 4h  
-nginx LoadBalancer 10.104.249.102 <pending> 80:32753/TCP 6s  
+Kubernetes ClusterIP 10.96.0.1 \<none\> 443/TCP 4h  
+nginx LoadBalancer 10.104.249.102 \<pending\> 80:32753/TCP 6s  
 
 **6. 演習用ノードではなくローカルシステムでブラウザを開き、ノードのパブリックIP アドレスと先の出力にある32753 番ポートを利用しましょう。AWS やGCE のようなリモートシステムで演習を実施しているなら、PuTTY やSSH でのアクセス先のパブリックIP アドレスを使います。**
 
