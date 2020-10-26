@@ -7,7 +7,9 @@
 student@lfs458-node-1a0a:~$ kubectl create namespace low-usage-limit
 ```
 namespace/low-usage-limit created 
+```
 student@lfs458-node-1a0a:~$ kubectl get namespace  
+```
 NAME STATUS AGE  
 default Active 1h  
 kube-node-lease Active 1h  
