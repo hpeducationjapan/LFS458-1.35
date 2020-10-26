@@ -42,4 +42,10 @@ student@lfs458-node-1a0a:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 &emsp;&emsp;&emsp;&emsp;"resourceVersion": "86902"  
 < 省略>  
 
+**5. これ以上必要ないのでプロキシサービスを停止してください。前のステップで使用したプロセスID を使用します。あなたのプロ
+セスID は異なるはずです。**
+```
+student@lfs458-node-1a0a:~$ kill 22500
+```
+
 以上  
