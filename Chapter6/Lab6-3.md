@@ -242,10 +242,57 @@ sleepy-1539722040 1/1 5s 5m17s
 sleepy-1539722160 1/1 6s 3m17s  
 sleepy-1539722280 1/1 6s 77s  
 
-**5. CronJob を削除します。(エラーの場合は名前を確認してください)**
+**5. Job が10 秒以上起動したままの場合、停止するようにします。sleep コマンドの引数を30 秒に変更してから、activeDeadlineSeconds:の行をコンテナに追加します。**
+
+```
+student@lfs458-node-1a0a:~$ vim cronjob.yaml
+```
+
+![chap6-7](/uploads/2b197b90ddd441fd266d781b168b2586/chap6-7.png)
+
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.18/-/blob/master/Chapter6/labfiles/cron-job-1.yaml)
+
+**6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。**
 ```
 student@lfs458-node-1a0a:~$ kubectl delete cronjobs.batch sleepy
 ```
 cronjob.batch "sleepy" deleted  
+```
+student@lfs458-node-1a0a:~$ kubectl create -f cronjob.yaml
+```
+cronjob.batch/sleepy created  
+```
+student@lfs458-node-1a0a:~$ kubectl get jobs
+```
+NAME COMPLETIONS DURATION AGE  
+sleepy-1539723240 0/1 61s 61s  
+```
+student@lfs458-node-1a0a:~$ kubectl get cronjobs.batch
+```
+NAME SCHEDULE SUSPEND ACTIVE LAST SCHEDULE AGE  
+sleepy */2 * * * * False 1 72s 94s  
+```
+student@lfs458-node-1a0a:~$ kubectl get jobs
+```
+NAME COMPLETIONS DURATION AGE  
+sleepy-1539723240 0/1 75s 75s  
+```
+student@lfs458-node-1a0a:~$ kubectl get jobs
+```
+NAME COMPLETIONS DURATION AGE  
+sleepy-1539723240 0/1 2m19s 2m19s  
+sleepy-1539723360 0/1 19s 19s  
+```
+student@lfs458-node-1a0a:~$ kubectl get cronjobs.batch
+```
+NAME SCHEDULE SUSPEND ACTIVE LAST SCHEDULE AGE  
+sleepy */2 * * * * False 2 31s 2m53s  
+
+**7. 最後にCronJob を削除します。**
+```
+student@lfs458-node-1a0a:~$ kubectl delete cronjobs.batch sleepy
+```
+cronjob.batch "sleepy" deleted  
+
 
 以上
