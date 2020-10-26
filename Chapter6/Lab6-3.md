@@ -172,11 +172,11 @@ student@lfs458-node-1a0a:~$ kubectl get job sleepy -o yaml
 status:  
 &emsp;&emsp;conditions:  
 &emsp;&emsp;\- lastProbeTime: 2018-10-16T05:45:14Z  
-&emsp;&emsp;&emsp;&emsp;lastTransitionTime: 2018-10-16T05:45:14Z  
-&emsp;&emsp;&emsp;&emsp;message: Job was active longer than specified deadline  
-&emsp;&emsp;&emsp;&emsp;reason: DeadlineExceeded  
-&emsp;&emsp;&emsp;&emsp;status: "True"  
-&emsp;&emsp;&emsp;&emsp;type: Failed  
+&emsp;&emsp;&nbsp;&nbsp;lastTransitionTime: 2018-10-16T05:45:14Z  
+&emsp;&emsp;&nbsp;&nbsp;message: Job was active longer than specified deadline  
+&emsp;&emsp;&nbsp;&nbsp;reason: DeadlineExceeded  
+&emsp;&emsp;&nbsp;&nbsp;status: "True"  
+&emsp;&emsp;&nbsp;&nbsp;type: Failed  
 &emsp;&emsp;failed: 2  
 &emsp;&emsp;startTime: 2018-10-16T05:44:59Z  
 &emsp;&emsp;succeeded: 3  
