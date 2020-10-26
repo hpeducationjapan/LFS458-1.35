@@ -30,9 +30,9 @@ student@lfs458-node-1a0a:~$ kubectl edit ds ds-one
 status:  
 ....  
 
-**3. nginx サーバの新しいバージョンを利用するようにDaemonSet を更新しましょう。今回はedit コマンドではなくset コマンドを利用します。バージョンは1.12.1-alpine に設定します。**
+**3. nginx サーバの新しいバージョンを利用するようにDaemonSet を更新しましょう。今回はedit コマンドではなくset コマンドを利用します。バージョンは1.16.1-alpine に設定します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl set image ds ds-one nginx=nginx:1.12.1-alpine
+student@lfs458-node-1a0a:~$ kubectl set image ds ds-one nginx=nginx:1.16.1-alpine
 ```
 daemonset.apps/ds-one image updated  
 
