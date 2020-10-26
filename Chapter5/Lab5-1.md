@@ -68,24 +68,8 @@ student@lfs458-node-1a0a:~$ curl --cert ./client.pem --key ./client-key.pem --ca
 ```
 student@lfs458-node-1a0a:~$ vim curlpod.json
 ```
-{  
-"kind": "Pod",  
-"apiVersion": "v1",  
-"metadata":{  
-"name": "curlpod",  
-"namespace": "default",  
-"labels": {  
-"name": "examplepod"  
-}  
-},  
-"spec": {  
-"containers": [{  
-"name": "nginx",  
-"image": "nginx",  
-"ports": [{"containerPort": 80}]  
-}]  
-}  
-}  
+
+![chap5-2](/uploads/26d5dcc170fa834f547133bf90e73462/chap5-2.png)
 
 [curlpod.json](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter5/labfiles/curlpod.json)
 
