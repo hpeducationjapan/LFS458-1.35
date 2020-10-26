@@ -141,7 +141,9 @@ student@lfs458-node-1a0a:~$ kubectl get svc nginx
 ```
 NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE  
 nginx ClusterIP 10.100.61.122 <none> 80/TCP 3m  
+```
 student@lfs458-node-1a0a:~$ kubectl get ep nginx  
+```
 NAME ENDPOINTS AGE  
 nginx 192.168.1.5:80 26s  
 
