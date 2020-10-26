@@ -40,7 +40,7 @@ daemonset.apps/ds-one image updated
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-b1dcv |grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
 **5. Pod を削除します。代わりのPod が起動するまで待ち、もう一度バージョンを確認します。**
 ```
@@ -58,11 +58,11 @@ student@lfs458-node-1a0a:~$ kubectl describe po ds-one-xc86w |grep Image:
 ```
 Image: nginx:1.12.1-alpine  
 
-**6. 古い方のPod で実行しているイメージを確認します。バージョンはまだ1.11.1 と表示されるはずです。**
+**6. 古い方のPod で実行しているイメージを確認します。バージョンはまだ1.15.1 と表示されるはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-z31r4 |grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
 **7. DaemonSet の変更履歴を確認します。2 件の履歴があるはずです。--record オプションを使っていなかったので、なぜこのオブジェクトを更新したのかわからなくなっています。**
 ```
@@ -82,7 +82,7 @@ Pod Template:
 Labels: system=DaemonSetOne  
 Containers:  
 nginx:  
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 Port: 80/TCP  
 Environment: \<none\>  
 Mounts: \<none\>  
@@ -91,7 +91,7 @@ Volumes: \<none\>
 student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-one --revision=2
 ```
 ....  
-Image: nginx:1.12.1-alpine  
+Image: nginx:1.16.1-alpine  
 .....  
 
 **9. kubectl rollout undo を利用してDaemonSet を過去のバージョンに戻しましょう。まだOnDelete 機能を利用しているので、Pod に変更はないはずです。**
@@ -102,7 +102,7 @@ daemonset.apps/ds-one rolled back
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-xc86w |grep Image:
 ```
-Image: nginx:1.12.1-alpine  
+Image: nginx:1.16.1-alpine  
 
 **10. Pod を削除し、代わりのPod が作成されるのを待ってから、もう一度イメージのバージョンを確認しましょう。**
 ```
@@ -119,13 +119,13 @@ ds-one-z31r4 1/1 Running 0 28m
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-one-qc72k |grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
-**11. DaemonSet の詳細を確認します。イメージがv1.11.1 と表示されるはずです。**
+**11. DaemonSet の詳細を確認します。イメージがv1.15.1 と表示されるはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl describe ds |grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
 **12. DaemonSet の現在の設定をYAML で出力します。出力内容の終わりの方のupdateStrategy を探します。**
 ```
@@ -176,14 +176,14 @@ ds-two-kzp9g 1/1 Running 0 5m
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-two-10khc |grep Image:
 ```
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 
-**16. 設定ファイルを修正し、イメージを1.12.1-alpine のような新しいバージョンに設定しましょう。**
+**16. 設定ファイルを修正し、イメージを1.16.1-alpine のような新しいバージョンに設定しましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl edit ds ds-two
 ```
 ....  
-\- image: nginx:1.12.1-alpine  
+\- image: nginx:1.16.1-alpine  
 .....  
 
 **17. DaemonSet の作成時からの経過時間を確認します。確認したタイミングによりますが、作成時からの経過時間は10 分程になっているはずです。**
@@ -207,7 +207,7 @@ ds-two-8lx7k 1/1 Running 0 32s
 ```
 student@lfs458-node-1a0a:~$ kubectl describe po ds-two-8lx7k |grep Image:
 ```
-Image: nginx:1.12.1-alpine  
+Image: nginx:1.16.1-alpine  
 
 **20. ロールアウトのステータスとDaemonSet の履歴を確認します。**
 ```
@@ -227,7 +227,7 @@ REVISION CHANGE-CAUSE
 student@lfs458-node-1a0a:~$ kubectl rollout history ds ds-two --revision=2
 ```
 ...  
-Image: nginx:1.12.1-alpine  
+Image: nginx:1.16.1-alpine  
 
 **22. 最後にDaemonSet を削除します。**
 ```
