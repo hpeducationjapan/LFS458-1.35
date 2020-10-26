@@ -80,7 +80,7 @@ student@lfs458-node-1a0a:~$ kubectl get deployment
 NAME READY UP-TO-DATE AVAILABLE AGE  
 nginx 1/1 1 1 7m  
 
-**10. 既存のオブジェクトは、すぐに利用可能なYAML 出力として表示できます。既存のnginx Deployment を見てみましょう。–export オプションではより詳細な情報を出力することに注目しましょう。このフラグは非推奨なので、いずれ削除されるかもしれません。**
+**10. 既存のオブジェクトは、すぐに利用可能なYAML 出力として表示できます。既存のnginx Deployment を見てみましょう。–export オプションではより詳細な情報を出力することに注目しましょう。このフラグは非推奨なので、いずれ削除されるかもしれません。出力の詳細にて違いを確認してください。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployments nginx --export -o yaml
 ```
