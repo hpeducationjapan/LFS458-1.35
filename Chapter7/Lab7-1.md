@@ -45,7 +45,7 @@ Pod Template:
 Labels: system=ReplicaOne  
 Containers:  
 nginx:  
-Image: nginx:1.11.1  
+Image: nginx:1.15.1  
 Port: 80/TCP  
 Host Port: 0/TCP  
 Environment: <none>  
