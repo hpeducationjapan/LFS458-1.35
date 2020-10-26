@@ -178,9 +178,9 @@ student@lfs458-node-1a0a:~$ kubectl describe po ds-two-10khc |grep Image:
 ```
 Image: nginx:1.15.1  
 
-**16. 設定ファイルを修正し、イメージを1.16.1-alpine のような新しいバージョンに設定しましょう。**
+**16. 設定ファイルを修正し、イメージを1.16.1-alpine のような新しいバージョンに設定しましょう。--record オプションを含めます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl edit ds ds-two
+student@lfs458-node-1a0a:~$ kubectl edit ds ds-two --record
 ```
 ....  
 \- image: nginx:1.16.1-alpine  
