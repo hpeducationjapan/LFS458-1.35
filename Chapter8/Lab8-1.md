@@ -45,6 +45,42 @@ namespace/accounting" created
 student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
 ```
 deployment.apps/nginx-one created  
+
+**5. Pod のステータスを確認しましょう。Running 状態ではないはずです。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
+```
+NAME READY STATUS RESTARTS AGE  
+nginx-one-74dd9d578d-fcpmv 0/1 Pending 0 4m  
+nginx-one-74dd9d578d-r2d67 0/1 Pending 0 4m  
+
+**6. Pod の詳細を確認してみましょう。出力の最後尾にあるEvents に、Pod がNode に割り当てられていない理由が表示されています。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting describe pod nginx-one-74dd9d578d-fcpmv
+```
+Name: nginx-one-74dd9d578d-fcpmv  
+Namespace: accounting  
+Node: \<none\>  
+\< 省略\>  
+Events:  
+Type Reason Age From ....  
+---- ------ ---- ----  
+Warning FailedScheduling \<unknown\> default-scheduler  
+0/2 nodes are available: 2 node(s) didn't match node selector.  
+
+**7. セカンダリノードにLabel を付与します。値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl label node lfs458-worker system=secondOne
+```
+node/lfs458-worker labeled  
+```
+student@lfs458-node-1a0a:~$ kubectl get nodes --show-labels
+```
+NAME STATUS ROLES AGE VERSION LABELS  
+lfs458-node-1a0a Ready master 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io hostname=lfs458-node-1a0a,node-role.kubernetes.io/master=  
+lfs458-worker Ready \<none\> 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io hostname=lfs458-worker,system=secondOne  
+
+**8. accounting Namespace のPod を一覧表示してみましょう。まだPending 状態のものがあるかもしれません。Deployment を作成してからあまり時間が経っていないと、設定したLabel の値をシステムがまだ確認していない場合があるからです。1 分経ってもPod がPending と表示されたままの場合、Pod を1 つ削除してみましょう。Pod を削除した後に再確認すると、2 つのPod がRunning 状態になっているはずです。状態を変更したことにより、Deployment コントローラが両方のPod の状態を確認したからです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
 ```
@@ -52,7 +88,7 @@ NAME READY STATUS RESTARTS AGE
 nginx-one-74dd9d578d-fcpmv 1/1 Running 0 10m  
 nginx-one-74dd9d578d-sts5l 1/1 Running 0 3s  
 
-**5. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
+**9. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get pods -l system=secondary --all-namespaces
 ```
@@ -60,20 +96,20 @@ NAMESPACE NAME READY STATUS RESTARTS AGE
 accounting nginx-one-74dd9d578d-fcpmv 1/1 Running 0 20m  
 accounting nginx-one-74dd9d578d-sts5l 1/1 Running 0 9m  
 
-**6. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
+**10. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl -n accounting expose deployment nginx-one
 ```
 service/nginx-one exposed  
 
-**7. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
+**11. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
 ```
 student@lfs458-node-9q6r:~$ kubectl -n accounting get ep nginx-one
 ```
 NAME ENDPOINTS AGE  
 nginx-one 192.168.1.72:8080,192.168.1.73:8080 47s  
 
-**8. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
+**12. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
 ```
 student@lfs458-node-1a0a:~$ curl 192.168.1.72:8080
 ```
@@ -87,7 +123,7 @@ student@lfs458-node-1a0a:~$ curl 192.168.1.72:80
 \<title\>Welcome to nginx!\<\/title\>  
 \< 省略\>  
 
-**9. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
+**13. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy nginx-one
 ```
