@@ -24,14 +24,19 @@ student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-0.yaml)
  
+**2. クラスタ内のノードのLabel を一覧表示してみましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl get nodes --show-labels
+```
+\< 省略\>
 
-**2. 次のコマンドを実行し、エラーの原因を探してみましょう。accounting namespace が見つからないというエラーが表示されるはずです。**
+**3. 次のコマンドを実行し、エラーの原因を探してみましょう。accounting namespace が見つからないというエラーが表示されるはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
 ```
 Error from server (NotFound): error when creating　"nginx-one.yaml": namespaces "accounting" not found  
 
-**3. accounting Namespace を作成し、Deployment を再作成してみましょう。今回はエラーは起きないはずです。**
+**4. accounting Namespace を作成し、Deployment を再作成してみましょう。今回はエラーは起きないはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl create ns accounting
 ```
@@ -47,7 +52,7 @@ NAME READY STATUS RESTARTS AGE
 nginx-one-74dd9d578d-fcpmv 1/1 Running 0 10m  
 nginx-one-74dd9d578d-sts5l 1/1 Running 0 3s  
 
-**4. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
+**5. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get pods -l system=secondary --all-namespaces
 ```
@@ -55,20 +60,20 @@ NAMESPACE NAME READY STATUS RESTARTS AGE
 accounting nginx-one-74dd9d578d-fcpmv 1/1 Running 0 20m  
 accounting nginx-one-74dd9d578d-sts5l 1/1 Running 0 9m  
 
-**5. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
+**6. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl -n accounting expose deployment nginx-one
 ```
 service/nginx-one exposed  
 
-**6. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
+**7. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
 ```
 student@lfs458-node-9q6r:~$ kubectl -n accounting get ep nginx-one
 ```
 NAME ENDPOINTS AGE  
 nginx-one 192.168.1.72:8080,192.168.1.73:8080 47s  
 
-**7. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
+**8. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
 ```
 student@lfs458-node-1a0a:~$ curl 192.168.1.72:8080
 ```
@@ -82,7 +87,7 @@ student@lfs458-node-1a0a:~$ curl 192.168.1.72:80
 \<title\>Welcome to nginx!\<\/title\>  
 \< 省略\>  
 
-**8. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
+**9. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy nginx-one
 ```
