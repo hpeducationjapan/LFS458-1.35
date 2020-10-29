@@ -28,6 +28,9 @@ student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy -l system=second
 ```
 deployment.apps "nginx-one" deleted  
 
-
+**5. セカンダリノードからLabel を削除しましょう。ここでの書式は、削除したいキー（この場合はsystem）の直後にマイナス記号を付けます。**
+```
+student@lfs458-node-1a0a:~$ kubectl label node lfs458-worker systemnode lfs458-worker labeled
+```
 
 以上
