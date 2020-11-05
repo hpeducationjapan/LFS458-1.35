@@ -248,8 +248,8 @@ requests.storage 200Mi 500Mi
 ```
 student@lfs458-node-1a0a:~$ kubectl -n small get resourcequota
 ```
-NAME CREATED AT  
-storagequota 2019-11-25T04:10:02Z  
+NAME           AGE     REQUEST                                                       LIMIT  
+storagequota   8m11s   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi  
 ```
 student@lfs458-node-1a0a:~$ kubectl -n small delete resourcequota storagequota
 ```
