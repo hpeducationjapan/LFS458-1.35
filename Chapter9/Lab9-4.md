@@ -36,8 +36,8 @@ namespace/small created
 student@lfs458-node-1a0a:~$ kubectl describe ns small
 ```
 Name: small  
-Labels: <none>  
-Annotations: <none>  
+Labels: \<none\>  
+Annotations: \<none\>  
 Status: Active  
 No resource quota. 
 No resource limits.  
