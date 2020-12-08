@@ -27,13 +27,13 @@ Kubernetes の学習中はすべてのファイアウォールを無効にして
 いくつかの演習では、この教材に含んでいるYAML ファイルを使用します。可能なときは、ファイルを自分で書くことをおすすめします。YAML の書式には、空白やインデントに関して覚えた方がよいルールがあるからです。重要な注意点として、YAML ファイル内ではタブを使用しないでください。インデントの仕様で、スペースのみ使用可能です。  
 <br>
 PDF を使用している場合は、コピーして貼り付けする場合、通常シングルクォート（’）が正しく反映されずに、バッククォート（‘）になってしまいます。そのためこれは手作業で直す必要があります。YAML ファイルは圧縮してtar ファイルとしても載せています。こちらのURL でこれらのリソースを確認できます:  
-https://training.linuxfoundation.org/cm/LFS458  
-ログインする際は、ユーザ名：LFtraining パスワード：Penguin2014 を利用してください。  
+https://training.linuxfoundation.org/cm/LFS458-JP  
+ログインする際は、ユーザ名：LFtraining   パスワード：Penguin2014 を利用してください。  
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
-$ tar -xvf LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2
+$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.19-u1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
+$ tar -xvf LFS458-JP_V1.19-u1_SOLUTIONS.tar.bz2
 
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
@@ -64,12 +64,30 @@ Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.
 
 **2. root になってシステムのアップデートとアップグレードを行います。**
 
-いくつか入力が必要となるかもしれません。再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
+いくつか入力が必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
 student@lfs458-node-1a0a:~$ sudo -i
 root@lfs458-node-1a0a:~# apt-get update && apt-get upgrade -y
 ```
 < 省略>  
+You can choose this option to avoid being prompted; instead,  
+all necessary restarts will be done for you automatically  
+so you can avoid being asked questions on each library upgrade.  
+
+```
+Restart services during package upgrades without asking? [yes/no] yes
+```
+< 省略>  
+A new version (/tmp/fileEbke6q) of configuration file /etc/ssh/sshd_config is  
+available, but the version installed currently has been locally modified.  
+<br>  
+1. install the package maintainer's version  
+2. keep the local version currently installed  
+3. show the differences between the versions  
+4. show a side-by-side difference between the versions  
+5. show a 3-way difference between available versions  
+6. do a 3-way merge between available versions  
+7. start a new shell to examine the situation  
 
 **3. nano、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習ではvim を使います。**
 ```
@@ -77,7 +95,7 @@ root@lfs458-node-1a0a:~# apt-get install -y vim
 ```
 < 省略>  
 
-**4. Dockerをインストールします**
+**4. Docker をインストールします。**
 
 コンテナ環境の主な選択肢はDocker とcri-o です。cri-o は、Ubuntu 上でkubeadm を用いてクラスタを構築する際のデフォルトになっていないため、この講座ではDocker を推奨します。cri-o エンジンはRed Hat 製品のデフォルトで、他でも採用され始めています。本番環境ではまだ広く利用されていませんが、利用してみたい方のためにここで紹介しています。Docker のインストールは1 コマンドで済みます。現時点では、crio のインストールと設定には多数の手順が必要です。さらなる課題に挑戦したければ、cri-o を使いましょう。そうでなければ、Docker をインストールしてください。Docker とcri-o のどちらか1 つをインストールしてください。もし両方がインストールされていると、kubeadm の初期化プロセスはDocker を利用します。また、cri-o を選択した場合は、このテキストと異なる出力となる場合があることに注意しましょう。  
 
@@ -89,6 +107,7 @@ root@lfs458-node-1a0a:~# apt-get install -y docker.io
 
 **(b) CRI-O を使用する場合:**  
 < 省略>  
+テキストを参照して下さい。  
 
 **5. Kubernetes 用に新しいリポジトリを追加します。**
 
