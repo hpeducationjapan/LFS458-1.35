@@ -32,7 +32,7 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
+$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
 $ tar -xvf LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2
 
 ```
