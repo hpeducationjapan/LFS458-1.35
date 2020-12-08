@@ -163,7 +163,7 @@ root@lfs458-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.ya
 ```
 root@lfs458-node-1a0a:~# less calico.yaml
 ```
-![chap3-1](/uploads/5977c483f198f39c3e17a9be1b494674/chap3-1.png)
+![chap3-1](/uploads/f3fc3ebf2b62dc4da5c8e1e95023d46e/chap3-1.png)
 
 [calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/calico.yaml)
 
@@ -196,7 +196,7 @@ root@lfs458-node-1a0a:~# vim /etc/hosts
 ```
 root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
 ```
-![chap3-2](/uploads/352e8c86a5ffb256c7751fa2bf401625/chap3-2.png)
+![chap3-2](/uploads/19d0c4b4eae4cea00074a86194d10e65/chap3-2.png)
 
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
 
