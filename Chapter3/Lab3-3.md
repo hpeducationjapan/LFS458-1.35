@@ -6,8 +6,8 @@
 student@lfs458-node-1a0a:~$ kubectl get node
 ```
 NAME STATUS ROLES AGE VERSION  
-lfs458-worker Ready <none> 50s v1.17.1  
-lfs458-node-1a0a Ready master 28m v1.17.1  
+lfs458-worker Ready <none> 50s v1.18.1  
+lfs458-node-1a0a Ready master 28m v1.18.1  
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
 ```
