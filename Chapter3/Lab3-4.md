@@ -123,6 +123,7 @@ deployment.apps/nginx replaced
 **16. Pod とDeployment を確認します。両者のAGE を確認し、Pod が再作成されたことを確認しましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deploy,pod
+
 NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/nginx   1/1     1            1           9m15s
 
