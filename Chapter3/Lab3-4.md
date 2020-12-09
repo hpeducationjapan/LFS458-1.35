@@ -11,7 +11,7 @@ deployment.apps/nginx created
 student@lfs458-node-1a0a:~$ kubectl get deployments
 ```
 NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx 1/1 1 1 8s  
+nginx &emsp;&emsp;1/1 &emsp;1 &emsp;&emsp;&emsp;&emsp;1 &emsp;&emsp;&emsp;&emsp;8s  
 
 **2. Deployment の詳細を確認します。サブコマンドやリソースは自動補完を利用できることをお忘れなく。**
 ```
@@ -70,7 +70,7 @@ student@lfs458-node-1a0a:~$ diff first.yaml second.yaml
 
 **9. 生の出力を使って作業したので、今度は便利なYAML やJSON を作成する別の2 つの方法を見てみましょう。--dry-run オプションを使用して、オブジェクトを作成せずに内容を確認します。先のnginx Deployment のみが見つかるはずです。この出力には、以前削除したオブジェクト固有の情報は含んでいませんが、apiVersion などのさまざまな出力を含みます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl create deployment two --image=nginx --dry-run -o yaml
+student@lfs458-node-1a0a:~$ kubectl create deployment two --image=nginx --dry-run=client -o yaml
 ```
 ![chap3-4](/uploads/58d9a23f4a1ee63e490145ab4aed0c72/chap3-4.png)
 
@@ -78,17 +78,17 @@ student@lfs458-node-1a0a:~$ kubectl create deployment two --image=nginx --dry-ru
 student@lfs458-node-1a0a:~$ kubectl get deployment
 ```
 NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx 1/1 1 1 7m  
+nginx &emsp;&emsp;1/1 &emsp;1 &emsp;&emsp;&emsp;&emsp;1 &emsp;&emsp;&emsp;&emsp;7m  
 
-**10. 既存のオブジェクトは、すぐに利用可能なYAML 出力として表示できます。既存のnginx Deployment を見てみましょう。–export オプションではより詳細な情報を出力することに注目しましょう。このフラグは非推奨なので、いずれ削除されるかもしれません。出力の詳細にて違いを確認してください。**
+**10. 既存のオブジェクトは、すぐに利用可能なYAML 出力として表示できます。既存のnginx Deployment を見てみましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get deployments nginx --export -o yaml
+student@lfs458-node-1a0a:~$ kubectl get deployments nginx -o yaml
 ```
 ![chap3-5](/uploads/c355b3be18fc943a4cfd92e242553f27/chap3-5.png)
 
 **11. JSON 出力としても表示することができます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get deployment nginx --export -o json
+student@lfs458-node-1a0a:~$ kubectl get deployment nginx -o json
 ```
 ![chap3-6](/uploads/ac4d5f63c96e2d5d1a19884737f8342c/chap3-6.png)
 
@@ -123,11 +123,12 @@ deployment.apps/nginx replaced
 **16. Pod とDeployment を確認します。両者のAGE を確認し、Pod が再作成されたことを確認しましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deploy,pod
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx   1/1     1            1           9m15s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/nginx-d46f5678b-x9872   1/1     Running   0          32s
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-deployment.apps/nginx 1/1 1 1 2m4s  
-NAME READY STATUS RESTARTS AGE  
-pod/nginx-7db75b8b78-qjffm 1/1 Running 0 8s  
 
 **17. リソースを再度公開します。今回は成功するはずです。**
 ```
@@ -138,14 +139,17 @@ service/nginx exposed
 **18. Service の設定を検証します。まずはService を確認してから、エンドポイントの情報を確認しましょう。現在のエンドポイントがClusterIP ではないことに注目しましょう。Calico がClusterIP を提供します。Endpoint はkubelet とkube-proxy が提供します。現在のエンドポイントのIP アドレスを書き留めておきます。次の例では192.168.1.5:80 です。後述の手順でこの情報を使います。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get svc nginx
+
+NAME    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+nginx   ClusterIP   10.100.61.122   <none>        80/TCP    3m
 ```
-NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE  
-nginx ClusterIP 10.100.61.122 <none> 80/TCP 3m  
+ 
 ```
-student@lfs458-node-1a0a:~$ kubectl get ep nginx  
+student@lfs458-node-1a0a:~$ kubectl get ep nginx
+
+NAME    ENDPOINTS        AGE
+nginx   192.168.1.5:80   26s  
 ```
-NAME ENDPOINTS AGE  
-nginx 192.168.1.5:80 26s  
 
 **19. コンテナがどのノードで起動しているかを確認します。そのノードにログインし、tcpdump を利用してtunl0 すなわち0 番目のトンネルのインターフェイスでトラフィックを確認しましょう。この例では2 つめのノードです。cali で始まるインターフェイスでのトラフィックが見えるかもしれません。次のステップでcurl を実行している間は、このコマンドを実行したまままにしておきます。HTTP: HTTP/1.1 200 OK と、それと同じシーケンスに対するack レスポンスが表示されるはずです。**  
 ```
@@ -174,34 +178,39 @@ student@lfs458-node-1a0a:~$ curl 192.168.1.5:80
 **21. Deployment を1 つのウェブサーバから3 つのウェブサーバにスケールアップしましょう。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment nginx
+
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+nginx   1/1     1            1           12m
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx 1/1 1 1 12m  
 ```
 student@lfs458-node-1a0a:~$ kubectl scale deployment nginx --replicas=3
+
+deployment.apps/nginx scaled
 ```
-deployment.apps/nginx scaled  
 ```
-student@lfs458-node-1a0a:~$ kubectl get deployment nginx
+student@lfs458-node-1a0a:~$ 
+
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+nginx   3/3     3            3           12m
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx 3/3 3 3 12m  
 
 **22. 現在のエンドポイントを確認しましょう。3 つあるはずです。もし前述のUP-TO-DATE が3 であるのにAVAILABLE が2 となっている場合は、数秒待ってもう一度試します。デプロイが完了するまで時間がかかっているかもしれません。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get ep nginx
+
+NAME    ENDPOINTS                                      AGE
+nginx   192.168.0.3:80,192.168.1.5:80,192.168.1.6:80   7m40s
 ```
-NAME ENDPOINTS AGE  
-nginx 192.168.0.3:80,192.168.1.5:80,192.168.1.6:80 7m40s  
 
 **23. nginx Deployment の内の一番古いPod を探し当てて、削除します。長い名前にはTab キーを活用しましょう。AGE フィールドを確認し、一番長く起動しているPod を見つけましょう。Pod を削除するとき、tcpdump を実行中のもう1 つのターミナルで何らかの動きがあるはずです。192.168.0 のアドレスを持つPod はおそらくマスタにあり、192.168.1 のアドレスを持つPod はワーカノードにあるでしょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get po -o wide
+student@lfs458-node-1a0a:~$ 
+
+NAME                     READY   STATUS    RESTARTS   AGE   IP                
+nginx-1423793266-7f1qw   1/1     Running   0          14m   192.168.1.5
+nginx-1423793266-8w2nk   1/1     Running   0          86s   192.168.1.6 
+nginx-1423793266-fbt4b   1/1     Running   0          86s   192.168.0.3
 ```
-NAME READY STATUS RESTARTS AGE IP  
-nginx-1423793266-7f1qw 1/1 Running 0 14m 192.168.1.5  
-nginx-1423793266-8w2nk 1/1 Running 0 86s 192.168.1.6  
-nginx-1423793266-fbt4b 1/1 Running 0 86s 192.168.0.3  
 ```
 student@lfs458-node-1a0a:~$ kubectl delete po nginx-1423793266-7f1qw
 ```
@@ -210,18 +219,20 @@ pod "nginx-1423793266-7f1qw" deleted
 **24. 1～2 分待ってから、もう一度Pod を確認しましょう。1 つが他より新しくなっているはずです。次の例では、AGE が4 分ではなく9 秒になっています。tcpdump がそのコンテナのveth インターフェイスを利用していたら、エラーが起こります。また、オブジェクトには短い名前を使用していることにも注意してください。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get po
+
+NAME                     READY   STATUS    RESTARTS   AGE                
+nginx-1423793266-13p69   1/1     Running   0          9s 
+nginx-1423793266-8w2nk   1/1     Running   0          4m1s  
+nginx-1423793266-fbt4b   1/1     Running   0          4m1s
 ```
-NAME READY STATUS RESTARTS AGE  
-nginx-1423793266-13p69 1/1 Running 0 9s  
-nginx-1423793266-8w2nk 1/1 Running 0 4m1s  
-nginx-1423793266-fbt4b 1/1 Running 0 4m1s  
 
 **25. 再度エンドポイントを確認します。先ほど確認したエンドポイントのIP アドレスが1 つ変わっています。どのPod を削除しても、Service が他のバックエンドのPod にトラフィックを転送するはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get ep nginx
+
+NAME    ENDPOINTS                                      AGE
+nginx   192.168.0.3:80,192.168.1.6:80,192.168.1.7:80   12m
 ```
-NAME ENDPOINTS AGE  
-nginx 192.168.0.3:80,192.168.1.6:80,192.168.1.7:80 12m  
 
 **26. ClusterIP のIP アドレスやエンドポイントのIP アドレスのどれかを利用して、再度ウェブサーバへアクセスします。エンドポイントが変わってしまっても、依然としてウェブサーバへアクセスできます。なお、これらのIP アドレスに対するアクセスはクラスタ内からのみ可能です。完了したらctrl-c を使ってtcpdump コマンドを停止します。**
 ```
