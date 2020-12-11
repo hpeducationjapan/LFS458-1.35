@@ -103,7 +103,7 @@ ca.crt namespace token
 ```
 **9. 最後にbusybox Pod を削除します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pod busybox
+student@master:~$ kubectl delete pod busybox
 ```
 pod "busybox" deleted  
 
