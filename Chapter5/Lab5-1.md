@@ -70,7 +70,7 @@ student@master:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.
 student@master:~$ vim curlpod.json
 ```
 
-![chap5-2](/uploads/26d5dcc170fa834f547133bf90e73462/chap5-2.png)
+![chap5-2](/uploads/6a137493b12f6f0faf79646c272ca7a9/chap5-2.png)
 
 [curlpod.json](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter5/labfiles/curlpod.json)
 
