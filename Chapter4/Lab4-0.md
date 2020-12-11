@@ -39,8 +39,7 @@ student@master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
 # cd /etc/kubernetes/pki/etcd
 # echo *
 ```
- ca.crt ca.key healthcheck-client.crt healthcheck-client.key  
- peer.crt peer.key server.crt server.key  
+ ca.crt ca.key healthcheck-client.crt healthcheck-client.key peer.crt peer.key server.crt server.key  
 
 **(c) 利用できるコマンドに制限のあるシェルでは特に、環境変数を利用することで、各鍵ファイルの名前の入力を省略することができます。コンテナのシェルからログアウトし、必要なファイルそれぞれへのパスを指定します。**
 ```
