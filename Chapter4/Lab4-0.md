@@ -18,7 +18,7 @@ student@master:~$ sudo grep data-dir /etc/kubernetes/manifests/etcd.yaml
 student@master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
 ```
 
-**コンテナ内で操作**
+**etcd コンテナ内で操作**
 
 **(a) etcdctl コマンドの引数とオプションを確認します。少し時間をかけて利用可能なオプションや引数を確認しましょ
 う。Bourne shell では利用できないかもしれませんが、一度タイプしたあとは、コマンドと引数をコピー・ペーストし
