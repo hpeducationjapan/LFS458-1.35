@@ -57,7 +57,7 @@ student@lfs458-node-1a0a:~$ kubectl get deployment hog --export -o yaml > hog.ya
 ```
 student@lfs458-node-1a0a:~$ vim hog.yaml
 ```
-![chap4-1](/uploads/0963fa071b9b0e099d2af77a50d70de8/chap4-1.png)
+![chap4-1](/uploads/2f096cd5addb67687788f5315bd22667/chap4-1.png)
 
 [hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-0.yaml)
 
@@ -101,7 +101,7 @@ I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory
 student@lfs458-node-1a0a:~$ vim hog.yaml
 ```
 
-![chap4-2](/uploads/d1740862a56fdec1bad29f0c0e01ec2b/chap4-2.png)
+![chap4-2](/uploads/fa43746fae2e7a2492b04bba9bf8fd1b/chap4-2.png)
 
 [hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-1.yaml)
 
