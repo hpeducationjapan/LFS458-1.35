@@ -68,10 +68,6 @@ ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
 etcdctl member list" # エンドポイントの動作を確認するためのコマンド
-
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c \
-"ETCDCTL_API=3 etcdctl --cert=./peer.crt --key=./peer.key --cacert=./ca.crt \
---endpoints=https://127.0.0.1:2379 member list"
 ```
  fb50b7ddbf4930ba, started, master, https://10.128.0.35:2380, https://10.128.0.35:2379, false  
 
