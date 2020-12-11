@@ -297,10 +297,12 @@ student@master:~$ sudo kubeadm upgrade apply v1.19.0
 **10. ノードの状態を確認します。マスターノードはスケジューリングが無効化されているべきです。加えて、一部のソフトウェアが更新されておらず、またデーモンが再起動されていないため、古いバージョンが表示されます。**
 ```
 student@master:~$ kubectl get node
+
+NAME     STATUS                     ROLES    AGE     VERSION
+master   Ready,SchedulingDisabled   master   7h48m   v1.18.1
+worker   Ready                      <none>   7h46m   v1.18.1
+
 ```
- NAME STATUS ROLES AGE VERSION  
- master Ready,SchedulingDisabled master 7h48m v1.18.1  
- worker Ready <none> 7h46m v1.18.1  
 
 **11. kubelet とkubectl の固定を解除します。**
 ```
