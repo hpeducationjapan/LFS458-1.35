@@ -66,8 +66,8 @@ Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.
 
 いくつか入力が必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
-student@lfs458-node-1a0a:~$ sudo -i
-root@lfs458-node-1a0a:~# apt-get update && apt-get upgrade -y
+student@master:~$ sudo -i
+root@master:~# apt-get update && apt-get upgrade -y
 ```
 < 省略>  
 You can choose this option to avoid being prompted; instead,  
@@ -91,7 +91,7 @@ available, but the version installed currently has been locally modified.
 
 **3. nano、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習ではvim を使います。**
 ```
-root@lfs458-node-1a0a:~# apt-get install -y vim
+root@master:~# apt-get install -y vim
 ```
 < 省略>  
 
@@ -101,7 +101,7 @@ root@lfs458-node-1a0a:~# apt-get install -y vim
 
 **(a) Docker を使用する場合:** 
 ```
-root@lfs458-node-1a0a:~# apt-get install -y docker.io
+root@master:~# apt-get install -y docker.io
 ```
 < 省略>  
 
@@ -113,20 +113,20 @@ root@lfs458-node-1a0a:~# apt-get install -y docker.io
 
 tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 18.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。これはタブまたはスペースで4 つに区切られた1 行であることに注意しましょう。  
 ```
-root@lfs458-node-1a0a:~# vim /etc/apt/sources.list.d/kubernetes.list
+root@master:~# vim /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 
 **6. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
-root@lfs458-node-1a0a:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+root@master:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 ```
 OK  
 
 **7. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
-root@lfs458-node-1a0a:~# apt-get update
+root@master:~# apt-get update
 ```
 < 省略>  
 
@@ -135,12 +135,12 @@ root@lfs458-node-1a0a:~# apt-get update
 頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、ソフトウェアをインストールしたバージョンで固定しましょう。
 
 ```
-root@lfs458-node-1a0a:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
+root@master:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
 
 ```
 < 省略>  
 ```
-root@lfs458-node-1a0a:~# apt-mark hold kubelet kubeadm kubectl  
+root@master:~# apt-mark hold kubelet kubeadm kubectl  
 ```
 kubelet set on hold.  
 kubeadm set on hold.  
@@ -154,14 +154,14 @@ kubectl set on hold.
 
 
 ```
-root@lfs458-node-1a0a:~# wget https://docs.projectcalico.org/manifests/calico.yaml
+root@master:~# wget https://docs.projectcalico.org/manifests/calico.yaml
 
 ```
 **10. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
 
 ファイル内には多くの設定があります。少し時間を取り、ファイル全体を確認しましょう。CALICO_IPV4POOL_CIDR は、その値がいかなるものでも、次のステップで実行するkubeadm init に与える値と一致しなければいけません。  
 ```
-root@lfs458-node-1a0a:~# less calico.yaml
+root@master:~# less calico.yaml
 ```
 ![chap3-1](/uploads/f3fc3ebf2b62dc4da5c8e1e95023d46e/chap3-1.png)
 
@@ -171,7 +171,7 @@ root@lfs458-node-1a0a:~# less calico.yaml
 
 次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。  
 ```
-root@lfs458-node-1a0a:~# ip addr show
+root@master:~# ip addr show
 ```
 ....  
 2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc mq state UP group default qlen 1000  
@@ -184,7 +184,7 @@ valid_lft forever preferred_lft forever
 
 **12. マスタサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8smaster という名前を割り当てます。**
 ```
-root@lfs458-node-1a0a:~# vim /etc/hosts
+root@master:~# vim /etc/hosts
 
 10.128.0.3 k8smaster #<-- この行を追加
 127.0.0.1 localhost
@@ -194,7 +194,7 @@ root@lfs458-node-1a0a:~# vim /etc/hosts
 
 多くのオプションが含まれていますが、設定するのはコントロールプレーンのエンドポイント、デプロイするソフトウェアのバージョン、podSubnet の値のみです。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなくノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。  
 ```
-root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
+root@master:~# vim kubeadm-config.yaml
 ```
 ![chap3-2](/uploads/19d0c4b4eae4cea00074a86194d10e65/chap3-2.png)
 
@@ -205,7 +205,7 @@ root@lfs458-node-1a0a:~# vim kubeadm-config.yaml
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
 注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。  
 ```
-root@lfs458-node-1a0a:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
+root@master:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
 ```
 teeを使い、のちの確認のために出力を保存します。
 
@@ -237,12 +237,12 @@ kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \
 
 **15. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
-root@lfs458-node-1a0a:~# exit
+root@master:~# exit
 logout
-student@lfs458-node-1a0a:~$ mkdir -p $HOME/.kube
-student@lfs458-node-1a0a:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-student@lfs458-node-1a0a:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
-student@lfs458-node-1a0a:~$ less .kube/config
+student@master:~$ mkdir -p $HOME/.kube
+student@master:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+student@master:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+student@master:~$ less .kube/config
 ```
 apiVersion: v1  
 clusters:  
@@ -254,8 +254,8 @@ clusters:
 最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
 
 ```
-student@lfs458-node-1a0a:~$ sudo cp /root/calico.yaml .
-student@lfs458-node-1a0a:~$ kubectl apply -f calico.yaml
+student@master:~$ sudo cp /root/calico.yaml .
+student@master:~$ kubectl apply -f calico.yaml
 ```
 configmap/calico-config created  
 customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created  
@@ -268,12 +268,12 @@ customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.
 
 まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
 ```
-student@lfs458-node-1a0a:~$ sudo apt-get install bash-completion -y
+student@master:~$ sudo apt-get install bash-completion -y
 ```
 < ログアウトしてログインし直します>  
 ```
-student@lfs458-node-1a0a:~$ source <(kubectl completion bash)
-student@lfs458-node-1a0a:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
+student@master:~$ source <(kubectl completion bash)
+student@master:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
 **18. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
@@ -282,13 +282,13 @@ student@lfs458-node-1a0a:~$ echo "source <(kubectl completion bash)" >> ~/.bashr
 もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found  
 のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
 ```
-student@lfs458-node-1a0a:~$ kubectl des<Tab> n<Tab><Tab> lfs458-<Tab>
-student@lfs458-node-1a0a:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
+student@master:~$ kubectl des<Tab> n<Tab><Tab> lfs458-<Tab>
+student@master:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
 **19. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
-student@lfs458-node-1a0a:~$ sudo kubeadm config print init-defaults
+student@master:~$ sudo kubeadm config print init-defaults
 ```
 apiVersion: kubeadm.k8s.io/v1beta2  
 bootstrapTokens:  
