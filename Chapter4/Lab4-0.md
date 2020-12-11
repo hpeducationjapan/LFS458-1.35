@@ -83,28 +83,21 @@ ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.
 +---------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
 | https://10.128.15.193:2379| 4ef398947c14d552 |   3.4.9 |  4.2 MB |      true |      false |         2 |    2315318 |            2315318 |        |
 +---------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
-
 ```
- 
+
 ** 6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
 student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
-snapshot save /var/lib/etcd/snapshot.db
+snapshot save /var/lib/etcd/snapshot.db"
 ```
-
- {"level":"info","ts":1598380941.6584022,"caller":"snapshot/v3_snapshot.go:110","  
- msg":"created temporary db file","path":"/var/lib/etcd/snapshot.db.part"}  
- {"level":"warn","ts":"2020-08-25T18:42:21.671Z","caller":"clientv3/retry_interceptor.go  
- :116","msg":"retry stream intercept"}  
- {"level":"info","ts":1598380941.6736135,"caller":"snapshot/v3_snapshot.go:121","  
- msg":"fetching snapshot","endpoint":"https://127.0.0.1:2379"}  
- {"level":"info","ts":1598380941.7519674,"caller":"snapshot/v3_snapshot.go:134","  
- msg":"fetched snapshot","endpoint":"https://127.0.0.1:2379","took":0.093466104}  
- {"level":"info","ts":1598380941.7521122,"caller":"snapshot/v3_snapshot.go:143","  
- msg":"saved","path":"/var/lib/etcd/snapshot.db"}  
- Snapshot saved at /var/lib/etcd/snapshot.db  
+{"level":"info","ts":1598380941.6584022,"caller":"snapshot/v3_snapshot.go:110","msg":"created temporary db file","path":"/var/lib/etcd/snapshot.db.part"}  
+{"level":"warn","ts":"2020-08-25T18:42:21.671Z","caller":"clientv3/retry_interceptor.go:116","msg":"retry stream intercept"}  
+{"level":"info","ts":1598380941.6736135,"caller":"snapshot/v3_snapshot.go:121","msg":"fetching snapshot","endpoint":"https://127.0.0.1:2379"}  
+{"level":"info","ts":1598380941.7519674,"caller":"snapshot/v3_snapshot.go:134","msg":"fetched snapshot","endpoint":"https://127.0.0.1:2379","took":0.093466104}  
+{"level":"info","ts":1598380941.7521122,"caller":"snapshot/v3_snapshot.go:143","msg":"saved","path":"/var/lib/etcd/snapshot.db"}  
+Snapshot saved at /var/lib/etcd/snapshot.db  
 
 **7. ノード上にスナップショットが存在することを確認します。ファイルの更新時刻が少し前の時間になっているべきです。**
 ```
@@ -183,12 +176,13 @@ student@master:~$ sudo apt-mark hold kubeadm
 student@master:~$ sudo kubeadm version
 ```
 
- kubeadm version: &version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.0",  
+ kubeadm version: &version.Info\{Major:"1", Minor:"19", GitVersion:"v1.19.0",  
  GitCommit:"9f2892aab98fe339f3bd70e3c470144299398ace", GitTreeState:"clean",  
  BuildDate:"2020-08-13T16:10:16Z", GoVersion:"go1.13.15", Compiler:"gc",  
- Platform:"linux/amd64"}  
+ Platform:"linux/amd64"\}  
   
 **6. マスターノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
+
 ```
 student@master:~$ kubectl drain master --ignore-daemonsets
 ```
