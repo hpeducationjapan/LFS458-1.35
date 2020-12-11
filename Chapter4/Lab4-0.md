@@ -62,6 +62,13 @@ etcdctl endpoint health" # エンドポイントの動作を確認するため�
 
 **4. クラスタに属するetcd データベースの数を確認します。50% より多くのクォラムを確保するため、3 台や5 台がよく利用されます。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
 ```
+student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
+-c "ETCDCTL_API=3 \ #Version to use
+ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
+ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
+ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
+etcdctl member list" # エンドポイントの動作を確認するためのコマンド
+
 student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c \
 "ETCDCTL_API=3 etcdctl --cert=./peer.crt --key=./peer.key --cacert=./ca.crt \
 --endpoints=https://127.0.0.1:2379 member list"
