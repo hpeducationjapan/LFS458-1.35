@@ -172,7 +172,7 @@ student@master:~$ kubectl create -f job.yaml
 ```
 job.batch/sleepy created  
 ```
-student@master:~$ 
+student@master:~$ kubectl get jobs
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/5           6s        6s
