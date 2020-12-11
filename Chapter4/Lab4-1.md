@@ -13,47 +13,53 @@ student@lfs458-node-1a0a:~$ kubectl create deployment hog --image vish/stress
 deployment.apps/hog created
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployments
+
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+hog    1/1     1            1           13s
+
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-hog 1/1 1 1 13s  
 
 **2. describe コマンドを利用して詳細を確認してから、YAML フォーマットで出力内容を確認します。リソースの利用を制限する設定が存在していないはずです。代わりに、{} のような空の波括弧があります。**
 ```
 student@lfs458-node-1a0a:~$ kubectl describe deployment hog
+
+Name:                   hog
+Namespace:              default
+CreationTimestamp:      Tue, 08 Jan 2019 17:01:54 +0000
+Labels:                 app=hog
+Annotations:            deployment.kubernetes.io/revision: 1
+< 省略>
+
 ```
-Name: hog  
-Namespace: default  
-CreationTimestamp: Tue, 08 Jan 2019 17:01:54 +0000  
-Labels: app=hog  
-Annotations: deployment.kubernetes.io/revision: 1  
-< 省略>  
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment hog -o yaml
-```
-apiVersion: apps/v1  
-kind: Deployment  
-Metadata:  
-< 省略>  
-template:  
-metadata:  
-creationTimestamp: null  
-labels:  
-app: hog  
-spec:  
-containers:  
-\- image: vish/stress  
-imagePullPolicy: Always  
-name: stress  
-resources: {}  
-terminationMessagePath: /dev/termination-log  
-< 省略>  
 
-**3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。固有のパラメータを含めたくない場合は--export オプションを利用できます。繰り返しますが、このオプションは非推奨なので、いずれ削除されるかもしれません。**
-```
-student@lfs458-node-1a0a:~$ kubectl get deployment hog --export -o yaml > hog.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+< 省略>
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: hog
+    spec:
+      containers:
+      - image: vish/stress
+        imagePullPolicy: Always
+        name: stress
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+< 省略>
+
 ```
 
-**4. --export オプションを利用しなかった場合、固有の生成済みパラメータを設定してしまうことを避けるため、status の出力とcreationTimestamp などを削除する必要があります。さらに、次のようにメモリの制限を追加します。**
+**3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。**
+```
+student@lfs458-node-1a0a:~$ kubectl get deployment hog -o yaml > hog.yaml
+```
+
+**4. status の出力とcreationTimestamp などを除くのが、おそらくはよいでしょう。さらに、次のようにメモリの制限を追加します。**
 ```
 student@lfs458-node-1a0a:~$ vim hog.yaml
 ```
@@ -72,22 +78,26 @@ deployment.apps/hog replaced
 **6. 修正内容が反映されていることを確認します。リソースの制限が表示されるはずです。**
 ```
 student@lfs458-node-1a0a:~$ kubectl get deployment hog -o yaml
+
+< 省略>
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            memory: 2500Mi
+        terminationMessagePath: /dev/termination-log
+< 省略>
+
 ```
-....  
-resources:  
-limits:  
-memory: 4Gi  
-requests:  
-memory: 2500Mi  
-terminationMessagePath: /dev/termination-log  
-....  
 
 **7. hog コンテナのログを表示し、割り当てられたメモリの量を確認します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get po
+student@lfs458-node-1a0a:~$ 
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-64cbfcc7cf-lwq66   1/1     Running   0          2m
+
 ```
-NAME READY STATUS RESTARTS AGE  
-hog-64cbfcc7cf-lwq66 1/1 Running 0 2m  
 ```
 student@lfs458-node-1a0a:~$ kubectl logs hog-64cbfcc7cf-lwq66
 ```
@@ -122,9 +132,11 @@ deployment.apps/hog created
 
 ```
 student@lfs458-node-1a0a:~$ kubectl get pod
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-1985182137-5bz2w   0/1     Error     1          5s
+
 ```
-NAME READY STATUS RESTARTS AGE  
-hog-1985182137-5bz2w 0/1 Error 1 5s  
 ```
 student@lfs458-node-1a0a:~$ kubectl logs hog-1985182137-5bz2w
 ```
@@ -142,9 +154,11 @@ main.main()
 
 ```
 student@lfs458-node-1a0a:~$ kubectl get po
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-1603763060-x3vnn   1/1     Running   0          8s  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-hog-1603763060-x3vnn 1/1 Running 0 8s  
 ```
 student@lfs458-node-1a0a:~$ kubectl logs hog-1603763060-x3vnn
 ```
