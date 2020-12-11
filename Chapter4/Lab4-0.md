@@ -50,7 +50,7 @@ student@master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
 **3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。下記のコマンド例にはコメントが記載されていますが、コメントやバックスラッシュは入力する必要はありま
 せん。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様
+student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
 -c "ETCDCTL_API=3 \ #Version to use
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
