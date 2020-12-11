@@ -340,24 +340,28 @@ student@master:~$ sudo systemctl restart kubelet
 **15. マスターノードが新しいバージョンに更新されたことを確認します。その後、他のマスターノードを同じ手順でアップデートします。ただし、sudo kubeadm upgrade apply ではなくsudo kubeadm upgrade node を実行してください。**
 ```
 student@master:~$ kubectl get node
+
+NAME     STATUS                     ROLES    AGE   VERSION
+master   Ready,SchedulingDisabled   master 7h50m   v1.19.0  
+worker   Ready                      <none> 7h48m   v1.18.1
+
 ```
- NAME STATUS ROLES AGE VERSION  
- master Ready,SchedulingDisabled master 7h50m v1.19.0  
- worker Ready <none> 7h48m v1.18.1  
-  
+
 **16. マスターノードをスケジュール可能にします。**
 ```
-student@master:~$ kubectl uncordon m2
+student@master:~$ kubectl uncordon master
 ```
- node/m2 uncordoned  
+ node/master uncordoned  
 
 **17. マスターノードのステータスがReady と表示されることを確認します。**
 ```
 student@master:~$ kubectl get node
+
+NAME   STATUS                   ROLES    AGE   VERSION
+master Ready                    master   8h    v1.19.0  
+worker Ready,SchedulingDisabled <none>   8h    v1.18.1
+
 ```
- NAME STATUS ROLES AGE VERSION  
- master Ready master 8h v1.19.0  
- worker Ready,SchedulingDisabled <none> 8h v1.18.1  
 
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをマスターノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
 ```
@@ -383,7 +387,7 @@ student@worker:~$ sudo apt-mark hold kubeadm
 
 **21. マスターノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
 ```
-student@master:~$ kubectl drain w2 --ignore-daemonsets
+student@master:~$ kubectl drain worker --ignore-daemonsets
 ```
  node/worker cordoned  
  WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-nwm8w, kube-system/kube-proxy-66sh2  
@@ -447,23 +451,27 @@ student@worker:~$ sudo systemctl restart kubelet
 **26. マスターノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
 ```
 student@master:~$ kubectl get node
+
+NAME   STATUS                     ROLES    AGE   VERSION
+master Ready                      master   8h    v1.19.0  
+worker Ready,SchedulingDisabled   <none>   8h    v1.19.0 
+
 ```
- NAME STATUS ROLES AGE VERSION  
- master Ready master 8h v1.19.0  
- worker Ready,SchedulingDisabled <none> 8h v1.19.0  
   
 **27. Pod をWorker ノード上に配置可能にします。**
 ```
-student@master:~$ kubectl uncordon w2
+student@master:~$ kubectl uncordon worker
 ```
  node/worker uncordoned  
   
 **28. 両方のノードがReady ステータスと表示されることを確認します。**
 ```
 student@master:~$ kubectl get nodes
+
+NAME     STATUS   ROLES    AGE   VERSION
+master   Ready    master   8h   v1.19.0
+worker   Ready    <none>   8h   v1.19.0
+
 ```
- NAME STATUS ROLES AGE VERSION  
- master Ready master 8h v1.19.0  
- worker Ready <none> 8h v1.19.0  
 
 以上
