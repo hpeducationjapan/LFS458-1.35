@@ -4,11 +4,13 @@
 ```
 student@master:~$ sudo apt-get install -y strace
 student@master:~$ kubectl get endpoints
-```
-NAME ENDPOINTS AGE  
-kubernetes 10.128.0.3:6443 3h  
 
-**2. コマンドをstrace を使って再度実行します。出力結果は多くなるはずです。最後の方に、ローカルディレクトリ（/home/student/.kube/cache/discovery/k8smaster_6443）へのopenat 機能が複数表示されているはずです。見つからない場合は、出力をすべてファイルにリダイレクトし、grep して探しましょう。この情報はキャッシュされているため、コマンドを何度か実行する必要があるかもしれません。同様にIP アドレスも異なる場合があります。**
+NAME         ENDPOINTS        AGE
+kubernetes   10.128.0.3:6443  3h
+
+```
+
+**2. コマンドをstrace を使って再度実行します。出力結果は多くなるはずです。最後の方に、ローカルディレクトリ（/home/student/.kube/cache/discovery/k8smaster_6443）へのopenat 機能が複数表示されているはずです。見つからない場合は、出力をすべてファイルにリダイレクト（strace -o file）し、grep して探しましょう。この情報はキャッシュされているため、コマンドを何度か実行する必要があるかもしれません。同様にIP アドレスも異なる場合があります。**
 ```
 student@master:~$ strace kubectl get endpoints
 ```
@@ -56,64 +58,72 @@ student@master:./k8smaster_6443$ find .
 **6. API バージョン1 で利用可能なオブジェクトを見てみましょう。各オブジェクトやkind: キーで利用できるverb(動詞) や動作を確認できるはずです。例えば、次の例では「create」というverb が利用できます。GET のようにHTTP メソッドと同じようなverb もありますが、標準的なHTTP メソッドではないオブジェクト特有のverb もあります。オブジェクトを表示するコマンドにはpythonが利用できます。**
 ```
 student@master:.$ python3 -m json.tool v1/serverresources.json
+
+{
+    "kind": "APIResourceList",
+    "apiVersion": "v1",
+    "groupVersion": "v1",
+    "resources": [
+        {
+            "name": "bindings",
+            "singularName": "",
+            "namespaced": true,
+            "kind": "Binding",
+            "verbs": [
+                "create"
+            ]
+        },
+        < 省略>
+
 ```
-{  
-&emsp;&emsp;"apiVersion": "v1",  
-&emsp;&emsp;"groupVersion": "v1",  
-&emsp;&emsp;"kind": "APIResourceList",  
-&emsp;&emsp;"resources": [  
-&emsp;&emsp;&emsp;&emsp;{  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"kind": "Binding",  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"name": "bindings",  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"namespaced": true,  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"singularName": "",  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"verbs": [  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"create"  
-&emsp;&emsp;&emsp;&emsp;]  
-&emsp;&emsp;},  
-< 省略>  
 
 **7. 多くのオブジェクトにはshortName（略称）があります。これによってコマンドラインでの利用が容易になります。Endpoint を表示するためのshortName を見つけましょう。**
 ```
 student@master:.$ python3 -m json.tool v1/serverresources.json | less
 ```
 
-![chap5-1](/uploads/7b2eef220f0990953d9f50f798c95172/chap5-1.png)
+![chap5-1](/uploads/99ee274db80f061f4966633e63370959/chap5-1.png)
 
 
 **8. shortName を利用してエンドポイントを表示させます。先ほどのコマンドの出力内容と一致するはずです。**
 ```
 student@master:.$ kubectl get ep
+
+NAME         ENDPOINTS        AGE
+kubernetes   10.128.0.3:6443  3h
 ```
-NAME ENDPOINTS AGE  
-kubernetes 10.128.0.3:6443 3h  
 
 **9. バージョン1 のファイルには、37 のオブジェクトがあることがわかります。**
 ```
 student@master:.$ python3 -m json.tool v1/serverresources.json | grep kind
+
+    "kind": "APIResourceList",
+            "kind": "Binding",
+            "kind": "ComponentStatus",
+            "kind": "ConfigMap",
+            "kind": "Endpoints",
+            "kind": "Event",
+< 省略>
+
 ```
-"kind": "APIResourceList",  
-&emsp;&emsp;"kind": "Binding",  
-&emsp;&emsp;"kind": "ComponentStatus",  
-&emsp;&emsp;"kind": "ConfigMap",  
-&emsp;&emsp;"kind": "Endpoints",  
-&emsp;&emsp;"kind": "Event",  
-< 省略>  
 
 **10. 他のファイルを見ると、9 個表示されます。**
 ```
-student@master:$ python3 -m json.tool apps/v1/serverresources.json | grep kind  
-```
-"kind": "APIResourceList",  
-&emsp;&emsp;"kind": "ControllerRevision",  
-&emsp;&emsp;"kind": "DaemonSet",  
-&emsp;&emsp;"kind": "DaemonSet",  
-&emsp;&emsp;"kind": "Deployment",  
-< 省略>  
+student@master:$ 
 
-**11. システムリソースを解放するため、curlpod を削除します。**
+    "kind": "APIResourceList",
+            "kind": "ControllerRevision",
+            "kind": "DaemonSet",
+            "kind": "DaemonSet",
+            "kind": "Deployment",
+< 省略>
+
+```
+
+**11. システムリソースを解放するため、curlpod を削除します。$HOMEに戻ります。**
 ```
 student@master:$ kubectl delete po curlpod
+student@master:$ cd $HOME
 ```
 pod "curlpod" deleted  
 
