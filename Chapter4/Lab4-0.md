@@ -77,18 +77,15 @@ student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
 -w table endpoint status --cluster" #<-- Note the addition of -w table
-```
- +----------------------------+------------------+---------+---------+-----------+----
- --------+-----------+------------+--------------------+--------+  
- | ENDPOINT | ID | VERSION | DB SIZE | IS LEADER |  
- IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |  
- +----------------------------+------------------+---------+---------+-----------+----
- --------+-----------+------------+--------------------+--------+  
- | https://10.128.15.193:2379 | 4ef398947c14d552 | 3.4.9 | 4.2 MB | true |  
- false | 2 | 2315318 | 2315318 | |  
- +----------------------------+------------------+---------+---------+-----------+----
- --------+-----------+------------+--------------------+--------+  
 
++---------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|        ENDPOINT           |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++---------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| https://10.128.15.193:2379| 4ef398947c14d552 |   3.4.9 |  4.2 MB |      true |      false |         2 |    2315318 |            2315318 |        |
++---------------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+
+```
+ 
 ** 6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
 student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
@@ -190,7 +187,7 @@ student@master:~$ sudo kubeadm version
  GitCommit:"9f2892aab98fe339f3bd70e3c470144299398ace", GitTreeState:"clean",  
  BuildDate:"2020-08-13T16:10:16Z", GoVersion:"go1.13.15", Compiler:"gc",  
  Platform:"linux/amd64"}  
-
+  
 **6. マスターノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 ```
 student@master:~$ kubectl drain master --ignore-daemonsets
