@@ -107,8 +107,12 @@ student@master:~$ sudo ls -l /var/lib/etcd/
  drwx------ 4 root root 4096 Aug 25 11:22 member  
  -rw------- 1 root root 3973152 Aug 25 18:42 snapshot.db  
 
-**8. スナップショットとクラスタの構築に利用した情報を、ローカルにバックアップします。またノードが利用できなくなった場合に備えて、他のシステムにもバックアップしましょう。すぐにリストアできるようにするため、cronjob 等を利用して定期的にスナップショットを取得するように留意してください。snapshot restore を使う際は、データベースが利用されていないことが重要です。
-HA クラスタでは、コントロールプレーンノードは除去・置換されるため、リストアは不要です。リストア方法の詳細は、ここに記載されています: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster **
+**8. スナップショットとクラスタの構築に利用した情報を、ローカルにバックアップします。またノードが利用できなくなった場合に備えて、他のシステムにもバックアップしましょう。**
+<br>
+<br>
+すぐにリストアできるようにするため、cronjob 等を利用して定期的にスナップショットを取得するように留意してください。snapshot restore を使う際は、データベースが利用されていないことが重要です。
+HA クラスタでは、コントロールプレーンノードは除去・置換されるため、リストアは不要です。リストア方法の詳細は、ここに記載されています: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster 
+
 ```
 student@master:~$ mkdir $HOME/backup
 student@master:~$ sudo cp /var/lib/etcd/snapshot.db $HOME/backup/snapshot.db-$(date +%m-%d-%y)
