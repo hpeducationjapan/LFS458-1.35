@@ -180,10 +180,7 @@ student@master:~$ sudo apt-mark hold kubeadm
 student@master:~$ sudo kubeadm version
 ```
 
- kubeadm version: &version.Info\{Major:"1", Minor:"19", GitVersion:"v1.19.0",  
- GitCommit:"9f2892aab98fe339f3bd70e3c470144299398ace", GitTreeState:"clean",  
- BuildDate:"2020-08-13T16:10:16Z", GoVersion:"go1.13.15", Compiler:"gc",  
- Platform:"linux/amd64"\}  
+ kubeadm version: &version.Info\{Major:"1", Minor:"19", GitVersion:"v1.19.0"GitCommit:"9f2892aab98fe339f3bd70e3c470144299398ace", GitTreeState:"clean",BuildDate:"2020-08-13T16:10:16Z", GoVersion:"go1.13.15", Compiler:"gc", Platform:"linux/amd64"\}  
   
 **6. マスターノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
