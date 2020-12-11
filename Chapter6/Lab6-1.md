@@ -10,46 +10,54 @@ curl コマンドを利用してセキュアではない方法でクラスタに
 student@master:~$ cd ~
 ```
 
-**1. まずはAPI サーバのレプリカを起動しているノードのIP アドレスとポート番号を知る必要があります。一般的にはマスタノードがレプリカを1 つ実行しているでしょう。kubectl config view を利用してクラスタ設定を確認し、サーバのIP アドレスとポート番号を確認しましょう。**
+**1. まずはAPI サーバのレプリカを起動しているノードのIP アドレスとポート番号を知る必要があります。一般的にはマスタノードがレプリカを1 つ実行しているでしょう。kubectl config view を利用してクラスタ設定を確認し、サーバのIP アドレスとポート番号を確認しましょう。これにより、IP とポートの両方を取得することができます。**
 ```
 student@master:~$ kubectl config view
+
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: DATA+OMITTED
+    server: https://k8smaster:6443
+  name: kubernetes
+< 省略>
+
 ```
-apiVersion: v1  
-clusters:  
-- cluster:  
-certificate-authority-data: REDACTED  
-server: https://k8smaster:6443  
-name: kubernetes  
-< 省略>  
 
 **2. 次に、bearer token を見つける必要があります。これはデフォルトのトークンの一部です。まずはクラスタ全体のトークン一覧を確認してから、デフォルトのnamespace のトークン一覧を確認します。クラスタの各コントローラにsecret があるはずです。**
 ```
 student@master:~$ kubectl get secrets --all-namespaces
+
+NAMESPACE         NAME                                             TYPE                               ...
+default           default-token-jdqp7                              kubernetes.io/service-account-token...  
+kube-public       default-token-b2prn                              kubernetes.io/service-account-token...  
+kube-system       attachdetach-controller-token-ckwvh              kubernetes.io/servic...  
+kube-system       bootstrap-signer-token-wpx66                     kubernetes.io/service-accou...
+< 省略>
+
 ```
-NAMESPACE NAME TYPE ...  
-default default-token-jdqp7 kubernetes.io/service-account-token...  
-kube-public default-token-b2prn kubernetes.io/service-account-token...  
-kube-system attachdetach-controller-token-ckwvh kubernetes.io/servic...  
-kube-system bootstrap-signer-token-wpx66 kubernetes.io/service-accou...  
-< 省略>  
 ```
 student@master:~$ kubectl get secrets
+
+NAME                  TYPE                                  DATA   AGE
+default-token-jdqp7   kubernetes.io/service-account-token   3      23h
+
 ```
-NAME TYPE DATA AGE  
-default-token-jdqp7 kubernetes.io/service-account-token 3 23h  
 
 **3. Secret の詳細を確認します。出力されているtoken: の情報が必要になります。**
 ```
 student@master:~$ kubectl describe secret default-token-jdqp7
-```
-Name: default-token-jdqp7  
-Namespace: default  
-Labels: <none>  
-< 省略>  
+
+Name:         default-token-jdqp7
+Namespace:    default
+Labels:       <none>
+< 省略>
 token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVz  
 L3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3Bh  
 Y2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubm  
-< 省略>  
+< 省略>
+
+```
 
 **4. マウスでコピー＆ペースト、もしくはcut コマンドかawk コマンドを実行し、eyJh から末尾までの部分をtoken という変数に保存します。環境によってトークンのデータは異なります。**
 ```
@@ -59,18 +67,20 @@ student@master:~$ export token=$(kubectl describe secret default-token-jdqp7 |gr
 **5. クラスタから基本的なAPI の情報を取得できるかを試します。サーバ名、ポート番号、トークンを渡します。また、-k オプションを利用することで証明書を利用する必要がなくなります。**
 ```
 student@master:~$ curl https://k8smaster:6443/apis --header "Authorization: Bearer $token" -k
+
+{
+  "kind": "APIGroupList",
+  "apiVersion": "v1",
+  "groups": [
+    {
+      "name": "apiregistration.k8s.io",
+      "versions": [
+        {
+          "groupVersion": "apiregistration.k8s.io/v1",
+          "version": "v1"
+< 省略>
+
 ```
-{  
-&emsp;&emsp;"kind": "APIGroupList",  
-&emsp;&emsp;"apiVersion": "v1",  
-&emsp;&emsp;"groups": [  
-&emsp;&emsp;&emsp;&emsp;{  
-&emsp;&emsp;&emsp;&emsp;"name": "apiregistration.k8s.io",  
-&emsp;&emsp;&emsp;&emsp;"versions": [  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;{  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"groupVersion": "apiregistration.k8s.io/v1",  
-&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"version": "v1"  
-< 省略>  
 
 **6. 同じコマンドで、今度はAPI v1 の情報を表示します。ただし、パスが/apis から/api/v1 に変わっていることに注意しましょう。**
 ```
@@ -101,6 +111,9 @@ ca.crt namespace token
 ```
 # exit
 ```
+
+**コンテナ内ここまで**
+
 **9. 最後にbusybox Pod を削除します。**
 ```
 student@master:~$ kubectl delete pod busybox
