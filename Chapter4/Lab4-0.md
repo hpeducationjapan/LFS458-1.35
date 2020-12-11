@@ -11,7 +11,7 @@
 student@master:~$ sudo grep data-dir /etc/kubernetes/manifests/etcd.yaml
 ```
 
-- --data-dir=/var/lib/etcd  
+ \- --data-dir=/var/lib/etcd  
 
 **2. etcd コンテナにログインし、etcdctl が提供するオプションを確認します。コンテナ名の補完には、tab キーを利用してください。**
 ```
