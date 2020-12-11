@@ -11,14 +11,14 @@
 
 **注意: コンテナエンジンとしてDocker の代わりにcrio を選択した場合、詳細なインストール手順はこの演習での前述の手順を参照してください。**  
 ```
-student@lfs458-worker:~$ sudo -i
-root@lfs458-worker:~# apt-get update && apt-get upgrade -y
+student@worker:~$ sudo -i
+root@worker:~# apt-get update && apt-get upgrade -y
 ```
 < 再度、サービスの再起動を許可し、現在ローカルにインストールされているバージョンを維持します>  
 
 **(a) マスタにDocker を選択した場合:**
 ```
-root@lfs458-worker:~# apt-get install -y docker.io
+root@worker:~# apt-get install -y docker.io
 ```
 **(b) マスタにcri-o を選択した場合:**
 
@@ -26,22 +26,22 @@ root@lfs458-worker:~# apt-get install -y docker.io
 続いてKubeadmをインストールします。  
 
 ```
-root@lfs458-worker:~# apt-get install -y vim
-root@lfs458-worker:~# vim /etc/apt/sources.list.d/kubernetes.list
+root@worker:~# apt-get install -y vim
+root@worker:~# vim /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 
-root@lfs458-worker:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
-root@lfs458-worker:~# apt-get update
-root@lfs458-worker:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
-root@lfs458-worker:~# apt-mark hold kubeadm kubelet kubectl
+root@worker:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+root@worker:~# apt-get update
+root@worker:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
+root@worker:~# apt-mark hold kubeadm kubelet kubectl
 ```
 
 **2. master サーバのIP アドレスを見つけます。**
 
 インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。  
 ```
-student@lfs458-node-1a0a:~$ ip addr show ens4 | grep inet
+student@master:~$ ip addr show ens4 | grep inet
 ```
 inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
 inet6 fe80::4001:aff:fe8e:2/64 scope link  
@@ -51,26 +51,26 @@ inet6 fe80::4001:aff:fe8e:2/64 scope link
 このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。  
 
 ```
-student@lfs458-node-1a0a:~$ sudo kubeadm token list
+student@master:~$ sudo kubeadm token list
 ```
 TOKEN TTL EXPIRES USAGES...  
 27eee4.6e66ff60318da929 23h 2017-11-03T13:27:33Z authe....  
 
 **4. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。**
 ```
-student@lfs458-node-1a0a:~$ sudo kubeadm token create
+student@master:~$ sudo kubeadm token create
 ```
 27eee4.6e66ff60318da929
 
 **5. ノードを安全にクラスタに追加することを保証するために、マスタノードでDiscovery Token CA Cert Hash を作成し、利用しましょう。これはマスタノード、あるいはCA ファイルのコピーがある場所で実行します。長い出力内容を表示するはずです。**
 ```
-student@lfs458-node-1a0a:~$ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
+student@master:~$ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 ```
 6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0  
 
 **6. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8smaster という名前を割り当てます。**
 ```
-root@lfs458-worker:~# vim /etc/hosts
+root@worker:~# vim /etc/hosts
 ```
 10.128.0.3 k8smaster &emsp;&emsp;#<-- この行を追加  
 127.0.0.1 localhost  
@@ -78,7 +78,7 @@ root@lfs458-worker:~# vim /etc/hosts
 
 **7. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。マスタサーバのプライベートなIP アドレスと6443 番ポートを利用します。マスタノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
 ```
-root@lfs458-worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8smaster:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
+root@worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8smaster:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
 ```
 [preflight] Running pre-flight checks  
 [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/  
@@ -96,13 +96,13 @@ Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 
 **8. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
 ```
-root@lfs458-worker:~# exit
-student@lfs458-worker:~$ kubectl get nodes
+root@worker:~# exit
+student@worker:~$ kubectl get nodes
 ```
 The connection to the server localhost:8080 was refused  
 \- did you specify the right host or port?  
 ```
-student@lfs458-worker:~$ ls -l .kube  
+student@worker:~$ ls -l .kube  
 ```
 ls: cannot access '.kube': No such file or directory  
 
