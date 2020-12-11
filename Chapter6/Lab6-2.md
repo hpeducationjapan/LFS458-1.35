@@ -5,17 +5,18 @@ API を利用するもう1 つの方法はプロキシを利用する方法で�
 **1. まず、プロキシを起動しましょう。デフォルトでフォアグラウンドで起動するようになっています。利用できるオプションは複数あります。まずは、help の出力内容を確認します。**
 ```
 student@master:~$ kubectl proxy -h
+
+Creates a proxy server or application-level gateway between localhost and the Kubernetes API Server. It also allows
+serving static content over specified HTTP path. All incoming data enters through one port and gets forwarded to the
+remote kubernetes API Server port, except for the path matching the static content path.
+
+Examples:
+  # To proxy all of the kubernetes api and nothing else, use:
+
+  $ kubectl proxy --api-prefix=/
+< 省略>
+
 ```
-Creates a proxy server or application-level gateway between localhost  
-and the Kubernetes API Server. It also allows serving static content  
-over specified HTTP path. All incoming data enters through one port  
-and gets forwarded to the remote kubernetes API Server port, except  
-for the path matching the static content path.  
-<br>
-Examples:  
-\# To proxy all of the kubernetes api and nothing else, use:  
-$ kubectl proxy --api-prefix=/  
-< 省略>  
 
 **2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可能性があります。以下の例では、プロセスID である225000 をメモしておきます。プロセスを終了させるために使います。**
 ```
@@ -33,14 +34,16 @@ student@master:~$ curl http://127.0.0.1:8001/api/
 **4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
 ```
 student@master:~$ curl http://127.0.0.1:8001/api/v1/namespaces
+
+{
+  "kind": "NamespaceList",
+  "apiVersion": "v1",
+  "metadata": {
+    "selfLink": "/api/v1/namespaces",
+    "resourceVersion": "86902"
+< 省略>
+
 ```
-{  
-&emsp;&emsp;"kind": "NamespaceList",  
-&emsp;&emsp;"apiVersion": "v1",  
-&emsp;&emsp;"metadata": {  
-&emsp;&emsp;&emsp;&emsp;"selfLink": "/api/v1/namespaces",  
-&emsp;&emsp;&emsp;&emsp;"resourceVersion": "86902"  
-< 省略>  
 
 **5. これ以上必要ないのでプロキシサービスを停止してください。前のステップで使用したプロセスID を使用します。あなたのプロ
 セスID は異なるはずです。**
