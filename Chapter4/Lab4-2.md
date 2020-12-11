@@ -21,7 +21,7 @@ low-usage-limit Active 42s
 ```
 student@lfs458-node-1a0a:~$ vim low-resource-range.yaml
 ```
-![chap4-3](/uploads/33c8cdee76f5aca73340c361d2e36183/chap4-3.png)
+![chap4-3](/uploads/5835bb234f5c043e74fa8537cc6f52a2/chap4-3.png)
 
 [low-resource-range.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/low-resource-range.yaml)
 
@@ -91,7 +91,7 @@ terminationMessagePath: /dev/termination-log
 student@lfs458-node-1a0a:~$ cp hog.yaml hog2.yaml
 student@lfs458-node-1a0a:~$ vim hog2.yaml
 ```
-![chap4-4](/uploads/cd27056f0028ae00fd1c71b67c1c2ef4/chap4-4.png)
+![chap4-4](/uploads/159fc4e7d909b09d0a52071da0aefaf4/chap4-4.png)
 
 [hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog2.yaml)
 
