@@ -8,13 +8,13 @@ API リクエストはJSON 形式で情報を渡す必要があります。kubec
 
 **1. まずkubectl 設定ファイルを確認します。3 つの証明書とAPI サーバアドレスを利用します。**
 ```
-student@master:~$ less ~/.kube/config
+student@master:~$ less $HOME/.kube/config
 ```
 < 省略>  
 
 **2. 環境変数に証明書の値を設定します。環境変数を設定後、設定した値を確認しましょう。まず、client-certificate-data キーを設定します。**
 ```
-student@master:~$ export client=$(grep client-cert ~/.kube/config |cut -d" " -f 6)
+student@master:~$ export client=$(grep client-cert $HOME/.kube/config |cut -d" " -f 6)
 student@master:~$ echo $client
 ```
 LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM4akNDQWRxZ0F3SUJ  
@@ -25,14 +25,14 @@ UZ3MHhPREV5TVRNeE56UTJNelJhTURReApGekFWQmdOVkJBb1REbk41YzNS
 
 **3. ほぼ同じコマンドですが、今回はclient-key-data をkey 変数に設定します。**
 ```
-student@master:~$ export key=$(grep client-key-data ~/.kube/config |cut -d " " -f 6)
+student@master:~$ export key=$(grep client-key-data $HOME/.kube/config |cut -d " " -f 6)
 student@master:~$ echo $key
 ```
 < 省略>  
 
 **4. 最後に、certificate-authority-data をauth 変数に設定します。**
 ```
-student@master:~$ export auth=$(grep certificate-authority-data ~/.kube/config |cut -d " " -f 6)
+student@master:~$ export auth=$(grep certificate-authority-data $HOME/.kube/config |cut -d " " -f 6)
 student@master:~$ echo $auth
 ```
 < 省略>  
@@ -53,18 +53,19 @@ server: https://k8smaster:6443
 **7. curl コマンドと保存したファイルを利用して、API サーバに接続します。先のコマンドで出力されたホスト名やIP アドレスを使います。**
 ```
 student@master:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.pem https://k8smaster:6443/api/v1/pods
+
+ {
+  "kind": "PodList",
+  "apiVersion": "v1",
+  "metadata": {
+    "selfLink": "/api/v1/pods",
+    "resourceVersion": "65831"
+  },
+< 省略>
+
 ```
-{  
-"kind": "PodList",  
-"apiVersion": "v1",  
-"metadata": {  
-"selfLink": "/api/v1/pods",  
-"resourceVersion": "239414"  
-},  
-< 省略>  
 
-
-**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。このファイルはLFS458-JP 内に含まれています。**
+**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。find を使用して、tarball の出力でこのファイルを検索することを忘れないでください。なお、このファイルはLFS458-JP 内に含まれています。**
 ```
 student@master:~$ vim curlpod.json
 ```
@@ -77,19 +78,23 @@ student@master:~$ vim curlpod.json
 **9. 保存したJSON ファイルをXPOST してAPI 呼び出しを行うcurl コマンドを実行します。利用するスケジューラやTaint など、多くの内容を出力されます。出力内容を確認してみましょう。Pod が作成中なので、最後の数行はPending 状態になっているはずです。**
 ```
 student@master:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.pem https://k8smaster:6443/api/v1/namespaces/default/pods -XPOST -H'Content-Type: application/json' -d@curlpod.json
+
+{
+  "kind": "Pod",
+  "apiVersion": "v1",
+  "metadata": {
+    "name": "curlpod",
+< 省略>
+
 ```
-{  
-"kind": "Pod",  
-"apiVersion": "v1",  
-"metadata": {  
-"name": "curlpod",  
-< 省略>  
 
 **10. 新しいPod が作成され、ステータスがRunning になっていることを確認します。**
 ```
 student@master:~$ kubectl get pods
+
+NAME      READY   STATUS    RESTARTS   AGE
+curlpod   1/1     Running   0          45s
+
 ```
-NAME READY STATUS RESTARTS AGE  
-curlpod 1/1 Running 0 45s  
 
 以上
