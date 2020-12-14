@@ -379,13 +379,15 @@ limitrange/low-resource-range created
 **32. namespace の設定を確認しましょう。クォータとリソースリミットの両方が表示されるはずです。**
 ```
 student@master:~$ kubectl describe ns small
-```
+
 < 省略>  
-Resource Limits  
-Type Resource Min Max Default Request Default Limit ...  
----- -------- --- --- --------------- ------------- -...  
-Container cpu - - 500m 1 -  
-Container memory - - 100Mi 500Mi -  
+Resource Limits
+ Type       Resource  Min  Max  Default Request  Default Limit  ...
+ ----       --------  ---  ---  ---------------  -------------  ...
+ Container  cpu       -    -    500m             1              -
+ Container  memory    -    -    100Mi            500Mi          -
+
+```
 
 **33. PV を再作成し、Reclaim Policy がRecycle であることを確認します。**
 ```
@@ -394,8 +396,11 @@ student@master:~$ kubectl -n small create -f PVol.yaml
 persistentvolume/pvvol-1 created  
 ```
 student@master:~$ kubectl get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      ...
+pvvol-1   1Gi        RWX            Recycle          Available   ...
+
 ```
-pvvol-1 1Gi RWX Recycle Available ...  
 
 **34. PV とPVC の再作成を試みましょう。クォータは、リソースリミットもある場合のみ有効です。**
 ```
@@ -433,14 +438,18 @@ student@master:~$ kubectl -n small delete deploy nginx-nfs
 deployment.apps "nginx-nfs" deleted  
 ```
 student@master:~$ kubectl -n small get pvc
+
+NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+pvc-one   Bound    pvvol-1   1Gi        RWX                           7m
+
 ```
-NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 7m  
 ```
 student@master:~$ kubectl -n small get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           ...          
+pvvol-1   1Gi        RWX            Recycle          Bound    small/pvc-one   ...
+
 ```
-NAME CAPACITY ACCESS MODES RECLAIM POLICY STATUS CLAIM ...  
-pvvol-1 1Gi RWX Recycle Bound small/pvc-one ...  
 
 **39. PVC を削除し、PV の状態を確認しましょう。Available と表示されているはずです。**
 ```
@@ -449,9 +458,11 @@ student@master:~$ kubectl -n small delete pvc pvc-one
 persistentvolumeclaim "pvc-one" deleted  
 ```
 student@master:~$ kubectl -n small get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORA...
+pvvol-1   1Gi        RWX            Recycle          Available                ...
+
 ```
-NAME CAPACITY ACCESS MODES RECLAIM POLICY STATUS CLAIM STORA...  
-pvvol-1 1Gi RWX Recycle Available ...  
 
 **40. PV を削除し、この演習で作成したリソースをすべて削除したことを確認しましょう。**
 ```
