@@ -12,10 +12,200 @@ student@master:~$ vim nettool.yaml
 [nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter9/labfiles/nettool.yaml)
 
 
-**2. Pod を確認します。Pod を管理するDeployment コントローラがまだ起動しているため、新しいPod がすぐに起動しているはずです。**
+**2. Pod を作成し、コンテナにログインします。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
+student@master:~$ kubectl create -f nettool.yaml
+
+student@master:~$ kubectl exec -it ubuntu -- /bin/bash
+
 ```
+
+**コンテナ内**
+
+**(a) DNS およびネットワークを調査するために、いくつかのツールを追加します。インストールにあたって、地理的なエ
+リアとタイムゾーンの情報が尋ねられます。Austin にいる人であれば、はじめに2. America、そしてCentral Time
+となるChicago を回答します。**
+```
+root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
+```
+
+**(b) dig コマンドをオプション無しで利用します。ルートネームサーバと、応答したDNS サーバのIP アドレスなどの情
+報が確認できるはずです。**
+```
+root@ubuntu:/# dig
+
+; <<>> DiG 9.16.1-Ubuntu <<>>
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54028
+;; flags: qr rd ra; QUERY: 1, ANSWER: 13, AUTHORITY: 0, ADDITIONAL: 1
+
+< 省略>
+
+;; Query time: 15 msec
+;; SERVER: 10.96.0.10#53(10.96.0.10)
+;; WHEN: Mon Dec 14 16:23:01 JST 2020
+;; MSG SIZE  rcvd: 431
+
+```
+初回は、Geographic area: 6 と  
+Time zone: 79　の入力が必要かもしれません。  
+
+**(c) また、/etc/resolv.confも見てみましょう。ネームサーバや、完全修飾ドメイン名(FQDN) でない場合に検索するデフ
+ォルトドメインが設定されています。内容から、一番目のエントリがdefault.svc.cluster.local. であることがわかります。**
+```
+root@ubuntu:/# cat /etc/resolv.conf
+
+nameserver 10.96.0.10
+search default.svc.cluster.local svc.cluster.local cluster.local
+c.endless-station-188822.internal google.internal
+options ndots:5
+
+```
+
+**(d) dig コマンドを使って、DNS サーバに関するより多くの情報を見てみましょう。-x オプションを使って、既知のIP か
+らFQDN を取得することができます。.kube-system.svc.cluster.local. を使ったドメイン名が、default ではなくPod のnsmespace に対応することに注目してください。また、kube-dns という名前が、Pod の名前ではなく、Service の名前であることに注意してください。**
+```
+root@ubuntu:/# dig @10.96.0.10 -x 10.96.0.10
+
+...
+;; QUESTION SECTION:
+;10.0.96.10.in-addr.arpa. IN PTR
+
+;; ANSWER SECTION:
+10.0.96.10.in-addr.arpa. 30 IN PTR kube-dns.kube-system.svc.cluster.local.
+
+;; Query time: 0 msec
+;; SERVER: 10.96.0.10#53(10.96.0.10)
+;; WHEN: Thu Aug 27 23:39:14 CDT 2020
+;; MSG SIZE rcvd: 139
+
+```
+
+**(e) 作成したservice-lab Service の名前と、このService が作成されたnamespace を思い出しましょう。これらの
+情報をつかって、FQDN を作成し、公開されたPod を見てみましょう。**
+```
+root@ubuntu:/# curl service-lab.accounting.svc.cluster.local.
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+    body {
+        width: 35em;
+        margin: 0 auto;
+        font-family: Tahoma, Verdana, Arial, sans-serif;
+    }
+...
+
+```
+
+**(f) Service の名前を使って、デフォルトページを見てみましょう。nettool がdefault namespace にあるため、失敗す
+るはずです。**
+```
+root@ubuntu:/# curl service-lab
+```
+curl: (6) Could not resolve host: service-lab  
+
+**(g) accounting namespace を名前に追加して、再度挑戦してみましょう。異なるnamespace であっても、通信が到
+達することができます。**
+```
+root@ubuntu:/# curl service-lab.accounting
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+< 省略>
+
+```
+**(h) コンテナから抜けて、kube-system namespace 内で可動するService を確認します。出力内容から、kube-dns
+Service がDNS ServerIP を持ち、またDNS が利用するポートを公開してることがわかります。**
+```
+root@ubuntu:/# exit
+```
+**コンテナ内ここまで**
+
+```
+student@master:~$ kubectl -n kube-system get svc
+
+NAME       TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
+kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   42h
+
+```
+**3. Service を詳しく調査します。中でも、Service が通信するPod を定義するために利用されている、Selector に注目しましょう。**
+```
+student@master:~$ kubectl -n kube-system get svc kube-dns -o yaml
+
+...
+  labels:
+    k8s-app: kube-dns
+    kubernetes.io/cluster-service: "true"
+    kubernetes.io/name: KubeDNS
+...
+  selector:
+    k8s-app: kube-dns
+  sessionAffinity: None
+  type: ClusterIP
+...
+
+```
+
+**4. 全てのnamespace の中から、同じラベルを持つPod を探します。coredns を含むKubernetes システムに必要なPod 全てが、このラベルを持っていることがわかります。**
+```
+student@master:~$ kubectl get pod -l k8s-app --all-namespaces
+
+NAMESPACE     NAME                                       READY   STATUS    RESTARTS   AGE
+kube-system   calico-kube-controllers-5447dc9cbf-275fs   1/1     Running   0          41h
+kube-system   calico-node-6q74j                          1/1     Running   0          43h
+kube-system   calico-node-vgzg2                          1/1     Running   0          42h
+kube-system   coredns-f9fd979d6-4dxpl                    1/1     Running   0          41h
+kube-system   coredns-f9fd979d6-nxfrz                    1/1     Running   0          41h
+kube-system   kube-proxy-f4vxx                           1/1     Running   0          41h
+kube-system   kube-proxy-pdxwd                           1/1     Running   0          41h
+
+```
+**5. coredns Pod のうち一つを選んで詳細を見てみましょう。Pod のspec に目を通してみると、利用されているイメージなどの全ての設定情報が確認できます。ConfigMap に由来する設定が見つかるはずです。**
+```
+student@master:~$ kubectl -n kube-system get pod coredns-f9fd979d6-4dxpl -o yaml
+
+spec:
+  containers:
+  - args:
+    - -conf
+    - /etc/coredns/Corefile
+    image: k8s.gcr.io/coredns:1.7.0
+...
+    volumeMounts:
+    - mountPath: /etc/coredns
+      name: config-volume
+      readOnly: true
+...
+  volumes:
+  - configMap:
+      defaultMode: 420
+      items:
+      - key: Corefile
+        path: Corefile
+      name: coredns
+    name: config-volume
+...
+
+
+
+
+```
+
+
+
+
+```
+```
+
+
+
 NAME READY STATUS RESTARTS AGE  
 nginx-one-74dd9d578d-ddt5r 1/1 Running 0 1m  
 nginx-one-74dd9d578d-hfzml 1/1 Running 0 1m  
