@@ -1,39 +1,39 @@
-# 課題9.4: PVC 数と消費量の制限にResourceQuota を利用
+# 課題8.4: PVC 数と消費量の制限にResourceQuota を利用
 
 柔軟なクラウドベースのストレージを利用する際には、ストレージ使用量の制限が必要となるでしょう。ResourceQuota オブジェクトを利用して、全体のストレージ使用量とPVC の数を制限しましょう。
 
 **1. まずは、先ほどNFS を利用するために作成したDeployment と、PV とPVC を削除しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete deploy nginx-nfs
+student@master:~$ kubectl delete deploy nginx-nfs
 ```
 deployment.apps "nginx-nfs" deleted  
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pvc pvc-one
+student@master:~$ kubectl delete pvc pvc-one
 ```
 persistentvolumeclaim "pvc-one" deleted   
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pv pvvol-1
+student@master:~$ kubectl delete pv pvvol-1
 ```
 persistentvolume "pvvol-1" deleted  
 
 **2. ResourceQuota 用のYAML ファイルを作成しましょう。ストレージの制限はPVC を10 個まで、全体の使用量を500Mi に設定します。**
 ```
-student@lfs458-node-1a0a:~$ vim storage-quota.yaml
+student@master:~$ vim storage-quota.yaml
 ```
-![chap9-9](/uploads/9205809442fcad827acf330532b46392/chap9-9.png)
+![chap8-9](/uploads/ed30f94255a36bcce684ca6885c68b09/chap8-9.png)
 
-[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/storage-quota-0.yaml)
+[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/storage-quota-0.yaml)
 
 
 **3. small というnamespace を新規作成しましょう。新しいクォータを適用する前のnamespace の情報を確認しましょう。**
 
 namespace は、正式名の「namespace」もしくは略称の「ns」で指定できます。  
 ```
-student@lfs458-node-1a0a:~$ kubectl create namespace small
+student@master:~$ kubectl create namespace small
 ```
 namespace/small created  
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 Name: small  
 Labels: \<none\>  
@@ -44,23 +44,23 @@ No resource limits.
 
 **4. small namespace 内に新しいPV とPVC を作成しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f PVol.yaml
+student@master:~$ kubectl -n small create -f PVol.yaml
 ```
 persistentvolume/pvvol-1 created  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f pvc.yaml
+student@master:~$ kubectl -n small create -f pvc.yaml
 ```
 persistentvolumeclaim/pvc-one created  
 
 **5. small namespace にリソース制限を設定します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f storage-quota.yaml
+student@master:~$ kubectl -n small create -f storage-quota.yaml
 ```
 resourcequota/storagequota created  
 
 **6. small namespace のクォータが存在することを確認します。先の手順で同じコマンドを実行したときの出力と比較しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 Name: small  
 Labels: <none>  
@@ -76,36 +76,36 @@ No resource limits.
 
 **7. nfs-pod.yamlファイルからnamespace の行を削除しましょう。11 行目辺りにあるはずです。これにより、コマンドラインで他のnamespace を指定することが可能になります。**
 ```
-student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
+student@master:~$ vim nfs-pod.yaml
 ```
 
 **8. 再度コンテナを作成しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f nfs-pod.yaml
+student@master:~$ kubectl -n small create -f nfs-pod.yaml
 ```
 deployment.apps/nginx-nfs created  
 
 **9. Deployment を確認し、Pod が設定通り起動しているか確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get deploy
+student@master:~$ kubectl -n small get deploy
 ```
 NAME READY UP-TO-DATE AVAILABLE AGE  
 nginx-nfs 1/1 1 1 43s  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small describe deploy nginx-nfs
+student@master:~$ kubectl -n small describe deploy nginx-nfs
 ```
 < 省略>  
 
 **10. Pod が準備完了な状態であるかを確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pod
+student@master:~$ kubectl -n small get pod
 ```
 NAME READY STATUS RESTARTS AGE  
 nginx-nfs-2854978848-g3khf 1/1 Running 0 37s  
 
 **11. Pod が起動し、NFS Volume がマウントされていることを確認しましょう。-n オプションの引数としてNamespace 名を指定すれば、Pod 名の指定にTab 補完が利用できます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small describe pod nginx-nfs-2854978848-g3khf
+student@master:~$ kubectl -n small describe pod nginx-nfs-2854978848-g3khf
 ```
 Name: nginx-nfs-2854978848-g3khf  
 Namespace: small  
@@ -116,7 +116,7 @@ Mounts:
 
 **12. small namespace のクォータとストレージ使用量を確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 < 省略>  
 Resource Quotas  
@@ -129,13 +129,13 @@ No resource limits.
 
 **13. ホスト上の/opt/sfwディレクトリ内に300M のファイルを作成し、ストレージ使用量を再度確認しましょう。NFS 共有ディレクトリ内のストレージ使用量は、namespace 内でのストレージ使用量に影響しないことに注目しましょう。**
 ```
-student@lfs458-node-1a0a:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
+student@master:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
 ```
 300+0 records in  
 300+0 records out  
 314572800 bytes (315 MB, 300 MiB) copied, 0.196794 s, 1.6 GB/s  
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small  
+student@master:~$ kubectl describe ns small  
 ```
 < 省略>  
 Resource Quotas  
@@ -146,7 +146,7 @@ persistentvolumeclaims 1 10
 requests.storage 200Mi 500Mi  
 < 省略>  
 ```
-student@lfs458-node-1a0a:~$ du -h /opt/
+student@master:~$ du -h /opt/
 ```
 301M /opt/sfw  
 41M /opt/cni/bin  
@@ -155,18 +155,18 @@ student@lfs458-node-1a0a:~$ du -h /opt/
 
 **14. 次に、Deployment がクォータ以上のストレージを要求した場合について説明します。まずは既存のDeployment を削除しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get deploy
+student@master:~$ kubectl -n small get deploy
 ```
 NAME READY UP-TO-DATE AVAILABLE AGE  
 nginx-nfs 1 1 1 11m  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete deploy nginx-nfs
+student@master:~$ kubectl -n small delete deploy nginx-nfs
 ```
 deployment.apps "nginx-nfs" deleted  
 
 **15. Pod が停止したら、namespace のストレージ使用量を再度確認しましょう。Pod が削除された時点では、ストレージの削除が行われなかったことがわかります。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 < 省略>  
 Resource Quotas  
@@ -178,16 +178,16 @@ requests.storage 200Mi 500Mi
 
 **16. PVC を削除し、PVC が利用していたPV を確認してみましょう。RECLAIM POLICY とSTATUS を確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pvc
+student@master:~$ kubectl -n small get pvc
 ```
 NAME STATUS VOLUME CAPACITY ACCESSMODES STORAGECLASS AGE  
 pvc-one Bound pvvol-1 1Gi RWX 19m  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete pvc pvc-one
+student@master:~$ kubectl -n small delete pvc pvc-one
 ```
 persistentvolumeclaim "pvc-one" deleted  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pv
+student@master:~$ kubectl -n small get pv
 ```
 NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
 STORAGECLASS REASON AGE  
@@ -195,32 +195,32 @@ pvvol-1 1Gi RWX Retain Released small/pvc-one 44m
 
 **17. 動的プロビジョニングしたストレージはStorageClass のReclaimPolicy を利用します。ReclaimPolicy にはDelete、Retain、ストレージの種類によってはRecycle が設定できます。手動で作成したPV は、作成時に指定がなければ、デフォルトでRetain が設定されます。デフォルトのストレージポリシーはストレージを保持(Retain) し、データの復元を可能にします。ストレージポリシーを変更するために、まずPV 設定のYAML 出力を確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pv/pvvol-1 -o yaml
+student@master:~$ kubectl get pv/pvvol-1 -o yaml
 ```
-![chap9-10](/uploads/3371b87adc24fc8e7898a86fa58b4c17/chap9-10.png)
+![chap8-10](/uploads/428c5a0a57b523dd9ba8b10f9eee7a23/chap8-10.png)
 
 
 **18. 現時点ではオブジェクトを削除し、再作成する必要があります。削除プラグインは現在開発中です。まず、Retain ポリシーを利用するVolume を再作成しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pv/pvvol-1
+student@master:~$ kubectl delete pv/pvvol-1
 ```
 persistentvolume "pvvol-1" deleted  
 ```
-student@lfs458-node-1a0a:~$ grep Retain PVol.yaml
+student@master:~$ grep Retain PVol.yaml
 ```
 persistentVolumeReclaimPolicy: Retain  
 ```
-student@lfs458-node-1a0a:~$ kubectl create -f PVol.yaml
+student@master:~$ kubectl create -f PVol.yaml
 ```
 persistentvolume "pvvol-1" created  
 
 **19. kubectl patch を利用してReclaimPolicy をRetain からDelete に変更します。書式に関しては、先ほどのYAML 出力を参考にしましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl patch pv pvvol-1 -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
+student@master:~$ kubectl patch pv pvvol-1 -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
 ```
 persistentvolume/pvvol-1 patched  
 ```
-student@lfs458-node-1a0a:~$ kubectl get pv/pvvol-1
+student@master:~$ kubectl get pv/pvvol-1
 ```
 NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
 STORAGECLASS REASON AGE  
@@ -228,49 +228,49 @@ pvvol-1 1Gi RWX Delete Available 2m
 
 **20. 現時点のクォータ設定を確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 ....  
 requests.storage 0 500Mi  
 
 **21. PVC を再作成しましょう。Pod が起動していないにも関わらず、ストレージが使用されていることがわかります。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f pvc.yaml
+student@master:~$ kubectl -n small create -f pvc.yaml
 ```
 persistentvolumeclaim/pvc-one created  
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 ....  
 requests.storage 200Mi 500Mi  
 
 **22. small namespace に設定されているクォータを削除しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get resourcequota
+student@master:~$ kubectl -n small get resourcequota
 ```
 NAME           AGE     REQUEST                                                       LIMIT  
 storagequota   8m11s   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete resourcequota storagequota
+student@master:~$ kubectl -n small delete resourcequota storagequota
 ```
 resourcequota "storagequota" deleted  
 
 **23. storagequota.yaml ファイルを編集し、容量を100Mi に減らしましょう。**
 ```
-student@lfs458-node-1a0a:~$ vim storage-quota.yaml
+student@master:~$ vim storage-quota.yaml
 ```
-![chap9-11](/uploads/47d0cdfac6c70743c6fd9225860eefe1/chap9-11.png)
+![chap8-11](/uploads/ac7940dd6d4b3a9a1511b2289f5e8c36/chap8-11.png)
 
-[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/storage-quota-1.yaml)
+[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/storage-quota-1.yaml)
 
 
 **24. 新しいストレージクォータを作成し、確認しましょう。ハードリミットを既に超えていることがわかるはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f storage-quota.yaml
+student@master:~$ kubectl -n small create -f storage-quota.yaml
 ```
 resourcequota/storagequota created  
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 ....  
 persistentvolumeclaims 1 10  
@@ -279,11 +279,11 @@ No resource limits.
 
 **25. Deployment を再作成しましょう。それから詳細を確認してみましょう。エラーは表示されていません。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f nfs-pod.yaml
+student@master:~$ kubectl -n small create -f nfs-pod.yaml
 ```
 deployment.apps/nginx-nfs created  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small describe deploy/nginx-nfs
+student@master:~$ kubectl -n small describe deploy/nginx-nfs
 ```
 Name: nginx-nfs  
 Namespace: small  
@@ -291,24 +291,24 @@ Namespace: small
 
 **26. Pod が実際に起動しているかどうかを確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get po
+student@master:~$ kubectl -n small get po
 ```
 NAME READY STATUS RESTARTS AGE  
 nginx-nfs-2854978848-vb6bh 1/1 Running 0 58s  
 
 **27. ハードクォータを設定したにも関わらず、それを超える容量のPod をデプロイしたので、ストレージの再要求が行われるかどうかを検証しましょう。Deployment とPVC を削除してみましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete deploy nginx-nfs
+student@master:~$ kubectl -n small delete deploy nginx-nfs
 ```
 deployment.apps "nginx-nfs" deleted  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete pvc/pvc-one
+student@master:~$ kubectl -n small delete pvc/pvc-one
 ```
 persistentvolumeclaim "pvc-one" deleted  
 
 **28. PV がまだ存在しているかを確認しましょう。削除に失敗しています。kubectl -n small describe pv で詳しく見てみると、原因はNFS のdeleter volume plugin がないためであることがわかります。他のストレージプロトコルにはプラグインが存在します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pv
+student@master:~$ kubectl -n small get pv
 ```
 NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
 STORAGECLASS REASON AGE  
@@ -316,28 +316,28 @@ pvvol-1 1Gi RWX Delete Failed small/pvc-one 20m
 
 **29. PV を削除します。そして、Deployment、PVC、PV がすべて削除されていることをkubectl get で確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pv/pvvol-1
+student@master:~$ kubectl delete pv/pvvol-1
 ```
 persistentvolume "pvvol-1" deleted  
 
 **30. ここからは、persistentVolumeReclaimPolicy: をRecycle に変更して実施してみましょう。PV のYAML ファイルを編集します。**
 ```
-student@lfs458-node-1a0a:~$ vim PVol.yaml
+student@master:~$ vim PVol.yaml
 ```
-![chap9-12](/uploads/9f7d5ecf9d5d8a61e82b833774f0f6bf/chap9-12.png)
+![chap8-12](/uploads/025862472c94000b352956478fc7b7ac/chap8-12.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/PVol-1.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/PVol-1.yaml)
 
 
 **31. namespace にLimitRange を追加します。以前利用したLimitRange を利用します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f low-resource-range.yaml
+student@master:~$ kubectl -n small create -f low-resource-range.yaml
 ```
 limitrange/low-resource-range created  
 
 **32. namespace の設定を確認しましょう。クォータとリソースリミットの両方が表示されるはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 < 省略>  
 Resource Limits  
@@ -348,73 +348,73 @@ Container memory - - 100Mi 500Mi -
 
 **33. PV を再作成し、Reclaim Policy がRecycle であることを確認します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f PVol.yaml
+student@master:~$ kubectl -n small create -f PVol.yaml
 ```
 persistentvolume/pvvol-1 created  
 ```
-student@lfs458-node-1a0a:~$ kubectl get pv
+student@master:~$ kubectl get pv
 ```
 pvvol-1 1Gi RWX Recycle Available ...  
 
 **34. PV とPVC の再作成を試みましょう。クォータは、リソースリミットもある場合のみ有効です。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f pvc.yaml
+student@master:~$ kubectl -n small create -f pvc.yaml
 ```
 Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumeclaims "pvc-one" is forbidden: exceeded quota: storagequota, requested: requests.storage=200Mi, used: requests.storage=0, limited: requests.storage=100Mi  
 
 **35. resourcequota を編集し、requests.storage を500Mi に増やしましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small edit resourcequota
+student@master:~$ kubectl -n small edit resourcequota
 ```
-![chap9-13](/uploads/b5af7c0f2a0fe25af067a3a2983ec33e/chap9-13.png)
+![chap8-13](/uploads/d5a37e05d97f786351bb4b11349633cf/chap8-13.png)
 
 
 **36. PVC を再作成してみましょう。今回は成功するはずです。次に、Deployment を再作成します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f pvc.yaml
+student@master:~$ kubectl -n small create -f pvc.yaml
 ```
 persistentvolumeclaim/pvc-one created  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small create -f nfs-pod.yaml
+student@master:~$ kubectl -n small create -f nfs-pod.yaml
 ```
 deployment.apps/nginx-nfs created  
 
 **37. namespace の設定を確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl describe ns small
+student@master:~$ kubectl describe ns small
 ```
 < 省略>  
 
 **38. Deployment を削除しましょう。それからPV とPVC の状態を確認します。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete deploy nginx-nfs
+student@master:~$ kubectl -n small delete deploy nginx-nfs
 ```
 deployment.apps "nginx-nfs" deleted  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pvc
+student@master:~$ kubectl -n small get pvc
 ```
 NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS AGE  
 pvc-one Bound pvvol-1 1Gi RWX 7m  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pv
+student@master:~$ kubectl -n small get pv
 ```
 NAME CAPACITY ACCESS MODES RECLAIM POLICY STATUS CLAIM ...  
 pvvol-1 1Gi RWX Recycle Bound small/pvc-one ...  
 
 **39. PVC を削除し、PV の状態を確認しましょう。Available と表示されているはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small delete pvc pvc-one
+student@master:~$ kubectl -n small delete pvc pvc-one
 ```
 persistentvolumeclaim "pvc-one" deleted  
 ```
-student@lfs458-node-1a0a:~$ kubectl -n small get pv
+student@master:~$ kubectl -n small get pv
 ```
 NAME CAPACITY ACCESS MODES RECLAIM POLICY STATUS CLAIM STORA...  
 pvvol-1 1Gi RWX Recycle Available ...  
 
 **40. PV を削除し、この演習で作成したリソースをすべて削除したことを確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pv pvvol-1
+student@master:~$ kubectl delete pv pvvol-1
 ```
 persistentvolume "pvvol-1" deleted  
 
