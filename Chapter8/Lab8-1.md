@@ -66,9 +66,10 @@ kind: ConfigMap
 ```
 student@master:~$ vim simpleshell.yaml
 ```
-![chap9-1](/uploads/5515fca0f09300225dcdb284511eac8b/chap9-1.png)
+![chap8-1](/uploads/d258fa099817d6a62270774aa12f6313/chap8-1.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-0.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/simpleshell-0.yaml)
+
 
 
 **5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
