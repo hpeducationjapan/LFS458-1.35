@@ -135,6 +135,7 @@ NAME       TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
 kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   42h
 
 ```
+
 **3. Service を詳しく調査します。中でも、Service が通信するPod を定義するために利用されている、Selector に注目しましょう。**
 ```
 student@master:~$ kubectl -n kube-system get svc kube-dns -o yaml
@@ -167,6 +168,7 @@ kube-system   kube-proxy-f4vxx                           1/1     Running   0    
 kube-system   kube-proxy-pdxwd                           1/1     Running   0          41h
 
 ```
+
 **5. coredns Pod のうち一つを選んで詳細を見てみましょう。Pod のspec に目を通してみると、利用されているイメージなどの全ての設定情報が確認できます。ConfigMap に由来する設定が見つかるはずです。**
 ```
 student@master:~$ kubectl -n kube-system get pod coredns-f9fd979d6-4dxpl -o yaml
@@ -193,41 +195,216 @@ spec:
     name: config-volume
 ...
 
+```
 
+**6. kube-system namespace にあるConfigMap を確認します。**
+```
+student@master:~$ kubectl -n kube-system get configmaps
 
+NAME                                 DATA   AGE
+calico-config                        4      43h
+coredns                              1      43h
+extension-apiserver-authentication   6      43h
+kube-proxy                           2      43h
+kubeadm-config                       2      43h
+kubelet-config-1.18                  1      43h
+kubelet-config-1.19                  1      41h
 
 ```
 
+**7. coredns ConfigMap の詳細を見てみましょう。cluster.local ドメインが表示されることに注意してください。**
+```
+student@master:~$ kubectl -n kube-system get configmaps coredns -o yaml
 
-
+apiVersion: v1
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health {
+           lameduck 5s
+        }
+        ready
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30
+        loop
+        reload
+        loadbalance
+    }
+kind: ConfigMap
+...
 
 ```
+
+**8. 多くのオプションやゾーンファイルを設定することが可能ですが、まずは簡単な設定変更を行いましょう。test.ioがcluster.local にリダイレクトされるように、rewrite の定義を追加してください。各行の詳細は、coredns.ioにて確認す
+ることができます。**
+```
+student@master:~$ kubectl -n kube-system edit configmaps coredns
+
+apiVersion: v1
+data:
+  Corefile: |
+    .:53 {
+        rewrite name regex (.*)\.test\.io {1}.default.svc.cluster.local #<-- この行を追加
+        health {
+           lameduck 5s
+        }
+        ready
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30
+        loop
+        reload
+        loadbalance
+  }      
+
+```
+**9. coredns Pod を削除して、更新されたConfigMap を再読込みさせます。**
+```
+student@master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-s4j98 coredns-f9fd979d6-xlpzf
+
+pod "coredns-f9fd979d6-s4j98" deleted
+pod "coredns-f9fd979d6-xlpzf" deleted
+
 ```
 
-
-
-NAME READY STATUS RESTARTS AGE  
-nginx-one-74dd9d578d-ddt5r 1/1 Running 0 1m  
-nginx-one-74dd9d578d-hfzml 1/1 Running 0 1m  
-
-**3. Deployment にLabel も付けたので、accounting namespace でDeployment を確認してみましょう。**
+**10. 新しいWeb サーバと、アドレスの動作を検証するためのClusterIP Service を作成します。逆引きができるよう、新しいServiceのIP を記録してください。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n accounting get deploy --show-labels
+student@master:~$ kubectl create deployment nginx --image=nginx
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE LABELS  
-nginx-one 2/2 2 2 10m system=secondary  
+deployment.apps/nginx created  
 
-**4. Label を指定してDeployment を削除しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy -l system=secondary
+student@master:~$ kubectl expose deployment nginx --type=ClusterIP --port=80
 ```
-deployment.apps "nginx-one" deleted  
+service/nginx expose  
 
-**5. セカンダリノードからLabel を削除しましょう。ここでの書式は、削除したいキー（この場合はsystem）の直後にマイナス記号を付けます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl label node lfs458-worker system-
-```
-node lfs458-worker labeled  
+student@master:~$ kubectl get svc
 
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   3d15h
+nginx        ClusterIP   10.104.248.141 <none>        80/TCP    7s
+
+```
+
+**11. ubuntu コンテナにログインし、IP 名前解決をした後、URL の書き換え動作をテストします。**
+```
+student@master:~$ kubectl exec -it ubuntu -- /bin/bash
+```
+
+**コンテナ内**
+
+**(a) dig コマンドを使います。Service の名前がFQDN の一部になることに注意してください。**
+```
+root@ubuntu:/# dig -x 10.104.248.141
+
+....
+;; QUESTION SECTION:
+;141.248.104.10.in-addr.arpa. IN PTR
+
+;; ANSWER SECTION:
+141.248.104.10.in-addr.arpa. 30 IN PTR nginx.default.svc.cluster.local.
+....
+
+```
+
+**(b) 逆引きができたので、正引きをテストします。IP は前の手順で使ったものと同じであるべきです。**
+```
+root@ubuntu:/# dig nginx.default.svc.cluster.local.
+
+....
+;; QUESTION SECTION:
+;nginx.default.svc.cluster.local. IN A
+
+;; ANSWER SECTION:
+nginx.default.svc.cluster.local. 30 IN A 10.104.248.141
+....
+
+```
+
+**(c) test.io ドメインに関して追加したrewrite ルールによって、IP が解決可能かをテストします。レスポンスには、リクエスト先として指定されたFQDN ではなく、もとのService 名が含まれることに注意してください。**
+```
+root@ubuntu:/# dig nginx.test.io
+
+....
+;; QUESTION SECTION:
+;nginx.test.io. IN A
+
+;; ANSWER SECTION:
+nginx.default.svc.cluster.local. 30 IN A 10.104.248.141
+....
+
+```
+
+**12. コンテナから抜けてConfigMap を編集し、answer セクションを追加します。**
+```
+root@ubuntu:/# exit
+```
+
+**コンテナ内ここまで**
+
+```
+student@master:~$ kubectl -n kube-system edit configmaps coredns
+
+....
+data:
+  Corefile: |
+    .:53 {
+        rewrite stop {                                            #<-- この行を編集し、続く2 行を追加
+           name regex (.*)\.test\.io {1}.default.svc.cluster.local
+           answer name (.*)\.default\.svc\.cluster\.local {1}.test.io
+          }
+        errors
+        health {
+....
+
+```
+
+**13. coredns Pod を削除し、更新したConfigMap が確実に読み込まれるようにします。**
+```
+student@master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-fv9qn coredns-f9fd979d6-lnxn5
+```
+pod "coredns-f9fd979d6-fv9qn" deleted  
+pod "coredns-f9fd979d6-lnxn5" deleted  
+
+**14. ubuntu コンテナに再度ログインします。今回は、レスポンスにはリクエスト先として指定されたFQDN が表示されるはずです。**
+```
+student@master:~$ kubectl exec -it ubuntu -- /bin/bash
+```
+
+**コンテナ内**
+```
+root@ubuntu:/# dig nginx.test.io
+
+....
+;; QUESTION SECTION:
+;nginx.test.io. IN A
+
+;; ANSWER SECTION:
+nginx.
+....
+
+```
+
+**15. コンテナから抜け、DNS テスト用のツールを含んだコンテナを削除し、リソースを復元します。**
+```
+student@master:~$ kubectl delete -f nettool.yaml
+```
 
 以上
