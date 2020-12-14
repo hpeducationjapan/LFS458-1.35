@@ -34,13 +34,17 @@ student@master:~$ kubectl create namespace small
 namespace/small created  
 ```
 student@master:~$ kubectl describe ns small
+
+Name:         small
+Labels:       <none>
+Annotations:  <none>
+Status:       Active
+
+No resource quota.
+
+No LimitRange resource.
+
 ```
-Name: small  
-Labels: \<none\>  
-Annotations: \<none\>  
-Status: Active  
-No resource quota. 
-No resource limits.  
 
 **4. small namespace 内に新しいPV とPVC を作成しましょう。**
 ```
