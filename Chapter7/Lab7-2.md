@@ -22,15 +22,19 @@ student@master:~$ kubectl create -f ds.yaml
 daemonset.apps/ds-one created  
 ```
 student@master:~$ kubectl get ds
+
+NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+ds-one   2         2         2       2            2           <none>          1m
+
 ```
-NAME DESIRED CURRENT READY UP-TO-DATE AVAILABLE NODE-SELECTOR AGE  
-ds-one 2 2 2 2 2 <none> 1m  
 ```
-student@master:~$ kubectl get po  
+student@master:~$ kubectl get po 
+
+NAME           READY   STATUS    RESTARTS   AGE
+ds-one-b1dcv   1/1     Running   0          2m  
+ds-one-z31r4   1/1     Running   0          2m  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-ds-one-b1dcv 1/1 Running 0 2m  
-ds-one-z31r4 1/1 Running 0 2m  
 
 **3. Pod 内で実行しているイメージを確認しましょう。この情報は次のセクションで利用します。**
 ```
