@@ -404,6 +404,8 @@ nginx.
 
 **15. コンテナから抜け、DNS テスト用のツールを含んだコンテナを削除し、リソースを復元します。**
 ```
+root@ubuntu:/# exit
+
 student@master:~$ kubectl delete -f nettool.yaml
 ```
 
