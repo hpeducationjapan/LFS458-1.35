@@ -1,87 +1,38 @@
-# 課題9.3: Persistent Volume Claim (PVC) の作成
+# 課題8.3: Label を利用したリソース管理
 
-Pod が新しいPV を利用するためには、まずPersistent Volume Claim (PVC) を作成しなければなりません。  
+**1. system=secondary のLabel が設定されたPod を、すべてのnamespace から削除しましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl delete pods -l system=secondary --all-namespaces
+```
+pod "nginx-one-74dd9d578d-fcpmv" deleted  
+pod "nginx-one-74dd9d578d-sts5l" deleted  
 
-**1. まず、既存のPVC があるかどうかを調べます。**
+**2. Pod を確認します。Pod を管理するDeployment コントローラがまだ起動しているため、新しいPod がすぐに起動しているはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pvc
-```
-No resources found in default namespace.  
-
-**2. PVC を作成するためのYAML ファイルを作成しましょう。**
-```
-student@lfs458-node-1a0a:~$ vim pvc.yaml
-```
-![chap9-7](/uploads/38d06a1d95a1dbaddf526f0353b9117f/chap9-7.png)
-
-[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/pvc.yaml)
-
-
-**3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
-```
-student@lfs458-node-1a0a:~$ kubectl create -f pvc.yaml
-```
-persistentvolumeclaim/pvc-one created  
-```
-student@lfs458-node-1a0a:~$ kubectl get pvc
-```
-NAME STATUS VOLUME CAPACITY ACCESSMODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 4s  
-
-**4. PV が利用されているかどうかを確認するため、PV の状態を再確認しましょう。STATUS がBound になっているはずです。**
-```
-student@lfs458-node-1a0a:~$ kubectl get pv
-```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
-STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Retain Bound default/pvc-one  
-5m  
-
-**5. PVC を利用する新しいDeployment を作成しましょう。以前の課題で作成したDeployment のYAML ファイルをコピーし、修正します。次のようにDeployment 名を変更し、一般的なspec に加え、containers: セクションの後半部分にvolumeMountsの設定を追加します。volume 名は任意ですが、spec.template.spec.containers.< コンテナ>.volumeMounts.name とspec.template.spec.volumes.< ボリューム>.name で一致させる必要があります。また、claimName に設定する値と同じ名前のPVC が存在しなければなりません。volumes 行は、containers 行とdnsPolicy 行と同じインデントです。**
-```
-student@lfs458-node-1a0a:~$ cp first.yaml nfs-pod.yaml
-student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
-```
-![chap9-8](/uploads/1e26a98346453d456b9f94702cc29d0e/chap9-8.png)
-
-[nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/nfs-pod.yaml)
-
-
-**6. 修正したファイルを利用してPod を作成しましょう。**
-```
-student@lfs458-node-1a0a:~$ kubectl create -f nfs-pod.yaml
-```
-deployment.apps/nginx-nfs created  
-
-**7. Pod の詳細を確認しましょう。DaemonSet のPod も起動しているかもしれません。**
-```
-student@lfs458-node-1a0a:~$ kubectl get pods
+student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
 ```
 NAME READY STATUS RESTARTS AGE  
-nginx-nfs-1054709768-s8g28 1/1 Running 0 3m  
-```
-student@lfs458-node-1a0a:~$ kubectl describe pod nginx-nfs-1054709768-s8g28
-```
-Name: nginx-nfs-1054709768-s8g28  
-Namespace: default  
-Priority: 0  
-Node: lfs458-worker/10.128.0.5  
-< 省略>  
-Mounts:  
-/opt from nfs-vol (rw)  
-< 省略>  
-Volumes:  
-nfs-vol:  
-Type: PersistentVolumeClaim (a reference to a PersistentV...  
-ClaimName: pvc-one  
-ReadOnly: false  
-< 省略>  
+nginx-one-74dd9d578d-ddt5r 1/1 Running 0 1m  
+nginx-one-74dd9d578d-hfzml 1/1 Running 0 1m  
 
-**8. PVC の状態を一覧表示してみましょう。STATUS がBound になっているはずです。**
+**3. Deployment にLabel も付けたので、accounting namespace でDeployment を確認してみましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pvc
+student@lfs458-node-1a0a:~$ kubectl -n accounting get deploy --show-labels
 ```
-NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 2m  
+NAME READY UP-TO-DATE AVAILABLE AGE LABELS  
+nginx-one 2/2 2 2 10m system=secondary  
+
+**4. Label を指定してDeployment を削除しましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy -l system=secondary
+```
+deployment.apps "nginx-one" deleted  
+
+**5. セカンダリノードからLabel を削除しましょう。ここでの書式は、削除したいキー（この場合はsystem）の直後にマイナス記号を付けます。**
+```
+student@lfs458-node-1a0a:~$ kubectl label node lfs458-worker system-
+```
+node lfs458-worker labeled  
+
 
 以上
