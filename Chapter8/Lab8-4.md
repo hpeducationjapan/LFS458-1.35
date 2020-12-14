@@ -304,11 +304,14 @@ student@master:~$ kubectl -n small create -f storage-quota.yaml
 resourcequota/storagequota created  
 ```
 student@master:~$ kubectl describe ns small
+
+....
+ persistentvolumeclaims  1      10
+ requests.storage        200Mi  100Mi
+
+No resource limits. 
+
 ```
-....  
-persistentvolumeclaims 1 10  
-requests.storage 200Mi 100Mi  
-No resource limits.  
 
 **25. Deployment を再作成しましょう。それから詳細を確認してみましょう。エラーは表示されていません。**
 ```
@@ -317,17 +320,21 @@ student@master:~$ kubectl -n small create -f nfs-pod.yaml
 deployment.apps/nginx-nfs created  
 ```
 student@master:~$ kubectl -n small describe deploy/nginx-nfs
-```
-Name: nginx-nfs  
-Namespace: small  
+
+Name:                   nginx-nfs
+Namespace:              small
 < 省略>  
+
+```
 
 **26. Pod が実際に起動しているかどうかを確認しましょう。**
 ```
 student@master:~$ kubectl -n small get po
+
+NAME                         READY   STATUS    RESTARTS   AGE
+nginx-nfs-2854978848-vb6bh   1/1     Running   0          58s  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-nginx-nfs-2854978848-vb6bh 1/1 Running 0 58s  
 
 **27. ハードクォータを設定したにも関わらず、それを超える容量のPod をデプロイしたので、ストレージの再要求が行われるかどうかを検証しましょう。Deployment とPVC を削除してみましょう。**
 ```
@@ -342,10 +349,11 @@ persistentvolumeclaim "pvc-one" deleted
 **28. PV がまだ存在しているかを確認しましょう。削除に失敗しています。kubectl -n small describe pv で詳しく見てみると、原因はNFS のdeleter volume plugin がないためであることがわかります。他のストレージプロトコルにはプラグインが存在します。**
 ```
 student@master:~$ kubectl -n small get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           STORAGECLASS   REASON   AGE
+pvvol-1   1Gi        RWX            Delete           Failed   small/pvc-one                           20m
+
 ```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
-STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Delete Failed small/pvc-one 20m  
 
 **29. PV を削除します。そして、Deployment、PVC、PV がすべて削除されていることをkubectl get で確認しましょう。**
 ```
