@@ -1,11 +1,16 @@
-# 課題8.3: Label を利用したリソース管理
+# 課題9.3: CoreDNS を扱う
 
-**1. system=secondary のLabel が設定されたPod を、すべてのnamespace から削除しましょう。**
+**1. CoreDNS によって、IP アドレスの代わりにホスト名を利用することが可能です。少し前の手順でservice-lab NodePort を
+Accounting namespace に作成しました。Ubuntu を使ってテスト用の新しいPod を作成します。作成するPod はnettool とい
+う名前にします。**
 ```
-student@lfs458-node-1a0a:~$ kubectl delete pods -l system=secondary --all-namespaces
+student@master:~$ vim nettool.yaml
 ```
-pod "nginx-one-74dd9d578d-fcpmv" deleted  
-pod "nginx-one-74dd9d578d-sts5l" deleted  
+
+![chap9-3](/uploads/1193e8e39d44c1908f58f0f0b723955d/chap9-3.png)
+
+[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter9/labfiles/nettool.yaml)
+
 
 **2. Pod を確認します。Pod を管理するDeployment コントローラがまだ起動しているため、新しいPod がすぐに起動しているはずです。**
 ```
