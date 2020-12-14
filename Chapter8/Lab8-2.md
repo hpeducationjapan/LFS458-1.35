@@ -1,23 +1,23 @@
-# 課題9.2: NFS によるPersistent Volume の作成
+# 課題8.2: NFS によるPersistent Volume の作成
 
 まずNFS サーバをデプロイします。NFS サーバの検証後、Pod がClaim(要求) するNFS のPersistent Volume を作成します。  
 
 **1. マスタノードにNFS サーバをインストールしましょう。**
 ```
-student@lfs458-node-1a0a:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
+student@master:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
 ```
 < 省略>  
 
 **2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
 ```
-student@lfs458-node-1a0a:~$ sudo mkdir /opt/sfw
-student@lfs458-node-1a0a:~$ sudo chmod 1777 /opt/sfw/
-student@lfs458-node-1a0a:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
+student@master:~$ sudo mkdir /opt/sfw
+student@master:~$ sudo chmod 1777 /opt/sfw/
+student@master:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
 ```
 
 **3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクトリを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへのアクセスを限定するこもが可能です。**
 ```
-student@lfs458-node-1a0a:~$ sudo vim /etc/exports
+student@master:~$ sudo vim /etc/exports
 
 以下を追加
 
@@ -27,24 +27,24 @@ student@lfs458-node-1a0a:~$ sudo vim /etc/exports
 
 **4. /etc/exportsの設定の変更を反映します。**
 ```
-student@lfs458-node-1a0a:~$ sudo exportfs -ra
+student@master:~$ sudo exportfs -ra
 ```
 
 **5. ワーカノードから共有ディレクトリをマウントできることを確認します。**
 
 **ワーカーノードで実施**
 ```
-student@lfs458-worker:~$ sudo apt-get -y install nfs-common
+student@worker:~$ sudo apt-get -y install nfs-common
 ```
 < 省略>  
 ```
-student@lfs458-worker:~$ showmount -e k8smaster
+student@worker:~$ showmount -e k8smaster
 ```
 Export list for k8smaster:  
 /opt/sfw *  
 ```
-student@lfs458-worker:~$ sudo mount k8smaster:/opt/sfw /mnt
-student@lfs458-worker:~$ ls -l /mnt
+student@worker:~$ sudo mount k8smaster:/opt/sfw /mnt
+student@worker:~$ ls -l /mnt
 ```
 total 4  
 -rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt  
@@ -54,20 +54,20 @@ total 4
 **マスターノードで実施**
 
 ```
-student@lfs458-node-1a0a:~$ vim PVol.yaml
+student@master:~$ vim PVol.yaml
 ```
-![chap9-6](/uploads/0e75b3c7907c5ebf463df2616f6f1cf4/chap9-6.png)
+![chap8-6](/uploads/fe12a9bc26d6e82c76a40daba5bf4af2/chap8-6.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/PVol-0.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/PVol-0.yaml)
 
 
 **7. PersistentVolume を作成し、作成できたことを確認しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl create -f PVol.yaml
+student@master:~$ kubectl create -f PVol.yaml
 ```
 persistentvolume/pvvol-1 created  
 ```
-student@lfs458-node-1a0a:~$ kubectl get pv
+student@master:~$ kubectl get pv
 ```
 NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS  
 CLAIM STORAGECLASS REASON AGE  
