@@ -1,76 +1,41 @@
-# 課題9.2: NFS によるPersistent Volume の作成
+# 課題8.2: NodePort の設定
 
-まずNFS サーバをデプロイします。NFS サーバの検証後、Pod がClaim(要求) するNFS のPersistent Volume を作成します。  
+先の課題では、ClusterIP を自動的にデプロイするkubectl expose を利用しました。この課題では、NodePort をデプロイします。NodePort がなくてもクラスタ内からはコンテナにアクセスできますが、NodePort を利用することでクラスタ外からトラフィックをNATすることができます。LoadBalancer ではなくNodePort をデプロイすべき理由は、LoadBalancer はGKE やAWS のようなクラウドプロバイダのロードバランサリソースでもあるからです。  
 
-**1. マスタノードにNFS サーバをインストールしましょう。**
+**1. 先のステップでは、Pod の内部IP アドレスを利用してnginx のページを表示しました。今度は--type=NodePort を利用してDeployment を公開します。覚えやすい名前を付けてaccounting namespace にサービスをデプロイします。ファイアウォールの設定を容易にするために、ポート番号を指定することも可能です。**
 ```
-student@lfs458-node-1a0a:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
+student@lfs458-node-1a0a:~$ kubectl -n accounting expose deployment nginx-one --type=NodePort --name=service-lab
 ```
-< 省略>  
+service/service-lab exposed  
 
-**2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
+**2. accounting namespace 内のService の詳細を確認しましょう。自動生成されたポートを探してみましょう。**
 ```
-student@lfs458-node-1a0a:~$ sudo mkdir /opt/sfw
-student@lfs458-node-1a0a:~$ sudo chmod 1777 /opt/sfw/
-student@lfs458-node-1a0a:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
+student@lfs458-node-1a0a:~$ kubectl -n accounting describe services
 ```
+....  
+NodePort: <unset> 32103/TCP  
+....  
 
-**3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクトリを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへのアクセスを限定するこもが可能です。**
+**3. クラスタの外部ホスト名やIP アドレスを見つけましょう。この演習はFloatingIP を経由してアクセスするGCP ノードの利用を想定しているので、まずは内部からアクセス可能なIP アドレスを確認します。Kubernetes マスタノードのURL を確認しましょう。内部と外部のIP アドレスの両方に対して、どちらでアクセスできるか確認します。**
 ```
-student@lfs458-node-1a0a:~$ sudo vim /etc/exports
+student@lfs458-node-1a0a:~$ kubectl cluster-info
+```
+Kubernetes master is running at https://k8smaster:6443  
+KubeDNS is running at https://k8smaster:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy  
+Metrics-server is running at https://k8smaster:6443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy  
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.  
 
-以下を追加
+**4. マスタノードのURL とNodePort を利用してnginx ウェブサーバへのアクセスを試してみましょう。**
+```
+student@lfs458-node-1a0a:~$ curl http://k8smaster:32103
+```
+\<!DOCTYPE html\>  
+\<html\>  
+\<head\>  
+\<title\>Welcome to nginx!\<\/title\>  
 
-/opt/sfw/ *(rw,sync,no_root_squash,subtree_check)
+**5. ローカルマシンのブラウザを利用して、SSH 接続を行ったノードのバブリックIP アドレスとポート番号にアクセスしましょう。**
 
-```  
-
-**4. /etc/exportsの設定の変更を反映します。**
-```
-student@lfs458-node-1a0a:~$ sudo exportfs -ra
-```
-
-**5. ワーカノードから共有ディレクトリをマウントできることを確認します。**
-
-**ワーカーノードで実施**
-```
-student@lfs458-worker:~$ sudo apt-get -y install nfs-common
-```
-< 省略>  
-```
-student@lfs458-worker:~$ showmount -e k8smaster
-```
-Export list for k8smaster:  
-/opt/sfw *  
-```
-student@lfs458-worker:~$ sudo mount k8smaster:/opt/sfw /mnt
-student@lfs458-worker:~$ ls -l /mnt
-```
-total 4  
--rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt  
-
-**6. マスタノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
-
-**マスターノードで実施**
-
-```
-student@lfs458-node-1a0a:~$ vim PVol.yaml
-```
-![chap9-6](/uploads/0e75b3c7907c5ebf463df2616f6f1cf4/chap9-6.png)
-
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/PVol-0.yaml)
-
-
-**7. PersistentVolume を作成し、作成できたことを確認しましょう。**
-```
-student@lfs458-node-1a0a:~$ kubectl create -f PVol.yaml
-```
-persistentvolume/pvvol-1 created  
-```
-student@lfs458-node-1a0a:~$ kubectl get pv
-```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS  
-CLAIM STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Retain Available 4s  
+nginx のデフォルトページが表示されるはずです。
 
 以上
