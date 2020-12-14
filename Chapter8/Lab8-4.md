@@ -65,18 +65,22 @@ resourcequota/storagequota created
 **6. small namespace のクォータが存在することを確認します。先の手順で同じコマンドを実行したときの出力と比較しましょう。**
 ```
 student@master:~$ kubectl describe ns small
+
+Name:         small
+Labels:       <none>
+Annotations:  <none>
+Status:       Active
+
+Resource Quotas
+ Name:                   storagequota
+ Resource                Used   Hard
+ --------                ---    ---
+ persistentvolumeclaims  1      10
+ requests.storage        200Mi  500Mi
+
+No resource limits.
+
 ```
-Name: small  
-Labels: <none>  
-Annotations: <none>  
-Status: Active  
-Resource Quotas  
-Name: storagequota  
-Resource Used Hard  
--------- --- ---  
-persistentvolumeclaims 1 10  
-requests.storage 200Mi 500Mi  
-No resource limits.  
 
 **7. nfs-pod.yamlファイルからnamespace の行を削除しましょう。11 行目辺りにあるはずです。これにより、コマンドラインで他のnamespace を指定することが可能になります。**
 ```
@@ -92,9 +96,11 @@ deployment.apps/nginx-nfs created
 **9. Deployment を確認し、Pod が設定通り起動しているか確認しましょう。**
 ```
 student@master:~$ kubectl -n small get deploy
+
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-nfs   1/1     1            1           43s
+
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx-nfs 1/1 1 1 43s  
 ```
 student@master:~$ kubectl -n small describe deploy nginx-nfs
 ```
@@ -103,33 +109,40 @@ student@master:~$ kubectl -n small describe deploy nginx-nfs
 **10. Pod が準備完了な状態であるかを確認しましょう。**
 ```
 student@master:~$ kubectl -n small get pod
+
+NAME                         READY   STATUS    RESTARTS   AGE
+nginx-nfs-2854978848-g3khf   1/1     Running   0          37s  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-nginx-nfs-2854978848-g3khf 1/1 Running 0 37s  
 
 **11. Pod が起動し、NFS Volume がマウントされていることを確認しましょう。-n オプションの引数としてNamespace 名を指定すれば、Pod 名の指定にTab 補完が利用できます。**
 ```
 student@master:~$ kubectl -n small describe pod nginx-nfs-2854978848-g3khf
+
+Name:         nginx-nfs-2854978848-g3khf
+Namespace:    small
+< 省略>
+    Mounts:
+      /opt from nfs-vol (rw)
+< 省略>
+
 ```
-Name: nginx-nfs-2854978848-g3khf  
-Namespace: small  
-< 省略>  
-Mounts:  
-/opt from nfs-vol (rw)  
-< 省略>  
 
 **12. small namespace のクォータとストレージ使用量を確認しましょう。**
 ```
 student@master:~$ kubectl describe ns small
-```
+
 < 省略>  
-Resource Quotas  
-Name: storagequota  
-Resource Used Hard  
--------- --- ---  
-persistentvolumeclaims 1 10  
-requests.storage 200Mi 500Mi  
-No resource limits.  
+Resource Quotas
+ Name:                   storagequota
+ Resource                Used   Hard
+ --------                ---    ---
+ persistentvolumeclaims  1      10
+ requests.storage        200Mi  500Mi
+
+No resource limits.
+
+```
 
 **13. ホスト上の/opt/sfwディレクトリ内に300M のファイルを作成し、ストレージ使用量を再度確認しましょう。NFS 共有ディレクトリ内のストレージ使用量は、namespace 内でのストレージ使用量に影響しないことに注目しましょう。**
 ```
@@ -140,15 +153,17 @@ student@master:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
 314572800 bytes (315 MB, 300 MiB) copied, 0.196794 s, 1.6 GB/s  
 ```
 student@master:~$ kubectl describe ns small  
+
+< 省略>  
+Resource Quotas
+ Name:                   storagequota
+ Resource                Used   Hard
+ --------                ---    ---
+ persistentvolumeclaims  1      10
+ requests.storage        200Mi  500Mi
+< 省略>
+
 ```
-< 省略>  
-Resource Quotas  
-Name: storagequota  
-Resource Used Hard  
--------- --- ---  
-persistentvolumeclaims 1 10  
-requests.storage 200Mi 500Mi  
-< 省略>  
 ```
 student@master:~$ du -h /opt/
 ```
@@ -160,9 +175,11 @@ student@master:~$ du -h /opt/
 **14. 次に、Deployment がクォータ以上のストレージを要求した場合について説明します。まずは既存のDeployment を削除しましょう。**
 ```
 student@master:~$ kubectl -n small get deploy
+
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-nfs   1/1     1            1           11m
+
 ```
-NAME READY UP-TO-DATE AVAILABLE AGE  
-nginx-nfs 1 1 1 11m  
 ```
 student@master:~$ kubectl -n small delete deploy nginx-nfs
 ```
@@ -171,31 +188,36 @@ deployment.apps "nginx-nfs" deleted
 **15. Pod が停止したら、namespace のストレージ使用量を再度確認しましょう。Pod が削除された時点では、ストレージの削除が行われなかったことがわかります。**
 ```
 student@master:~$ kubectl describe ns small
-```
+
 < 省略>  
-Resource Quotas  
-Name: storagequota  
-Resource Used Hard  
--------- --- ---  
-persistentvolumeclaims 1 10  
-requests.storage 200Mi 500Mi  
+Resource Quotas
+ Name:                   storagequota
+ Resource                Used   Hard
+ --------                ---    ---
+ persistentvolumeclaims  1      10
+ requests.storage        200Mi  500Mi
+
+```
 
 **16. PVC を削除し、PVC が利用していたPV を確認してみましょう。RECLAIM POLICY とSTATUS を確認しましょう。**
 ```
 student@master:~$ kubectl -n small get pvc
+
+NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+pvc-one   Bound    pvvol-1   1Gi        RWX                           19m
+
 ```
-NAME STATUS VOLUME CAPACITY ACCESSMODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 19m  
 ```
 student@master:~$ kubectl -n small delete pvc pvc-one
 ```
 persistentvolumeclaim "pvc-one" deleted  
 ```
 student@master:~$ kubectl -n small get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM           STORAGECLASS   REASON   AGE
+pvvol-1   1Gi        RWX            Retain           Released   small/pvc-one                           44m
+
 ```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
-STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Retain Released small/pvc-one 44m  
 
 **17. 動的プロビジョニングしたストレージはStorageClass のReclaimPolicy を利用します。ReclaimPolicy にはDelete、Retain、ストレージの種類によってはRecycle が設定できます。手動で作成したPV は、作成時に指定がなければ、デフォルトでRetain が設定されます。デフォルトのストレージポリシーはストレージを保持(Retain) し、データの復元を可能にします。ストレージポリシーを変更するために、まずPV 設定のYAML 出力を確認しましょう。**
 ```
