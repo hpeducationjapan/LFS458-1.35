@@ -4,13 +4,13 @@ Pod が新しいPV を利用するためには、まずPersistent Volume Claim (
 
 **1. まず、既存のPVC があるかどうかを調べます。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pvc
+student@master:~$ kubectl get pvc
 ```
 No resources found in default namespace.  
 
 **2. PVC を作成するためのYAML ファイルを作成しましょう。**
 ```
-student@lfs458-node-1a0a:~$ vim pvc.yaml
+student@master:~$ vim pvc.yaml
 ```
 ![chap8-7](/uploads/98a6459d3e924da1019207db7bdda9d2/chap8-7.png)
 
@@ -19,28 +19,30 @@ student@lfs458-node-1a0a:~$ vim pvc.yaml
 
 **3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl create -f pvc.yaml
+student@master:~$ kubectl create -f pvc.yaml
 ```
 persistentvolumeclaim/pvc-one created  
 ```
-student@lfs458-node-1a0a:~$ kubectl get pvc
+student@master:~$ kubectl get pvc
+
+NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+pvc-one   Bound    pvvol-1   1Gi        RWX                           4s
+
 ```
-NAME STATUS VOLUME CAPACITY ACCESSMODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 4s  
 
 **4. PV が利用されているかどうかを確認するため、PV の状態を再確認しましょう。STATUS がBound になっているはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pv
+student@master:~$ kubectl get pv
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             STORAGECLASS   REASON   AGE
+pvvol-1   1Gi        RWX            Retain           Bound    default/pvc-one                           5m
+
 ```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
-STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Retain Bound default/pvc-one  
-5m  
 
 **5. PVC を利用する新しいDeployment を作成しましょう。以前の課題で作成したDeployment のYAML ファイルをコピーし、修正します。次のようにDeployment 名を変更し、一般的なspec に加え、containers: セクションの後半部分にvolumeMountsの設定を追加します。volume 名は任意ですが、spec.template.spec.containers.< コンテナ>.volumeMounts.name とspec.template.spec.volumes.< ボリューム>.name で一致させる必要があります。また、claimName に設定する値と同じ名前のPVC が存在しなければなりません。volumes 行は、containers 行とdnsPolicy 行と同じインデントです。**
 ```
-student@lfs458-node-1a0a:~$ cp first.yaml nfs-pod.yaml
-student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
+student@master:~$ cp first.yaml nfs-pod.yaml
+student@master:~$ vim nfs-pod.yaml
 ```
 ![chap8-8](/uploads/c6217ccf60222f05451eb113ceddc74d/chap8-8.png)
 
@@ -49,18 +51,18 @@ student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
 
 **6. 修正したファイルを利用してPod を作成しましょう。**
 ```
-student@lfs458-node-1a0a:~$ kubectl create -f nfs-pod.yaml
+student@master:~$ kubectl create -f nfs-pod.yaml
 ```
 deployment.apps/nginx-nfs created  
 
 **7. Pod の詳細を確認しましょう。DaemonSet のPod も起動しているかもしれません。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pods
+student@master:~$ kubectl get pods
 ```
 NAME READY STATUS RESTARTS AGE  
 nginx-nfs-1054709768-s8g28 1/1 Running 0 3m  
 ```
-student@lfs458-node-1a0a:~$ kubectl describe pod nginx-nfs-1054709768-s8g28
+student@master:~$ kubectl describe pod nginx-nfs-1054709768-s8g28
 ```
 Name: nginx-nfs-1054709768-s8g28  
 Namespace: default  
@@ -79,7 +81,7 @@ ReadOnly: false
 
 **8. PVC の状態を一覧表示してみましょう。STATUS がBound になっているはずです。**
 ```
-student@lfs458-node-1a0a:~$ kubectl get pvc
+student@master:~$ kubectl get pvc
 ```
 NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS AGE  
 pvc-one Bound pvvol-1 1Gi RWX 2m  
