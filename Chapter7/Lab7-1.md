@@ -33,33 +33,36 @@ replicaset.apps/rs-one created
 **4. 新しく作成したReplicaSet を確認します。**
 ```
 student@master:~$ kubectl describe rs rs-one
+
+Name:         rs-one
+Namespace:    default
+Selector:     system=ReplicaOne
+Labels:       <none>
+Annotations:  <none>
+Replicas:     2 current / 2 desired
+Pods Status:  0 Running / 2 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  system=ReplicaOne
+  Containers:
+   nginx:
+    Image:        nginx:1.15.1
+    Port:         80/TCP
+    Host Port:    0/TCP
+    Environment:  <none>
+    Mounts:       <none>
+  Volumes:        <none>
+Events:
 ```
-Name: rs-one  
-Namespace: default  
-Selector: system=ReplicaOne  
-Labels: system=ReplicaOne  
-Annotations: <none>  
-Replicas: 2 current / 2 desired  
-Pods Status: 2 Running / 0 Waiting / 0 Succeeded / 0 Failed  
-Pod Template:  
-Labels: system=ReplicaOne  
-Containers:  
-nginx:  
-Image: nginx:1.15.1  
-Port: 80/TCP  
-Host Port: 0/TCP  
-Environment: <none>  
-Mounts: <none>  
-Volumes: <none>  
-Events: <none>  
 
 **5. ReplicaSet が作成したPod を確認します。先程作成したYAML ファイルでは、2 つのPod を作成しているはずです。Completed 状態のbusybox コンテナがあるかもしれませんが、これはいずれ消えます。**
 ```
 student@master:~$ kubectl get pods
+
+NAME           READY   STATUS    RESTARTS   AGE
+rs-one-2p9x4   1/1     Running   0          5m4s  
+rs-one-3c6pb   1/1     Running   0          5m4s  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-rs-one-2p9x4 1/1 Running 0 5m4s  
-rs-one-3c6pb 1/1 Running 0 5m4s  
 
 **6. ReplicaSet を削除しましょう。ReplicaSet が管理していたPod は残しておきます。**
 ```
@@ -74,10 +77,12 @@ student@master:~$ kubectl describe rs rs-one
 Error from server (NotFound): replicasets.apps "rs-one" not found  
 ```
 student@master:~$ kubectl get pods  
+
+NAME           READY   STATUS    RESTARTS   AGE
+rs-one-2p9x4   1/1     Running   0          7m  
+rs-one-3c6pb   1/1     Running   0          7m  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-rs-one-2p9x4 1/1 Running 0 7m  
-rs-one-3c6pb 1/1 Running 0 7m  
 
 **8. 再度ReplicaSet を作成します。selector フィールドを変えない限り、Pod は新しいReplicaSet に紐付けられます。この方法ではPod のバージョンは更新できません。**
 ```
@@ -88,15 +93,19 @@ replicaset.apps/rs-one created
 **9. ReplicaSet と、それに紐づくPod のAGE（作成時からの経過時間）を確認します。**
 ```
 student@master:~$ kubectl get rs
+
+NAME     DESIRED   CURRENT   READY   AGE
+rs-one   2         2         2       46s
+
 ```
-NAME DESIRED CURRENT READY AGE  
-rs-one 2 2 2 46s  
 ```
 student@master:~$ kubectl get pods
+
+NAME           READY   STATUS    RESTARTS   AGE
+rs-one-2p9x4   1/1     Running   0          8m  
+rs-one-3c6pb   1/1     Running   0          8m  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-rs-one-2p9x4 1/1 Running 0 8m  
-rs-one-3c6pb 1/1 Running 0 8m  
 
 **10. 次にPod をReplicaSet から分離しましょう。まずPod のLabel を修正し、system: の値をIsolatedPod に変更します。**
 ```
@@ -111,18 +120,22 @@ name: rs-one-3c6pb
 **11. ReplicaSet の中のPod 数を確認します。2 つ起動しているはずです。**
 ```
 student@master:~$ kubectl get rs  
+
+NAME     DESIRED   CURRENT   READY   AGE
+rs-one   2         2         2       4m
+
 ```
-NAME DESIRED CURRENT READY AGE  
-rs-one 2 2 2 4m  
 
 **12. ラベルkey にsystem が設定されているPod を表示します。3 つのPod が表示され、そのうちの1 つは他のPod より新しく作成されているはずです。system ラベルがIsolated のPod の他に、ReplicaSet は常にPod のレプリカが2 つある状態を保ちます。**
 ```
 student@master:~$ kubectl get po -L system
+
+NAME           READY   STATUS    RESTARTS   AGE    SYSTEM
+rs-one-3c6pb   1/1     Running   0          10m    IsolatedPod  
+rs-one-2p9x4   1/1     Running   0          10m    ReplicaOne  
+rs-one-dq5xd   1/1     Running   0          30s    ReplicaOne  
+
 ```
-NAME READY STATUS RESTARTS AGE SYSTEM  
-rs-one-3c6pb 1/1 Running 0 10m IsolatedPod  
-rs-one-2p9x4 1/1 Running 0 10m ReplicaOne  
-rs-one-dq5xd 1/1 Running 0 30s ReplicaOne  
 
 **13. ReplicaSet を削除し、残っているPod を確認します。**
 ```
@@ -130,11 +143,13 @@ student@master:~$ kubectl delete rs rs-one
 ```
 replicaset.apps "rs-one" deleted  
 ```
-student@master:~$ kubectl get po  
+student@master:~$ kubectl get po 
+
+NAME           READY   STATUS        RESTARTS   AGE
+rs-one-3c6pb   1/1     Running       0          14m  
+rs-one-dq5xd   0/1     Terminating   0          4m  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-rs-one-3c6pb 1/1 Running 0 14m  
-rs-one-dq5xd 0/1 Terminating 0 4m  
 
 **14. この例では、Pod が停止処理をまだ終えていない状態です。少し待ってからもう一度確認します。ReplicaSet が管理していたPod は削除され、Isolated のPod が1 つ残っているはずです。**
 ```
@@ -142,10 +157,12 @@ student@master:~$ kubectl get rs
 ```
 No resources found in default namespaces.  
 ```
-student@master:~$ kubectl get po  
+student@master:~$ 
+
+NAME           READY   STATUS    RESTARTS   AGE
+rs-one-3c6pb   1/1     Running   0          16m  
+
 ```
-NAME READY STATUS RESTARTS AGE  
-rs-one-3c6pb 1/1 Running 0 16m  
 
 **15. Label を指定して、残っているPod を削除します。**
 ```
