@@ -35,28 +35,32 @@ configmap/colors created
 **3. ConfigMap が保存されていることを確認します。まずyaml フォーマットで出力し、内容を確認します。-o json オプションを使ってjson フォーマットで出力することも可能です。**
 ```
 student@master:~$ kubectl get configmap colors
+
+NAME     DATA   AGE
+colors   6      30s
+
 ```
-NAME DATA AGE  
-colors 6 30s  
 ```
 student@master:~$ kubectl get configmap colors -o yaml
+
+apiVersion: v1
+data:
+  black: |
+    k
+    known as key
+  cyan: |
+    c
+  favorite: |
+    blue
+  magenta: |
+    m
+  text: black
+  yellow: |
+    y
+kind: ConfigMap
+< 省略>
+
 ```
-apiVersion: v1  
-data:  
-black: |  
-k  
-known as key  
-cyan: |  
-c  
-favorite: |  
-blue  
-magenta: |  
-m  
-text: black  
-yellow: |  
-y  
-kind: ConfigMap  
-< 省略>  
 
 **4. 次に、ConfigMap を利用するPod を作成しましょう。ここでは環境変数ilike にConfigMap のデータを設定しています。**
 ```
