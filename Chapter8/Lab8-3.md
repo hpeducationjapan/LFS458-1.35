@@ -58,32 +58,40 @@ deployment.apps/nginx-nfs created
 **7. Pod の詳細を確認しましょう。DaemonSet のPod も起動しているかもしれません。**
 ```
 student@master:~$ kubectl get pods
+
+NAME                         READY   STATUS    RESTARTS   AGE
+nginx-nfs-1054709768-s8g28   1/1     Running   0          3m
+
 ```
-NAME READY STATUS RESTARTS AGE  
-nginx-nfs-1054709768-s8g28 1/1 Running 0 3m  
 ```
 student@master:~$ kubectl describe pod nginx-nfs-1054709768-s8g28
+
+Name:         nginx-nfs-1054709768-s8g28n
+Namespace:    default
+Priority:     0
+Node:         worker/10.128.0.5
+
+< 省略>
+    Mounts:
+      /opt from nfs-vol (rw)
+      
+< 省略>
+Volumes:
+  nfs-vol:
+    Type:       PersistentVolumeClaim (a reference to a PersistentV...
+    ClaimName:  pvc-one
+    ReadOnly:   false
+< 省略>
+
 ```
-Name: nginx-nfs-1054709768-s8g28  
-Namespace: default  
-Priority: 0  
-Node: lfs458-worker/10.128.0.5  
-< 省略>  
-Mounts:  
-/opt from nfs-vol (rw)  
-< 省略>  
-Volumes:  
-nfs-vol:  
-Type: PersistentVolumeClaim (a reference to a PersistentV...  
-ClaimName: pvc-one  
-ReadOnly: false  
-< 省略>  
 
 **8. PVC の状態を一覧表示してみましょう。STATUS がBound になっているはずです。**
 ```
 student@master:~$ kubectl get pvc
+
+NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+pvc-one   Bound    pvvol-1   1Gi        RWX                           2m
+
 ```
-NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS AGE  
-pvc-one Bound pvvol-1 1Gi RWX 2m  
 
 以上
