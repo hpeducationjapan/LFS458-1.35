@@ -44,7 +44,7 @@ pvvol-1   1Gi        RWX            Retain           Bound    default/pvc-one   
 student@master:~$ cp first.yaml nfs-pod.yaml
 student@master:~$ vim nfs-pod.yaml
 ```
-![chap8-8](/uploads/c6217ccf60222f05451eb113ceddc74d/chap8-8.png)
+![chap8-8](/uploads/ff0ffee61002974c91c6cf82a0cd58d4/chap8-8.png)
 
 [nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/nfs-pod.yaml)
 
