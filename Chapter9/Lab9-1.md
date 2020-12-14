@@ -1,168 +1,144 @@
-# 課題8.1: ConfigMap の作成
+# 課題8.1: 新規Service のデプロイ
+
 
 **概要**
 
-アプリケーションの中には、コンテナファイルが短命であることが問題となるものもあります。例えば、ファイルは、コンテナを再起動する際に消えてしまいます。また、Pod 内のコンテナ間でファイルを共有する手段も必要になります。  
-Volume はPod 内のコンテナがアクセスできるディレクトリです。クラウドプロバイダはPod のライフタイムより長く残るVolumeを提供しているため、AWS やGCE のVolume を事前にデータを格納した状態でPod に提供することや、1 つのPod から他のPod へVolume を移動することも可能です。Ceph も動的かつ永続的なVolume を実現するためのソリューションとして好評です。  
+Service は、Pod の論理的なグループにアクセスするためのポリシーを定義するオブジェクトです。これを用いてマイクロサービスを作成することができます。フロントエンドやバックエンドのコンテナを削除・置換する際、対応するリソースへの永続的なアクセスを可能にするため、Service は通常、Label を用いてリソースを割り当てます。  
+Kubernetes ネイティブアプリケーションはEndpoints API を利用してPod にアクセスできます。Kubernetes ネイティブではないアプリケーションは、仮想IP アドレスベースのブリッジを利用してバックエンドPod にアクセスできます。ServiceType には次の種類が存在します。 
 
-現在のDocker Volume とは異なり、Kubernetes のVolume は、Pod 内のコンテナではなくPod と同じライフタイムを持っています。また、同じPod 内で異なる種類のVolume を同時に利用することは可能ですが、Volume をネストする形でマウントすることはできません。それぞれのVolume に各自のマウントポイントが必要です。Volume はspec.volumes を用いて定義し、マウントポイントはspec.containers.volumeMounts パラメータを用いて定義します。Volume は現在24 種類あり、種類によっては他の制限がある可能性もあります。  
-https://kubernetes.io/docs/concepts/storage/volumes/#types-of-volumes  
+• ClusterIP: デフォルトのServiceType です。クラスタ内部のIP アドレスでサービスやアプリを公開します。クラスタ内からのみアクセス可能です。  
+• NodePort: ノードのIP アドレスを静的ポートで公開します。ClusterIP も自動的に作成します。  
+• LoadBalancer: クラウドプロバイダのロードバランサを利用してService を外部に公開します。NodePort とClusterIP も自動的に作成します。  
+• ExternalName: CNAME レコードを利用してService をExternalName の引数にマッピングします。  
 
-キーと値のペアの集合といえるConfigMap も利用します。このデータは、環境変数として、もしくは設定データとしてPod が読み込めるように提供できます。ConfigMap はbase64 でエンコードした配列ではありませんが、Secret と似ています。文字列として格納し、シリアル化した状態で読むことが可能です。  
-<br>
-<br>
-ConfigMap にデータを取り込む方法は3 つあります: リテラル値から、ファイルから、そしてディレクトリから取り込むことが可能です。  
+Service を利用してアクセス先と実際の処理を行うPod を切り離すことで、クライアントからバックエンドアプリケーションへのアクセスを中断することなく、すべてのエージェントもしくはオブジェクトの置き換えができるようになります。  
 
-**1. データに色を含むConfigMap を作成しましょう。ConfigMap に取り込むためのファイルを作成します。まず、primary というディレクトリを作成し、4 つのファイルを作成します。次に、ホームディレクトリ内にあなたが好きな色を含むファイルを作成します。**
+**1. nginx サーバを2 つデプロイするyamlファイルを作成し、kubectl を実行しましょう。**
 
-例では"blue" です。
-```
-student@master:~$ mkdir primary
-student@master:~$ echo c > primary/cyan
-student@master:~$ echo m > primary/magenta
-student@master:~$ echo y > primary/yellow
-student@master:~$ echo k > primary/black
-student@master:~$ echo "known as key" >> primary/black
-student@master:~$ echo blue > favorite
-```
-
-**2. 作成したファイルとリテラル値を含むConfigMap を作成します。**
-```
-student@master:~$ kubectl create configmap colors --from-literal=text=black --from-file=./favorite --from-file=./primary/
-```
-configmap/colors created  
-
-**3. ConfigMap が保存されていることを確認します。まずyaml フォーマットで出力し、内容を確認します。-o json オプションを使ってjson フォーマットで出力することも可能です。**
-```
-student@master:~$ kubectl get configmap colors
-
-NAME     DATA   AGE
-colors   6      30s
+API はv1beta バージョンを利用します。kind はDeployment とし、nginx というLabel を付けましょう。レプリカを2 つ作成し、8080 番ポートを公開します。次の例には多くの解説コメントを含めています。ファイルを作成する際にはこのコメントを含む必要はありません。このファイルもtar ファイル内にあるはずです。  
 
 ```
+student@lfs458-node-1a0a:~$ vim nginx-one.yaml
 ```
-student@master:~$ kubectl get configmap colors -o yaml
+![chap8-1](/uploads/412e393092fb63f27fabca1e27e84757/chap8-1.png)
 
-apiVersion: v1
-data:
-  black: |
-    k
-    known as key
-  cyan: |
-    c
-  favorite: |
-    blue
-  magenta: |
-    m
-  text: black
-  yellow: |
-    y
-kind: ConfigMap
-< 省略>
+[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-0.yaml)
+ 
+**2. クラスタ内のノードのLabel を一覧表示してみましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl get nodes --show-labels
+```
+\< 省略\>
+
+**3. 次のコマンドを実行し、エラーの原因を探してみましょう。accounting namespace が見つからないというエラーが表示されるはずです。**
+```
+student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
+```
+Error from server (NotFound): error when creating　"nginx-one.yaml": namespaces "accounting" not found  
+
+**4. accounting Namespace を作成し、Deployment を再作成してみましょう。今回はエラーは起きないはずです。**
+```
+student@lfs458-node-1a0a:~$ kubectl create ns accounting
+```
+namespace/accounting" created  
+```
+student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
+```
+deployment.apps/nginx-one created  
+
+**5. Pod のステータスを確認しましょう。Running 状態ではないはずです。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
+```
+NAME READY STATUS RESTARTS AGE  
+nginx-one-74dd9d578d-fcpmv 0/1 Pending 0 4m  
+nginx-one-74dd9d578d-r2d67 0/1 Pending 0 4m  
+
+**6. Pod の詳細を確認してみましょう。出力の最後尾にあるEvents に、Pod がNode に割り当てられていない理由が表示されています。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting describe pod nginx-one-74dd9d578d-fcpmv
+```
+Name: nginx-one-74dd9d578d-fcpmv  
+Namespace: accounting  
+Node: \<none\>  
+\< 省略\>  
+Events:  
+Type Reason Age From ....  
+---- ------ ---- ----  
+Warning FailedScheduling \<unknown\> default-scheduler  
+0/2 nodes are available: 2 node(s) didn't match node selector.  
+
+**7. セカンダリノードにLabel を付与します。値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl label node lfs458-worker system=secondOne
+```
+node/lfs458-worker labeled  
+```
+student@lfs458-node-1a0a:~$ kubectl get nodes --show-labels
+```
+NAME STATUS ROLES AGE VERSION LABELS  
+lfs458-node-1a0a Ready master 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io hostname=lfs458-node-1a0a,node-role.kubernetes.io/master=  
+lfs458-worker Ready \<none\> 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io hostname=lfs458-worker,system=secondOne  
+
+**8. accounting Namespace のPod を一覧表示してみましょう。まだPending 状態のものがあるかもしれません。Deployment を作成してからあまり時間が経っていないと、設定したLabel の値をシステムがまだ確認していない場合があるからです。1 分経ってもPod がPending と表示されたままの場合、Pod を1 つ削除してみましょう。Pod を削除した後に再確認すると、2 つのPod がRunning 状態になっているはずです。状態を変更したことにより、Deployment コントローラが両方のPod の状態を確認したからです。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting get pods
+```
+NAME READY STATUS RESTARTS AGE  
+nginx-one-74dd9d578d-fcpmv 1/1 Running 0 10m  
+nginx-one-74dd9d578d-sts5l 1/1 Running 0 3s  
+
+**9. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
+```
+student@lfs458-node-1a0a:~$ kubectl get pods -l system=secondary --all-namespaces
+```
+NAMESPACE NAME READY STATUS RESTARTS AGE  
+accounting nginx-one-74dd9d578d-fcpmv 1/1 Running 0 20m  
+accounting nginx-one-74dd9d578d-sts5l 1/1 Running 0 9m  
+
+**10. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting expose deployment nginx-one
+```
+service/nginx-one exposed  
+
+**11. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
+```
+student@lfs458-node-9q6r:~$ kubectl -n accounting get ep nginx-one
+```
+NAME ENDPOINTS AGE  
+nginx-one 192.168.1.72:8080,192.168.1.73:8080 47s  
+
+**12. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
+```
+student@lfs458-node-1a0a:~$ curl 192.168.1.72:8080
+```
+curl: (7) Failed to connect to 192.168.1.72 port 8080: Connection refused
+```
+student@lfs458-node-1a0a:~$ curl 192.168.1.72:80
+```
+\<\!DOCTYPE html\>  
+\<html\>  
+\<head\>  
+\<title\>Welcome to nginx!\<\/title\>  
+\< 省略\>  
+
+**13. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
+```
+student@lfs458-node-1a0a:~$ kubectl -n accounting delete deploy nginx-one
+```
+deployment.apps "nginx-one" deleted  
+```
+student@lfs458-node-1a0a:~$ vim nginx-one.yaml
+```
+
+![chap8-2](/uploads/ae8afcedd1d3024f2c1d16b62283cf32/chap8-2.png)
+
+[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter8/labfiles/nginx-one-1.yaml)
 
 ```
+student@lfs458-node-1a0a:~$ kubectl create -f nginx-one.yaml
+```
+deployment.apps/nginx-one created  
 
-**4. 次に、ConfigMap を利用するPod を作成しましょう。ここでは環境変数ilike にConfigMap のデータを設定しています。**
-```
-student@master:~$ vim simpleshell.yaml
-```
-![chap9-1](/uploads/5515fca0f09300225dcdb284511eac8b/chap9-1.png)
-
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-0.yaml)
-
-
-**5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
-```
-student@master:~$ kubectl create -f simpleshell.yaml
-```
-pod/shell-demo created  
-```
-student@master:~$ kubectl exec shell-demo -- /bin/bash -c 'echo $ilike'
-```
-blue  
-```
-student@master:~$ kubectl delete pod shell-demo
-```
-pod "shell-demo" deleted  
-
-**6. ConfigMap のすべてのデータを環境変数として含むことも可能です。env: の段落をコメントアウトし、envFrom を追加します。前の設定と新しい設定を比較してみましょう。違いを理解するのに役立ちます。Pod を再作成し、すべての変数を確認してから、Pod を削除します。環境変数の出力にConfigMap に設定したすべてのデータが含まれているはずです。**
-```
-student@master:~$ vim simpleshell.yaml
-```
-![chap9-2](/uploads/c380504fe35fc825e3dbec88457174a9/chap9-2.png)
-
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-1.yaml)
-
-```
-student@master:~$ kubectl create -f simpleshell.yaml
-```
-pod/shell-demo created  
-```
-student@master:~$ kubectl exec shell-demo -- /bin/bash -c 'env'
-```
-black=k  
-known as key  
-KUBERNETES_SERVICE_PORT_HTTPS=443  
-cyan=c  
-< 省略>  
-```
-student@master:~$ kubectl delete pod shell-demo
-```
-pod "shell-demo" deleted  
-
-**7. ConfigMap をYAML ファイルから作成することも可能です。車を定義するパラメータを含むYAML ファイルを作成しましょう。**
-```
-student@master:~$ vim car-map.yaml
-```
-![chap9-3](/uploads/12846eee335f003f3c4ecfbc27fe7d4b/chap9-3.png)
-
-[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/car-map.yaml)
-
-
-**8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
-```
-student@master:~$ kubectl create -f car-map.yaml
-```
-configmap/fast-car created  
-```
-student@master:~$ kubectl get configmap fast-car -o yaml
-```
-
-![chap9-4](/uploads/3dc86f0c21dfe62bf962989d5e6a831e/chap9-4.png)
-
-
-**9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
-```
-student@master:~$ vim simpleshell.yaml
-```
-![chap9-5](/uploads/c1bd8a3ff10f53e3137a990651889436/chap9-5.png)
-
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-2.yaml)
-
-
-**10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
-```
-student@master:~$ kubectl create -f simpleshell.yaml
-```
-pod "shell-demo" created  
-```
-student@master:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
-```
-/dev/root 9.6G 3.2G 6.4G 34% /etc/cars  
-```
-student@master:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
-```
-Shelby　に続いてあなたのプロンプトが表示されます。  
-
-**11. 利用していたPod とConfigMap を削除しましょう。**
-```
-student@master:~$ kubectl delete pods shell-demo
-```
-pod "shell-demo" deleted  
-```
-student@master:~$ kubectl delete configmap fast-car colors
-```
-configmap "fast-car" deleted  
-configmap "colors" deleted  
-
-以上
+以上  
