@@ -68,9 +68,10 @@ student@master:~$ kubectl create -f PVol.yaml
 persistentvolume/pvvol-1 created  
 ```
 student@master:~$ kubectl get pv
-```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS  
-CLAIM STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Retain Available 4s  
 
-以上
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
+pvvol-1   1Gi        RWX            Retain           Available                                   4s
+
+```
+
+以上  
