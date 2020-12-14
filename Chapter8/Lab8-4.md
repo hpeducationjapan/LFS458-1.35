@@ -247,17 +247,20 @@ student@master:~$ kubectl patch pv pvvol-1 -p '{"spec":{"persistentVolumeReclaim
 persistentvolume/pvvol-1 patched  
 ```
 student@master:~$ kubectl get pv/pvvol-1
+
+NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
+pvvol-1   1Gi        RWX            Delete           Available                                   2m
+
 ```
-NAME CAPACITY ACCESSMODES RECLAIMPOLICY STATUS CLAIM  
-STORAGECLASS REASON AGE  
-pvvol-1 1Gi RWX Delete Available 2m  
 
 **20. 現時点のクォータ設定を確認しましょう。**
 ```
 student@master:~$ kubectl describe ns small
-```
+
 ....  
-requests.storage 0 500Mi  
+ requests.storage        0     500Mi
+
+```
 
 **21. PVC を再作成しましょう。Pod が起動していないにも関わらず、ストレージが使用されていることがわかります。**
 ```
@@ -266,16 +269,20 @@ student@master:~$ kubectl -n small create -f pvc.yaml
 persistentvolumeclaim/pvc-one created  
 ```
 student@master:~$ kubectl describe ns small
-```
+
 ....  
-requests.storage 200Mi 500Mi  
+ requests.storage        200Mi  500Mi
+
+```
 
 **22. small namespace に設定されているクォータを削除しましょう。**
 ```
 student@master:~$ kubectl -n small get resourcequota
+
+NAME           AGE     REQUEST                                                       LIMIT
+storagequota   8m11s   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi
+
 ```
-NAME           AGE     REQUEST                                                       LIMIT  
-storagequota   8m11s   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi  
 ```
 student@master:~$ kubectl -n small delete resourcequota storagequota
 ```
