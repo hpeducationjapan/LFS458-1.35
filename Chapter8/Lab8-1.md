@@ -90,9 +90,9 @@ pod "shell-demo" deleted
 ```
 student@master:~$ vim simpleshell.yaml
 ```
-![chap9-2](/uploads/c380504fe35fc825e3dbec88457174a9/chap9-2.png)
+![chap8-2](/uploads/a140bac219de8398aaa34adea28d2ec8/chap8-2.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-1.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/simpleshell-1.yaml)
 
 ```
 student@master:~$ kubectl create -f simpleshell.yaml
@@ -115,9 +115,9 @@ pod "shell-demo" deleted
 ```
 student@master:~$ vim car-map.yaml
 ```
-![chap9-3](/uploads/12846eee335f003f3c4ecfbc27fe7d4b/chap9-3.png)
+![chap8-3](/uploads/a29fe258c1cef4abbffb041fd0ab790b/chap8-3.png)
 
-[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/car-map.yaml)
+[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/car-map.yaml)
 
 
 **8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
@@ -129,16 +129,16 @@ configmap/fast-car created
 student@master:~$ kubectl get configmap fast-car -o yaml
 ```
 
-![chap9-4](/uploads/3dc86f0c21dfe62bf962989d5e6a831e/chap9-4.png)
+![chap8-4](/uploads/73c4a682a303e62c7bd56133b699bf90/chap8-4.png)
 
 
 **9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
 ```
 student@master:~$ vim simpleshell.yaml
 ```
-![chap9-5](/uploads/c1bd8a3ff10f53e3137a990651889436/chap9-5.png)
+![chap8-5](/uploads/2bbe4500f1cb5c8ea89375e32c892bc3/chap8-5.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/simpleshell-2.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/simpleshell-2.yaml)
 
 
 **10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
