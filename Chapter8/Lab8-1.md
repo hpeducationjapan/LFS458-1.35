@@ -100,12 +100,15 @@ student@master:~$ kubectl create -f simpleshell.yaml
 pod/shell-demo created  
 ```
 student@master:~$ kubectl exec shell-demo -- /bin/bash -c 'env'
+
+black=k
+known as key
+
+KUBERNETES_SERVICE_PORT_HTTPS=443
+cyan=c
+< 省略>
+
 ```
-black=k  
-known as key  
-KUBERNETES_SERVICE_PORT_HTTPS=443  
-cyan=c  
-< 省略>  
 ```
 student@master:~$ kubectl delete pod shell-demo
 ```
