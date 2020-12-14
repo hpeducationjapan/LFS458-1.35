@@ -36,6 +36,6 @@ spec:
         - containerPort: 8080
           protocol: TCP
 # Optional resources this container may need to function.
-#      nodeSelector:
-#        system: secondOne
+      nodeSelector:
+        system: secondOne
 # One method of node affinity. 
