@@ -1,4 +1,4 @@
-# 課題9.3: Persistent Volume Claim (PVC) の作成
+# 課題8.3: Persistent Volume Claim (PVC) の作成
 
 Pod が新しいPV を利用するためには、まずPersistent Volume Claim (PVC) を作成しなければなりません。  
 
@@ -12,9 +12,9 @@ No resources found in default namespace.
 ```
 student@lfs458-node-1a0a:~$ vim pvc.yaml
 ```
-![chap9-7](/uploads/38d06a1d95a1dbaddf526f0353b9117f/chap9-7.png)
+![chap8-7](/uploads/98a6459d3e924da1019207db7bdda9d2/chap8-7.png)
 
-[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/pvc.yaml)
+[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/pvc.yaml)
 
 
 **3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
@@ -42,9 +42,9 @@ pvvol-1 1Gi RWX Retain Bound default/pvc-one
 student@lfs458-node-1a0a:~$ cp first.yaml nfs-pod.yaml
 student@lfs458-node-1a0a:~$ vim nfs-pod.yaml
 ```
-![chap9-8](/uploads/1e26a98346453d456b9f94702cc29d0e/chap9-8.png)
+![chap8-8](/uploads/c6217ccf60222f05451eb113ceddc74d/chap8-8.png)
 
-[nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter9/labfiles/nfs-pod.yaml)
+[nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/nfs-pod.yaml)
 
 
 **6. 修正したファイルを利用してPod を作成しましょう。**
