@@ -5,3 +5,4 @@
           serviceName: thirdpage
           servicePort: 80
         path: /
+        pathType: ImplementationSpecific
