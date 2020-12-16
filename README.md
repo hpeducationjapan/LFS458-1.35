@@ -1,6 +1,6 @@
 # Kubernates Administration Lab
 
-[・Chapter2-Lab1](https://-https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter2/Lab2.md)  
+[・Chapter2-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter2/Lab2.md)  
 <br>
 [・Chapter3-Lab1](https://-https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/Lab3-1.md)  
 [・Chapter3-Lab2](https://-https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/Lab3-2.md)  
