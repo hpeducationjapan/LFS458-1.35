@@ -1,104 +1,147 @@
-# 課題4.4: 基本的なノードのメンテナンス2 (Option)
+# 課題4.3: namespace のリソースを制限する
 
-この節では、Pod をノードから退去させ、別のノードに再スケジュールさせます。これは基本的なメンテナンスやOS のローリングアップデート時に利用できます。
+先の演習では、特定のDeployment に対して制限を設定しました。namespace 全体に制限を設定することも可能です。
 
-**1. Deployment を作成し、Pod をスケールアウトさせます。**
+**1. まずlow-usage-limit という新しいnamespace を作成し、作成されたことを確認します。**
 ```
-student@master:~$ kubectl create deployment maint --image=nginx
+student@master:~$ kubectl create namespace low-usage-limit
 ```
-deployment.apps/maint created  
+namespace/low-usage-limit created 
 ```
-student@master:~$ kubectl scale deployment maint --replicas=20
-```
-deployment.apps/maint scaled  
+student@master:~$ kubectl get namespace  
 
-**2. 2 つ目のノードのターミナルで、現在存在するDocker コンテナの数を取得します。29 個ほど存在するはずです（wc はステータス表示のための行もカウントしてしまうため、実際のコンテナ数より1 つ多いです）。メインシステムでは25 個ほど起動しており、ステータス行の分1 つ多いはずです。あなたの数は異なるかもしれません。**
-```
-student@master:~$ sudo docker ps | wc -l
-```
-26  
-```
-student@worker:~$ sudo docker ps | wc -l
-```
-30  
+NAME              STATUS   AGE
+default           Active   1h
+kube-node-lease   Active   1h
+kube-public       Active   1h
+kube-system       Active   1h
+low-usage-limit   Active   42s
 
-**3. 確実にメンテナンスを行うためには、対象のノードからコンテナを移動し、新しいコンテナのデプロイを防止する必要があります。これはノードに対してdrain もしくはcordon コマンドを実行することで実現可能です。現時点でDaemonSet に対してdrainは利用できません。DaemonSet については後の章で詳しく説明します。まずはノードの一覧を取得しましょう。表示されるノード名はこの出力とは異なるはずです。**
 ```
-student@master:~$ kubectl get nodes
-```
-NAME STATUS ROLES AGE VERSION  
-lfs458-worker Ready <none> 4h v1.17.1  
-lfs458-node-1a0a Ready master 4h v1.17.1  
 
-**4. Pod をdrain（排水、流出の意）するように、ワーカノードを更新します。いくつかのリソースはdrain しませんが、後ほど解消する想定内のエラーです。エラーメッセージ内にaborting command とあるので、drain を実行できなかったことがわかります。確認すると、先ほどと同じ数のコンテナが起動中で、スケジューラによる新規Pod の配置を防ぐTaint が新しく追加されているはずです。**
+**2. CPU とメモリの使用量を制限するYAML ファイルを作成します。kind にはLimitRange を使用します。このファイルも、設定例を含むtar ファイル内にあるはずです。**
 ```
-student@master:~$ kubectl drain lfs458-worker
+student@master:~$ vim low-resource-range.yaml
 ```
-node/lfs458-worker cordoned  
-error: unable to drain node "lfs458-worker", aborting command...  
-There are pending nodes to be drained:  
-lfs458-worker  
-error: DaemonSet-managed pods (use --ignore-daemonsets to ignore):  
-calico-node-vndn7, kube-proxy-rjjls  
-```
-student@master:~$ kubectl describe node |grep -i taint  
-```
-Taints: <none>  
-Taints: node.kubernetes.io/unschedulable:NoSchedule  
+![chap4-3](/uploads/5835bb234f5c043e74fa8537cc6f52a2/chap4-3.png)
 
-**5. エラー出力が示している通り、–ignore-daemonsets オプションを利用すると、移動できないコンテナを無視できます。このコマンドを実行すると、出力内容の最後の方に新たなエラーが表示されます。ノード上で起動しているPod とコンテナの数は変わらないはずです。**
-```
-student@master:~$ kubectl drain lfs458-worker --ignore-daemonsets
-```
-node/lfs458-worker already cordoned  
-WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-dr279, kube-system/kube-proxy-qhc4f  
-evicting pod "maint-5bcc549596-b66fr"  
-evicting pod "maint-5bcc549596-2h5zg"  
-evicting pod "nginx-85ff79dd56-8h72c"  
-< 省略>  
-pod/maint-5bcc549596-xfbb6 evicted  
-pod/maint-5bcc549596-zmpdq evicted  
-pod/maint-5bcc549596-p2nnm evicted  
-node/lfs458-worker evicted  
+[low-resource-range.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/low-resource-range.yaml)
 
-**6. 再度コマンドを実行します。今回はノードが既にcordon（立入禁止、隔離の意）されていて、Node がdrain されていることがわかります。daemonset は残るため、すべてのPod が退去済みという訳ではありません。コマンドが2 行になっていることに注意しましょう。バックスラッシュを省いて1 行にしても構いません。**
-```
-student@master:~$ kubectl drain lfs458-worker --ignore-daemonsets --delete-local-data
-```
-node/lfs458-worker already cordoned  
-WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-dr279, kube-system/kube-proxy-qhc4f  
-node/lfs458-worker drained  
 
-**7. ワーカノードを確認すると、Pod とコンテナの数が減ったことがわかるはずです。これらのPod は特別なTaint でのみ退去できるものです。この特別なTaint については、Scheduling の章にて説明します。**
+**3. LimitRange オブジェクトを作成し、先ほど作成したNamespace、low-usage-limit に割り当てます。namespace の指定には、--namespace もしくは-n を使用します。**
 ```
-student@worker:~$ sudo docker ps | wc -l
+student@master:~$ kubectl --namespace=low-usage-limit create -f low-resource-range.yaml
 ```
-5  
+limitrange/low-resource-range created  
 
-**8. スケジューラがこのノードを再度利用できるように、ノードのTaint を更新します。スケジューラはPod をデプロイする時にのみTaint の確認を行うため、先程退去したPod がワーカノードに戻っていないはずです。確認しましょう。**
+**4. 正常に実行できたことを確認します。なお、コマンドの実行にはnamespace の指定が必要であることを覚えておきましょう。特に指定しなければ、default namespace を利用します。**
 ```
-student@master:~$ kubectl uncordon lfs458-worker
+student@master:~$ kubectl get LimitRange
 ```
-node/lfs458-worker uncordoned  
+No resources found in default namespace.  
 ```
-student@master:~$ kubectl describe node |grep -i taint
-```
-Taints: <none>  
-Taints: <none>  
-```
-student@worker:~$ sudo docker ps | wc -l
-```
-5  
-```
-student@master:~$ sudo docker ps | wc -l
-```
-61  
+student@master:~$ kubectl get LimitRange --all-namespaces  
 
-**9. 最後にmaint Deployment を削除します。**
+NAMESPACE         NAME                 CREATED AT
+low-usage-limit   low-resource-range   2019-01-08T17:54:22
+
 ```
-student@master:~$ kubectl delete deployment maint
+
+**5. namespace 内に新しいDeployment を作成します。**
 ```
-deployment.apps "maint" deleted  
+student@master:~$ kubectl -n low-usage-limit create deployment limited-hog --image vish/stress  
+```
+deployment.apps/limited-hog created  
+
+**6. 現在のDeployment 一覧を表示します。hog は引き続きdefault のnamespace で起動しています。Calico ネットワークポリシーを使っている場合、次の出力より多くのDeployment が表示される可能性があります。**
+```
+student@master:~$ kubectl get deployments --all-namespaces
+
+NAMESPACE         NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+default           hog                       1/1     1            1           7m57s  
+kube-system       calico-kube-controllers   1/1     1            1           2d10h  
+kube-system       coredns                   2/2     2            2           2d10h  
+low-usage-limit   limited-hog               0/1     0            0           9s  
+
+```
+
+**7. low-usage-limit namespace 内のすべてのPod を表示します。namespace 内のリソースの補完にはtab キーの補完機能が使用できます。default namespace 以外のリソースをtab 補完するには、まず対象のnamespace を入力しましょう。**
+```
+student@master:~$ kubectl -n low-usage-limit get pods
+
+NAME                           READY   STATUS    RESTARTS   AGE
+limited-hog-2556092078-wnpnv   1/1     Running   0          2m11s
+
+```
+
+**8. Pod の詳細を確認しましょう。Pod はnamespace 全体の設定を継承しています。先にnamespace を指定すれば、シェルの補完機能が利用できます。**
+```
+student@master:~$ kubectl -n low-usage-limit get pod limited-hog-2556092078-wnpnv -o yaml
+
+< 省略>
+spec:
+  containers:
+  - image: vish/stress
+    imagePullPolicy: Always
+    name: stress
+    resources:
+      limits:
+        cpu: "1"
+        memory: 500Mi
+      requests:
+        cpu: 500m
+        memory: 100Mi
+    terminationMessagePath: /dev/termination-log
+< 省略>
+
+```
+
+**9. 元のhog ファイルのために設定ファイルをコピーし、修正しましょう。新しいDeployment がlow-usage-limit のnamespaceに置かれるように、「namespace:」から始まる行を追加します。selfLink 行を削除しましょう。**
+```
+student@master:~$ cp hog.yaml hog2.yaml
+student@master:~$ vim hog2.yaml
+```
+![chap4-4](/uploads/159fc4e7d909b09d0a52071da0aefaf4/chap4-4.png)
+
+[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog2.yaml)
+
+
+**10. すべてのノードで追加のターミナルセッションを開き、top を実行します。新しくDeployment を作成したとき、まだ負荷の少ないノードにスケジュールされているでしょう。**
+
+新たなDeployment を作成します。  
+```
+student@master:~$ kubectl create -f hog2.yaml
+```
+deployment.apps/hog created  
+
+**11. Deployment の一覧を表示します。hog という同じ名前のDeployment が2 つ、それぞれ異なるnamespace で起動していることに注目しましょう。**
+```
+student@master:~$ kubectl get deployments --all-namespaces
+
+NAMESPACE         NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+default           hog                       1/1     1            1           24m
+kube-system       calico-kube-controllers   1/1     0            0           4h  
+kube-system       coredns                   2/2     2            2           4h  
+low-usage-limit   hog                       1/1     1            1           26s  
+low-usage-limit   limited-hog               1/1     1            1           5m11s
+
+```
+
+**12. 他のターミナルで実行中のtop の出力内容を確認します。メモリの割り当てが完了した時点で、両方のhog Deployment がほぼ同じ量のリソースを利用しているはずです。各Deployment ごとの設定がnamespace のグローバルな設定を上書きしています。各ノードで次のような内容を出力しているでしょう。これはプロセッサー1 つと合計8G のメモリのうち12% を利用していることを示しています。**
+<br>
+<br>
+25128 root 20 0 958532 954672 3180 R 100.0 11.7 0:52.27 stress  
+24875 root 20 0 958532 954800 3180 R 100.3 11.7 41:04.97 stress  
+
+**13. システムリソースを解放するため、2 つのDeployment hog を削除します。**
+```
+student@master:~$ kubectl -n low-usage-limit delete deployment hog
+```
+deployment.apps "hog" deleted  
+```
+student@master:~$ kubectl delete deployment hog
+```
+deployment.apps "hog" deleted  
 
 
 以上  
