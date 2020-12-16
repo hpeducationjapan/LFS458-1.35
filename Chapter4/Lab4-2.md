@@ -1,147 +1,171 @@
-# 課題4.3: namespace のリソースを制限する
+# 課題4.2: CPU とメモリを制限する
 
-先の演習では、特定のDeployment に対して制限を設定しました。namespace 全体に制限を設定することも可能です。
+**概要**
 
-**1. まずlow-usage-limit という新しいnamespace を作成し、作成されたことを確認します。**
-```
-student@master:~$ kubectl create namespace low-usage-limit
-```
-namespace/low-usage-limit created 
-```
-student@master:~$ kubectl get namespace  
-
-NAME              STATUS   AGE
-default           Active   1h
-kube-node-lease   Active   1h
-kube-public       Active   1h
-kube-system       Active   1h
-low-usage-limit   Active   42s
-
-```
-
-**2. CPU とメモリの使用量を制限するYAML ファイルを作成します。kind にはLimitRange を使用します。このファイルも、設定例を含むtar ファイル内にあるはずです。**
-```
-student@master:~$ vim low-resource-range.yaml
-```
-![chap4-3](/uploads/5835bb234f5c043e74fa8537cc6f52a2/chap4-3.png)
-
-[low-resource-range.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/low-resource-range.yaml)
+前回の演習で作成したクラスタを続けて利用していきます。リソースの制限やnamespace について見ていきます。また、複雑なデプロイを実践することで、アーキテクチャや関係性についての理解が深まります。  
+SSH あるいはPuTTY で、前回の演習でインストールしたノードに接続しましょう。コンテナ上でstress というアプリケーションをデプロイしてから、リソース制限を利用してアプリケーションがアクセスできるリソースを制限していきます。  
 
 
-**3. LimitRange オブジェクトを作成し、先ほど作成したNamespace、low-usage-limit に割り当てます。namespace の指定には、--namespace もしくは-n を使用します。**
+**1. 負荷を生成するstress というコンテナにhog という名前をつけてDeployment を作成します。コンテナが1 つ起動していることを確認します。**
 ```
-student@master:~$ kubectl --namespace=low-usage-limit create -f low-resource-range.yaml
+student@master:~$ kubectl create deployment hog --image vish/stress
 ```
-limitrange/low-resource-range created  
+deployment.apps/hog created
+```
+student@master:~$ kubectl get deployments
 
-**4. 正常に実行できたことを確認します。なお、コマンドの実行にはnamespace の指定が必要であることを覚えておきましょう。特に指定しなければ、default namespace を利用します。**
-```
-student@master:~$ kubectl get LimitRange
-```
-No resources found in default namespace.  
-```
-student@master:~$ kubectl get LimitRange --all-namespaces  
-
-NAMESPACE         NAME                 CREATED AT
-low-usage-limit   low-resource-range   2019-01-08T17:54:22
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+hog    1/1     1            1           13s
 
 ```
 
-**5. namespace 内に新しいDeployment を作成します。**
+**2. describe コマンドを利用して詳細を確認してから、YAML フォーマットで出力内容を確認します。リソースの利用を制限する設定が存在していないはずです。代わりに、{} のような空の波括弧があります。**
 ```
-student@master:~$ kubectl -n low-usage-limit create deployment limited-hog --image vish/stress  
-```
-deployment.apps/limited-hog created  
+student@master:~$ kubectl describe deployment hog
 
-**6. 現在のDeployment 一覧を表示します。hog は引き続きdefault のnamespace で起動しています。Calico ネットワークポリシーを使っている場合、次の出力より多くのDeployment が表示される可能性があります。**
-```
-student@master:~$ kubectl get deployments --all-namespaces
-
-NAMESPACE         NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
-default           hog                       1/1     1            1           7m57s  
-kube-system       calico-kube-controllers   1/1     1            1           2d10h  
-kube-system       coredns                   2/2     2            2           2d10h  
-low-usage-limit   limited-hog               0/1     0            0           9s  
-
-```
-
-**7. low-usage-limit namespace 内のすべてのPod を表示します。namespace 内のリソースの補完にはtab キーの補完機能が使用できます。default namespace 以外のリソースをtab 補完するには、まず対象のnamespace を入力しましょう。**
-```
-student@master:~$ kubectl -n low-usage-limit get pods
-
-NAME                           READY   STATUS    RESTARTS   AGE
-limited-hog-2556092078-wnpnv   1/1     Running   0          2m11s
-
-```
-
-**8. Pod の詳細を確認しましょう。Pod はnamespace 全体の設定を継承しています。先にnamespace を指定すれば、シェルの補完機能が利用できます。**
-```
-student@master:~$ kubectl -n low-usage-limit get pod limited-hog-2556092078-wnpnv -o yaml
-
+Name:                   hog
+Namespace:              default
+CreationTimestamp:      Tue, 08 Jan 2019 17:01:54 +0000
+Labels:                 app=hog
+Annotations:            deployment.kubernetes.io/revision: 1
 < 省略>
-spec:
-  containers:
-  - image: vish/stress
-    imagePullPolicy: Always
-    name: stress
-    resources:
-      limits:
-        cpu: "1"
-        memory: 500Mi
-      requests:
-        cpu: 500m
-        memory: 100Mi
-    terminationMessagePath: /dev/termination-log
+
+```
+```
+student@master:~$ kubectl get deployment hog -o yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+< 省略>
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: hog
+    spec:
+      containers:
+      - image: vish/stress
+        imagePullPolicy: Always
+        name: stress
+        resources: {}
+        terminationMessagePath: /dev/termination-log
 < 省略>
 
 ```
 
-**9. 元のhog ファイルのために設定ファイルをコピーし、修正しましょう。新しいDeployment がlow-usage-limit のnamespaceに置かれるように、「namespace:」から始まる行を追加します。selfLink 行を削除しましょう。**
+**3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。**
 ```
-student@master:~$ cp hog.yaml hog2.yaml
-student@master:~$ vim hog2.yaml
-```
-![chap4-4](/uploads/159fc4e7d909b09d0a52071da0aefaf4/chap4-4.png)
-
-[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog2.yaml)
-
-
-**10. すべてのノードで追加のターミナルセッションを開き、top を実行します。新しくDeployment を作成したとき、まだ負荷の少ないノードにスケジュールされているでしょう。**
-
-新たなDeployment を作成します。  
-```
-student@master:~$ kubectl create -f hog2.yaml
-```
-deployment.apps/hog created  
-
-**11. Deployment の一覧を表示します。hog という同じ名前のDeployment が2 つ、それぞれ異なるnamespace で起動していることに注目しましょう。**
-```
-student@master:~$ kubectl get deployments --all-namespaces
-
-NAMESPACE         NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
-default           hog                       1/1     1            1           24m
-kube-system       calico-kube-controllers   1/1     0            0           4h  
-kube-system       coredns                   2/2     2            2           4h  
-low-usage-limit   hog                       1/1     1            1           26s  
-low-usage-limit   limited-hog               1/1     1            1           5m11s
-
+student@master:~$ kubectl get deployment hog -o yaml > hog.yaml
 ```
 
-**12. 他のターミナルで実行中のtop の出力内容を確認します。メモリの割り当てが完了した時点で、両方のhog Deployment がほぼ同じ量のリソースを利用しているはずです。各Deployment ごとの設定がnamespace のグローバルな設定を上書きしています。各ノードで次のような内容を出力しているでしょう。これはプロセッサー1 つと合計8G のメモリのうち12% を利用していることを示しています。**
-<br>
-<br>
-25128 root 20 0 958532 954672 3180 R 100.0 11.7 0:52.27 stress  
-24875 root 20 0 958532 954800 3180 R 100.3 11.7 41:04.97 stress  
+**4. status の出力とcreationTimestamp などを除くのが、おそらくはよいでしょう。さらに、次のようにメモリの制限を追加します。**
+```
+student@master:~$ vim hog.yaml
+```
+![chap4-1](/uploads/2f096cd5addb67687788f5315bd22667/chap4-1.png)
 
-**13. システムリソースを解放するため、2 つのDeployment hog を削除します。**
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-0.yaml)
+
+
+
+**5. 今修正したファイルを利用してDeployment を置き換えます。**
 ```
-student@master:~$ kubectl -n low-usage-limit delete deployment hog
+student@master:~$ kubectl replace -f hog.yaml
 ```
-deployment.apps "hog" deleted  
+deployment.apps/hog replaced
+
+**6. 修正内容が反映されていることを確認します。リソースの制限が表示されるはずです。**
+```
+student@master:~$ kubectl get deployment hog -o yaml
+
+< 省略>
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            memory: 2500Mi
+        terminationMessagePath: /dev/termination-log
+< 省略>
+
+```
+
+**7. hog コンテナのログを表示し、割り当てられたメモリの量を確認します。**
+```
+student@master:~$ 
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-64cbfcc7cf-lwq66   1/1     Running   0          2m
+
+```
+```
+student@master:~$ kubectl logs hog-64cbfcc7cf-lwq66
+```
+I1102 16:16:42.638972 1 main.go:26] Allocating "0" memory, in "4Ki" chunks, with a 1ms sleep between allocations  
+I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory  
+
+**8. マスタノードとセカンドノードの両方にアクセスするため、2 つ目のターミナルと3 つ目のターミナルを開きます。リソースの利用状況を見るためにtop コマンドを実行します。この時点では、異常なリソース利用はないはずです。dockerd とtop がほぼ同量のリソースを利用していることがわかるでしょう。一方、stress コマンドは特筆するほどのリソースを利用していません。**
+
+**9. hog 設定ファイルを修正します。stress がCPU とメモリを消費するように引数を追加します。args: の行のインデント幅をresources: の行のインデント幅と揃えます。**
+```
+student@master:~$ vim hog.yaml
+```
+
+![chap4-2](/uploads/fa43746fae2e7a2492b04bba9bf8fd1b/chap4-2.png)
+
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-1.yaml)
+
+
+**10. Deployment を再生成します。直ちにCPU の消費量が増加し、stress プログラムに割り当てられるメモリが100M ずつ増加していくことが、実行中のtop コマンドによりわかるはずです。コンテナはどちらのノードにもデプロイされる可能性があるので両方のノードを確認します。**
 ```
 student@master:~$ kubectl delete deployment hog
 ```
 deployment.apps "hog" deleted  
+```
+student@master:~$ kubectl create -f hog.yaml
+```
+deployment.apps/hog created  
 
+**リソース使用量が増加していない場合**
+
+メモリとCPU の使用量が増加していない場合、コンテナ内で問題が発生していた可能性があります。Kubernetes はコンテナが実行中と表示しているにもかかわらず、実際のワークロードが障害を起こしている可能性があります。あるいは、コンテナ自体が障害を起こしているかもしれません。例えば、パラメータの指定が抜けている場合、コンテナがパニックし、次のような内容を出力する可能性があります。  
+
+```
+student@master:~$ kubectl get pod
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-1985182137-5bz2w   0/1     Error     1          5s
+
+```
+```
+student@master:~$ kubectl logs hog-1985182137-5bz2w
+```
+panic: cannot parse '150mi': unable to parse quantity's suffix  
+goroutine 1 [running]:  
+panic(0x5ff9a0, 0xc820014cb0)  
+/usr/local/go/src/runtime/panic.go:481 +0x3e6  
+k8s.io/kubernetes/pkg/api/resource.MustParse(0x7ffe460c0e69, 0x5, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0)  
+/usr/local/google/home/vishnuk/go/src/k8s.io/kubernetes/pkg/api/resource/quantity.go:134 +0x287  
+main.main()  
+/usr/local/google/home/vishnuk/go/src/github.com/vishh/stress/main.go:24 +0x43  
+<br>
+
+次は、誤ったパラメータの例です。コンテナは起動していますが、メモリを割り当てていません。本来は、YAML ファイルで設定したリソース割り当てが表示されるはずです。  
+
+```
+student@master:~$ kubectl get po
+
+NAME                   READY   STATUS    RESTARTS   AGE
+hog-1603763060-x3vnn   1/1     Running   0          8s  
+
+```
+```
+student@master:~$ kubectl logs hog-1603763060-x3vnn
+```
+I0927 21:09:23.514921 1 main.go:26] Allocating "0" memory, in "4ki" chunks, with a 1ms sleep between allocations  
+I0927 21:09:23.514984 1 main.go:39] Spawning a thread to consume CPU  
+I0927 21:09:23.514991 1 main.go:39] Spawning a thread to consume CPU  
+I0927 21:09:23.514997 1 main.go:29] Allocated "0" memory  
+<br>
 
 以上  
