@@ -15,6 +15,7 @@
 
 <br>
 [・Chapter5-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter5/Lab5-1.md)  
+
 [・Chapter5-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter5/Lab5-2.md)  
 <br>
 [・Chapter6-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/Lab6-1.md)  
