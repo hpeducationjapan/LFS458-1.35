@@ -11,6 +11,8 @@
 [・Chapter4-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/Lab4-1.md)  
 [・Chapter4-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/Lab4-2.md)  
 [・Chapter4-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/Lab4-3.md)  
+[・Chapter4-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/Lab4-4.md)  
+
 <br>
 [・Chapter5-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter5/Lab5-1.md)  
 [・Chapter5-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter5/Lab5-2.md)  
