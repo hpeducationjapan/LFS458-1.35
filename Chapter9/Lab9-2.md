@@ -23,8 +23,7 @@ NodePort: <unset> 32103/TCP
 student@master:~$ kubectl cluster-info
 ```
 Kubernetes master is running at https://k8smaster:6443  
-KubeDNS is running at https://k8smaster:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy  
-Metrics-server is running at https://k8smaster:6443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy  
+KubeDNS is running at https://k8smaster:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy   
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.  
 
 **4. マスタノードのURL とNodePort を利用してnginx ウェブサーバへのアクセスを試してみましょう。**
