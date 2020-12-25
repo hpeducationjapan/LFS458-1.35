@@ -28,6 +28,8 @@ student@master:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
 root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
 ```
+Geographic area: 6 と  
+Time zone: 79　の入力が必要かもしれません。  
 
 **(b) dig コマンドをオプション無しで利用します。ルートネームサーバと、応答したDNS サーバのIP アドレスなどの情
 報が確認できるはずです。**
@@ -48,8 +50,6 @@ root@ubuntu:/# dig
 ;; MSG SIZE  rcvd: 431
 
 ```
-初回は、Geographic area: 6 と  
-Time zone: 79　の入力が必要かもしれません。  
 
 **(c) また、/etc/resolv.confも見てみましょう。ネームサーバや、完全修飾ドメイン名(FQDN) でない場合に検索するデフ
 ォルトドメインが設定されています。内容から、一番目のエントリがdefault.svc.cluster.local. であることがわかります。**
