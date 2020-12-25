@@ -356,9 +356,9 @@ student@master:~$ kubectl uncordon master
 ```
 student@master:~$ kubectl get node
 
-NAME   STATUS                   ROLES    AGE   VERSION
-master Ready                    master   8h    v1.19.0  
-worker Ready,SchedulingDisabled <none>   8h    v1.18.1
+NAME   STATUS   ROLES    AGE   VERSION
+master Ready    master   8h    v1.19.0  
+worker Ready    <none>   8h    v1.18.1
 
 ```
 
@@ -398,7 +398,15 @@ student@master:~$ kubectl drain worker --ignore-daemonsets
  pod/coredns-66bff467f8-nxclf evicted  
  pod/calico-kube-controllers-5447dc9cbf-5j947 evicted  
  node/worker evicted  
-  
+```
+student@master:~$ kubectl get node
+
+NAME   STATUS                      ROLES    AGE   VERSION
+master Ready                       master   8h    v1.19.0  
+worker Ready,SchedulingDisabled    <none>   8h    v1.18.1
+
+```
+
 **22. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
 ```
 student@worker:~$ sudo kubeadm upgrade node
