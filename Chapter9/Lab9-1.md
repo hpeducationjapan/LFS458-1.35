@@ -18,7 +18,7 @@ Service を利用してアクセス先と実際の処理を行うPod を切り�
 kind はDeployment とし、nginx というLabel を付けましょう。レプリカを2 つ作成し、8080 番ポートを公開します。次の例には多くの解説コメントを含めています。ファイルを作成する際にはこのコメントを含む必要はありません。このファイルもtar ファイル内にあるはずです。  
 
 ```
-student@master:~$ vim nginx-one.yaml
+student@setX-master:~$ vim nginx-one.yaml
 ```
 ![chap9-1](/uploads/b2c8b974b23f2702ad0b7de7f09b0ee0/chap9-1.png)
 
@@ -26,29 +26,29 @@ student@master:~$ vim nginx-one.yaml
  
 **2. クラスタ内のノードのLabel を一覧表示してみましょう。**
 ```
-student@master:~$ kubectl get nodes --show-labels
+student@setX-master:~$ kubectl get nodes --show-labels
 ```
 \< 省略\>
 
 **3. 次のコマンドを実行し、エラーの原因を探してみましょう。accounting namespace が見つからないというエラーが表示されるはずです。**
 ```
-student@master:~$ kubectl create -f nginx-one.yaml
+student@setX-master:~$ kubectl create -f nginx-one.yaml
 ```
 Error from server (NotFound): error when creating　"nginx-one.yaml": namespaces "accounting" not found  
 
 **4. accounting Namespace を作成し、Deployment を再作成してみましょう。今回はエラーは起きないはずです。**
 ```
-student@master:~$ kubectl create ns accounting
+student@setX-master:~$ kubectl create ns accounting
 ```
 namespace/accounting" created  
 ```
-student@master:~$ kubectl create -f nginx-one.yaml
+student@setX-master:~$ kubectl create -f nginx-one.yaml
 ```
 deployment.apps/nginx-one created  
 
 **5. Pod のステータスを確認しましょう。Running 状態ではないはずです。**
 ```
-student@master:~$ kubectl -n accounting get pods
+student@setX-master:~$ kubectl -n accounting get pods
 
 NAME                        READY   STATUS    RESTARTS   AGE
 nginx-one-74dd9d578d-fcpmv  0/1     Pending   0          4m  
@@ -58,7 +58,7 @@ nginx-one-74dd9d578d-r2d67  0/1     Pending   0          4m
 
 **6. Pod の詳細を確認してみましょう。出力の最後尾にあるEvents に、Pod がNode に割り当てられていない理由が表示されています。**
 ```
-student@master:~$ kubectl -n accounting describe pod nginx-one-74dd9d578d-fcpmv
+student@setX-master:~$ kubectl -n accounting describe pod nginx-one-74dd9d578d-fcpmv
 
 Name:           nginx-one-74dd9d578d-fcpmv
 Namespace:      accounting
@@ -75,11 +75,11 @@ Events:
 
 **7. セカンダリノードにLabel を付与します。値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
 ```
-student@master:~$ kubectl label node worker system=secondOne
+student@setX-master:~$ kubectl label node worker system=secondOne
 ```
 node/worker labeled  
 ```
-student@master:~$ kubectl get nodes --show-labels
+student@setX-master:~$ kubectl get nodes --show-labels
 ```
 NAME STATUS ROLES AGE VERSION LABELS  
 master Ready master 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io hostname=master,node-role.kubernetes.io/master=  
@@ -87,7 +87,7 @@ worker Ready \<none\> 1d1h v1.18.1 beta.kubernetes.io/arch=amd64,beta.kubernetes
 
 **8. accounting Namespace のPod を一覧表示してみましょう。まだPending 状態のものがあるかもしれません。Deployment を作成してからあまり時間が経っていないと、設定したLabel の値をシステムがまだ確認していない場合があるからです。1 分経ってもPod がPending と表示されたままの場合、Pod を1 つ削除してみましょう。Pod を削除した後に再確認すると、2 つのPod がRunning 状態になっているはずです。状態を変更したことにより、Deployment コントローラが両方のPod の状態を確認したからです。**
 ```
-student@master:~$ kubectl -n accounting get pods
+student@setX-master:~$ kubectl -n accounting get pods
 
 NAME                        READY   STATUS    RESTARTS   AGE
 nginx-one-74dd9d578d-fcpmv  1/1     Running   0          10m  
@@ -97,7 +97,7 @@ nginx-one-74dd9d578d-sts5l  1/1     Running   0          3s
 
 **9. YAML ファイルで設定したLabel を利用してPod を一覧表示してみましょう。Pod にはsystem=secondary というLabel を付けました。**
 ```
-student@master:~$ kubectl get pods -l system=secondary --all-namespaces
+student@setX-master:~$ kubectl get pods -l system=secondary --all-namespaces
 
 NAMESPACE    NAME                        READY   STATUS    RESTARTS   AGE
 accounting   nginx-one-74dd9d578d-fcpmv  1/1     Running   0          20m  
@@ -107,7 +107,7 @@ accounting   nginx-one-74dd9d578d-sts5l  1/1     Running   0          9m
 
 **10. YAML ファイルでは8080 番ポートを公開しました。新しいDeployment を公開してみましょう。**
 ```
-student@master:~$ kubectl -n accounting expose deployment nginx-one
+student@setX-master:~$ kubectl -n accounting expose deployment nginx-one
 ```
 service/nginx-one exposed  
 
@@ -121,11 +121,11 @@ nginx-one   192.168.1.72:8080,192.168.1.73:8080   47s
 
 **12. まず8080 番ポートで、次に80 番ポートで、Pod へのアクセスを試してみましょう。コンテナの8080 番ポートは公開済みですが、中のアプリケーションはまだこのポートを待ち受けるように設定していません。nginx サーバはデフォルトでは80 番ポートを待ち受けます。そのポートへのcurl コマンドで一般的なウェルカムページを表示できます。**
 ```
-student@master:~$ curl 192.168.1.72:8080
+student@setX-master:~$ curl 192.168.1.72:8080
 ```
 curl: (7) Failed to connect to 192.168.1.72 port 8080: Connection refused
 ```
-student@master:~$ curl 192.168.1.72:80
+student@setX-master:~$ curl 192.168.1.72:80
 
 <!DOCTYPE html>
 <html>
@@ -137,11 +137,11 @@ student@master:~$ curl 192.168.1.72:80
 
 **13. Deployment を削除し、80 番ポートを公開するようにYAML ファイルを修正して、Deployment を再作成しましょう。**
 ```
-student@master:~$ kubectl -n accounting delete deploy nginx-one
+student@setX-master:~$ kubectl -n accounting delete deploy nginx-one
 ```
 deployment.apps "nginx-one" deleted  
 ```
-student@master:~$ vim nginx-one.yaml
+student@setX-master:~$ vim nginx-one.yaml
 ```
 
 ![chap9-2](/uploads/db7b0e710eedb108f095eda28a64d353/chap9-2.png)
@@ -149,7 +149,7 @@ student@master:~$ vim nginx-one.yaml
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter9/labfiles/nginx-one-1.yaml)
 
 ```
-student@master:~$ kubectl create -f nginx-one.yaml
+student@setX-master:~$ kubectl create -f nginx-one.yaml
 ```
 deployment.apps/nginx-one created  
 
