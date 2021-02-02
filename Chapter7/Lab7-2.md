@@ -6,29 +6,29 @@ v1.12 からは、DaemonSet のデプロイはスケジューラが管理する�
 
 **1. まず、YAML ファイルを作成しましょう。この場合は、kind をDaemonSet に設定します。作業を簡略化するために、事前に作成してあったrs.yamlファイルをコピーして、いくつかの修正を加えましょう。Replicas: 2 の行を削除します。**
 ```
-student@master:~$ cp rs.yaml ds.yaml
-student@master:~$ vim ds.yaml
+student@setX-master:~$ cp rs.yaml ds.yaml
+student@setX-master:~$ vim ds.yaml
 ```
 
 ![chap7-2](/uploads/cd2089968668bc90e25a25febeb1bac7/chap7-2.png)
 
-[ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter7/labfiles/ds.yaml)
+[ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter7/labfiles/ds.yaml)
 
 
 **2. DaemonSet を作成し、状態を確認します。クラスタ内のノード1 つにつきPod が1 つあるはずです。**
 ```
-student@master:~$ kubectl create -f ds.yaml
+student@setX-master:~$ kubectl create -f ds.yaml
 ```
 daemonset.apps/ds-one created  
 ```
-student@master:~$ kubectl get ds
+student@setX-master:~$ kubectl get ds
 
 NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
 ds-one   2         2         2       2            2           <none>          1m
 
 ```
 ```
-student@master:~$ kubectl get po 
+student@setX-master:~$ kubectl get po 
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-b1dcv   1/1     Running   0          2m  
@@ -38,7 +38,7 @@ ds-one-z31r4   1/1     Running   0          2m
 
 **3. Pod 内で実行しているイメージを確認しましょう。この情報は次のセクションで利用します。**
 ```
-student@master:~$ kubectl describe po ds-one-b1dcv | grep Image:
+student@setX-master:~$ kubectl describe po ds-one-b1dcv | grep Image:
 ```
 Image: nginx:1.15.1  
 
