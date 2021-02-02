@@ -6,27 +6,27 @@
 
 **1. 3 秒sleep してから停止するコンテナを起動するJob を作成します。**
 ```
-student@master:~$ vim job.yaml
+student@setX-master:~$ vim job.yaml
 ```
 ![chap6-1](/uploads/49e0d9093d868e743561054a790876fc/chap6-1.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-0.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/job-0.yaml)
 
 
 **2. Job を作成し、詳細を確認します。この例では3 秒以内にJob を確認し、完了後にもう一度確認します。入力のスピードによって異なる出力が表示される場合があります。**
 ```
-student@master:~$ kubectl create -f job.yaml
+student@setX-master:~$ kubectl create -f job.yaml
 ```
 job.batch/sleepy created  
 ```
-student@master:~$ kubectl get job
+student@setX-master:~$ kubectl get job
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/1           3s         3s
 
 ```
 ```
-student@master:~$ kubectl describe jobs.batch sleepy
+student@setX-master:~$ kubectl describe jobs.batch sleepy
 
 Name:           sleepy
 Namespace:      default
@@ -44,7 +44,7 @@ Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
 
 ```
 ```
-student@master:~$ kubectl get job
+student@setX-master:~$ kubectl get job
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/1           5s         17s
@@ -53,7 +53,7 @@ sleepy   1/1           5s         17s
 
 **3. Job の設定情報を確認しましょう。Job の実行方法を変更する3 つのパラメータがあり、これらは-o yaml オプションをつけると確認できます。backoffLimit、completions、parallelism の3 つです。次はこれらのパラメータを追加していきます。**
 ```
-student@master:~$ kubectl get jobs.batch sleepy -o yaml
+student@setX-master:~$ kubectl get jobs.batch sleepy -o yaml
 
 < 省略>
   uid: c2c3a80d-d0fc-11e8-947a-42010a800002
@@ -69,28 +69,28 @@ spec:
 
 **4. Job はCompleted の状態でAGE が増え続けているでしょう。Job を削除します。**
 ```
-student@master:~$ kubectl delete jobs.batch sleepy
+student@setX-master:~$ kubectl delete jobs.batch sleepy
 ```
 job.batch "sleepy" deleted  
 
 **5. YAML を編集します。completions: パラメータを追加し、5 に設定します。**
 ```
-student@master:~$ vim job.yaml
+student@setX-master:~$ vim job.yaml
 ```
 
 ![chap6-2](/uploads/b2ca72d54af6cbc11762661ccf21184b/chap6-2.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-1.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/job-1.yaml)
 
 
 
 **6. Job を再作成し、確認しましょう。COMPLETIONS が0/5 から始まることがわかるでしょう。**
 ```
-student@master:~$ kubectl create -f job.yaml
+student@setX-master:~$ kubectl create -f job.yaml
 ```
 job.batch/sleepy created  
 ```
-student@master:~$ kubectl get jobs.batch
+student@setX-master:~$ kubectl get jobs.batch
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/5           5s         5s
@@ -99,7 +99,7 @@ sleepy   0/5           5s         5s
 
 **7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。**
 ```
-student@master:~$ kubectl get pods
+student@setX-master:~$ kubectl get pods
 
 NAME           READY   STATUS      RESTARTS   AGE
 sleepy-z5tnh   0/1     Completed   0          8s  
@@ -110,34 +110,34 @@ sleepy-zd692   1/1     Running     0          3s
 
 **8. しばらく待ってから再度確認をすると、すべてのJob が完了しているはずです。確認ができたら、Job を削除します。**
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   5/5           26s        10m
 
 ```
 ```
-student@master:~$ kubectl delete jobs.batch sleepy
+student@setX-master:~$ kubectl delete jobs.batch sleepy
 ```
 job.batch "sleepy" deleted  
 
 **9. 再度YAML を編集しましょう。今回はparallelism: パラメータを追加します。Pod を一度に2 つずつデプロイするように2 に設定します。**
 ```
-student@master:~$ vim job.yaml
+student@setX-master:~$ vim job.yaml
 ```
 ![chap6-3](/uploads/65baccaca70e50518adc1ae3653b09d5/chap6-3.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-2.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/job-2.yaml)
 
 
 
 **10. Job を再作成します。Pod が合計5 つになるまで、2 つずつデプロイされるはずです。**
 ```
-student@master:~$ kubectl create -f job.yaml
+student@setX-master:~$ kubectl create -f job.yaml
 ```
 job.batch/sleepy created  
 ```
-student@master:~$ kubectl get pods
+student@setX-master:~$ kubectl get pods
 
 NAME           READY   STATUS              RESTARTS   AGE
 sleepy-8xwpc   1/1     Running             0          5s  
@@ -146,7 +146,7 @@ sleepy-xjqnf   1/1     Running             0          5s
 
 ```
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           11s        11s
@@ -155,31 +155,31 @@ sleepy   3/5           11s        11s
 
 **11. 特定の秒数が経過した時点でJob を停止するパラメータを追加しましょう。activeDeadlineSeconds: を15 に設定します。起動して15 秒経ったら、Job と関連するすべてのPod が停止します。また、sleep コマンドの引数を5 に増やし、15 秒のうちに実行できるPod の数を減らしてみます（3 秒ならPod は5 回まで、5 秒ならPod は3 回まで実行できるはずです）。**
 ```
-student@master:~$ vim job.yaml
+student@setX-master:~$ vim job.yaml
 ```
 ![chap6-4](/uploads/ffc3bad607ba8c081a0d74bf86b9d760/chap6-4.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/job-3.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/job-3.yaml)
 
 
 **12. Job を削除し、再作成しましょう。15 秒経過したら、通常は3/5 以上（環境で変わります 2/5かもしれません）COMPLETIONS が増えないまま、AGE のみが増え続けます。**
 ```
-student@master:~$ kubectl delete jobs.batch sleepy
+student@setX-master:~$ kubectl delete jobs.batch sleepy
 ```
 job.batch "sleepy" deleted  
 ```
-student@master:~$ kubectl create -f job.yaml
+student@setX-master:~$ kubectl create -f job.yaml
 ```
 job.batch/sleepy created  
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/5           6s        6s
 
 ```
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           16s        16s
@@ -188,7 +188,7 @@ sleepy   3/5           16s        16s
 
 **13. オブジェクトのYAML 出力のStatus 部分のmessage: の行を確認しましょう。**
 ```
-student@master:~$ kubectl get job sleepy -o yaml
+student@setX-master:~$ kubectl get job sleepy -o yaml
 
 < 省略>
 status:
@@ -207,7 +207,7 @@ status:
 
 **14. Job を削除します。**
 ```
-student@master:~$ kubectl delete jobs.batch sleepy
+student@setX-master:~$ kubectl delete jobs.batch sleepy
 ```
 job.batch "sleepy" deleted  
 <br>
@@ -219,53 +219,53 @@ CronJob は、指定した時間にバッチJob を実行するための監視�
 
 **1. Job ファイルを新しいファイルにコピーしましょう。**
 ```
-student@master:~$ cp job.yaml cronjob.yaml
+student@setX-master:~$ cp job.yaml cronjob.yaml
 ```
 
 **2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。**
 ```
-student@master:~$ vim cronjob.yaml
+student@setX-master:~$ vim cronjob.yaml
 ```
 ![chap6-5](/uploads/c0540dab5b37c39d377e1b8581052790/chap6-5.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter6/labfiles/cron-job-0.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/cron-job-0.yaml)
 
 
 
 **3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2分程かかります。**
 ```
-student@master:~$ kubectl create -f cronjob.yaml
+student@setX-master:~$ kubectl create -f cronjob.yaml
 ```
 cronjob.batch/sleepy created  
 ```
-student@master:~$ kubectl get cronjobs.batch
+student@setX-master:~$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     0        <none>          8s
 
 ```
 ```
-student@master:~$ kubectl get jobs.batch
+student@setX-master:~$ kubectl get jobs.batch
 ```
 No resources found.  
 
 **4. 2 分後には、Job が起動しているはずです。**
 ```
-student@master:~$ kubectl get cronjobs.batch
+student@setX-master:~$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     0        21s             2m1s  
 
 ```
 ```
-student@master:~$ kubectl get jobs.batch
+student@setX-master:~$ kubectl get jobs.batch
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539722040   1/1           5s         18s
 
 ```
 ```
-student@master:~$ kubectl get jobs.batch
+student@setX-master:~$ kubectl get jobs.batch
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539722040   1/1           5s         5m17s  
@@ -277,45 +277,45 @@ sleepy-1539722280   1/1           6s         77s
 **5. Job が10 秒以上起動したままの場合、停止するようにします。sleep コマンドの引数を30 秒に変更してから、activeDeadlineSeconds:の行をコンテナに追加します。**
 
 ```
-student@master:~$ vim cronjob.yaml
+student@setX-master:~$ vim cronjob.yaml
 ```
 
 ![chap6-7](/uploads/e23dfffb3f6b1f3bde05c735a51a9975/chap6-7.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.18/-/blob/master/Chapter6/labfiles/cron-job-1.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/cron-job-1.yaml)
 
 **6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。**
 ```
-student@master:~$ kubectl delete cronjobs.batch sleepy
+student@setX-master:~$ kubectl delete cronjobs.batch sleepy
 ```
 cronjob.batch "sleepy" deleted  
 ```
-student@master:~$ kubectl create -f cronjob.yaml
+student@setX-master:~$ kubectl create -f cronjob.yaml
 ```
 cronjob.batch/sleepy created  
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           61s        61s
 
 ```
 ```
-student@master:~$ kubectl get cronjobs.batch
+student@setX-master:~$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     1        72s             94s
 
 ```
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           75s        75s  
 
 ```
 ```
-student@master:~$ kubectl get jobs
+student@setX-master:~$ kubectl get jobs
 
 NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           2m19s      2m19s  
@@ -323,7 +323,7 @@ sleepy-1539723360   0/1           19s        19s
 
 ```
 ```
-student@master:~$ kubectl get cronjobs.batch
+student@setX-master:~$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     2        31s             2m53s  
@@ -332,7 +332,7 @@ sleepy   */2 * * * *   False     2        31s             2m53s
 
 **7. 最後にCronJob を削除します。**
 ```
-student@master:~$ kubectl delete cronjobs.batch sleepy
+student@setX-master:~$ kubectl delete cronjobs.batch sleepy
 ```
 cronjob.batch "sleepy" deleted  
 
