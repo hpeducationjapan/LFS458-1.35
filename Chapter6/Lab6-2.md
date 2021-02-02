@@ -4,7 +4,7 @@ API を利用するもう1 つの方法はプロキシを利用する方法で�
 
 **1. まず、プロキシを起動しましょう。デフォルトでフォアグラウンドで起動するようになっています。利用できるオプションは複数あります。まずは、help の出力内容を確認します。**
 ```
-student@master:~$ kubectl proxy -h
+student@setX-master:~$ kubectl proxy -h
 
 Creates a proxy server or application-level gateway between localhost and the Kubernetes API Server. It also allows
 serving static content over specified HTTP path. All incoming data enters through one port and gets forwarded to the
@@ -20,20 +20,20 @@ Examples:
 
 **2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可能性があります。以下の例では、プロセスID である225000 をメモしておきます。プロセスを終了させるために使います。**
 ```
-student@master:~$ kubectl proxy --api-prefix=/ &
+student@setX-master:~$ kubectl proxy --api-prefix=/ &
 ```
 [1] 22500  
 Starting to serve on 127.0.0.1:8001  
 
 **3. プロキシコマンド実行時に表示されたIP アドレスとポート番号を指定して、curl コマンドを実行します。出力内容はプロキシを通さない場合と同じになるはずです。ただし、見た目は多少異なっているかもしれません。**
 ```
-student@master:~$ curl http://127.0.0.1:8001/api/
+student@setX-master:~$ curl http://127.0.0.1:8001/api/
 ```
 < 省略>  
 
 **4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
 ```
-student@master:~$ curl http://127.0.0.1:8001/api/v1/namespaces
+student@setX-master:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 
 {
   "kind": "NamespaceList",
@@ -48,7 +48,7 @@ student@master:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 **5. これ以上必要ないのでプロキシサービスを停止してください。前のステップで使用したプロセスID を使用します。あなたのプロ
 セスID は異なるはずです。**
 ```
-student@master:~$ kill 22500
+student@setX-master:~$ kill 22500
 ```
 
 以上  
