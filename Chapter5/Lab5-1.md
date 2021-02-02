@@ -6,8 +6,9 @@ kubectl はKubernetes のAPI 呼び出しを行うコマンドラインツール
 API リクエストはJSON 形式で情報を渡す必要があります。kubectl はAPI リクエストを行う際に、.yamlファイルをJSON に変換します。API リクエストには設定が多くありますが、Pod(コンテナ) をデプロイする際にapiVersion、kind、metadata、specの設定が必須です。spec のフィールドは作成するオブジェクトに依存します。  
 まずは、kube-apiserver へのリモートアクセスを設定してから、API の他の部分をさらに見ていきます。  
 
-**1. まずkubectl 設定ファイルを確認します。3 つの証明書とAPI サーバアドレスを利用します。**
+**1. まずホームディレクトリに戻りkubectl 設定ファイルを確認します。3 つの証明書とAPI サーバアドレスを利用します。**
 ```
+student@setX-master:~$ cd ; pwd
 student@setX-master:~$ less $HOME/.kube/config
 ```
 < 省略>  
