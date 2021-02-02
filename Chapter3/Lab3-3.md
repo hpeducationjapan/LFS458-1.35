@@ -3,7 +3,7 @@
 
 **1. クラスタの有効なノードを確認します。1～2 分でステータスがNotReady からReady に変わります。NAME フィールドは詳細を確認するために使用します。あなたのノード名とは異なっているはずです。**
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 ```
 NAME STATUS ROLES AGE VERSION  
 lfs458-worker Ready <none> 50s v1.18.1  
@@ -11,7 +11,7 @@ lfs458-node-1a0a Ready master 28m v1.18.1
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
 ```
-student@master:~$ kubectl describe node master
+student@setX-master:~$ kubectl describe node master
 ```
 Name: master  
 Roles: master  
@@ -29,31 +29,31 @@ Taints: node-role.kubernetes.io/master:NoSchedule
 
 **3. では、マスタサーバがKubernetes システムに必要ではないPod を実行することを許可しましょう。マスタノードはセキュリティとパフォーマンス上の理由から、Taint を持って起動しています。トレーニング環境としてマスタノードを利用できるようにしましょう。なお、本番環境ではこの手順を省いたほうがよいでしょう。末尾のマイナス記号(-) はtaint を削除するための書式です。2 番目のノードはtaint を有さないため、not found エラーとなりますが問題ありません。**
 ```
-student@master:~$ kubectl describe node | grep -i taint
+student@setX-master:~$ kubectl describe node | grep -i taint
 ```
 Taints: node-role.kubernetes.io/master:NoSchedule  
 Taints: <none>  
 ```
-student@master:~$ kubectl taint nodes --all node-role.kubernetes.io/master-
+student@setX-master:~$ kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
 node/master untainted  
 error: taint "node-role.kubernetes.io/master:" not found  
 
 **4. これでマスタノードはあらゆるPod を実行できるようになったはずですが、見慣れないTaint がまだあるかもしれません。これはKubernetes 1.12.0 で導入された機能で、新しく追加したノードに自動的に追加するTaint です。その後のバージョンで再表示されるようになりました。確認し、Taint が存在していたら、削除します。スケジューラが残りのPod を再デプロイするまで1～2 分かかります。**
 ```
-student@master:~$ kubectl describe node | grep -i taint
+student@setX-master:~$ kubectl describe node | grep -i taint
 ```
 Taints: node.kubernetes.io/not-ready:NoSchedule  
 Taints: <none>  
 ```
-student@master:~$ kubectl taint nodes --all node.kubernetes.io/not-ready-
+student@setX-master:~$ kubectl taint nodes --all node.kubernetes.io/not-ready-
 ```
 node/lfs58-node-1a0a untainted  
 error: taint "node.kubernetes.io/not-ready:" not found  
 
 **5. DNS とCalico の使用準備が完了しているかどうかを確認します。すべてのステータスがRunning となっているはずです。Pending からの移行には1～2 分かかる場合もあります。**  
 ```
-student@master:~$ kubectl get pods --all-namespaces
+student@setX-master:~$ kubectl get pods --all-namespaces
 ```
 NAMESPACE NAME READY STATUS RESTARTS AGE  
 kube-system calico-etcd-jlgwr 1/1 Running 0 6m  
@@ -65,7 +65,7 @@ kube-system coredns-78fcdf6894-xs96m 1/1 Running 0 17m
 
 **6. coredns- Pod がContainerCreating ステータスで止まっている場合のみ、新しくPod を作成できるようにそれらを削除する必要があるかもしれません。両方のPod を削除し、Running ステータスになるかどうかを確認します。なお、Pod の名前はあなたのものとは異なります。**
 ```
-student@master:~$ kubectl get pods --all-namespaces
+student@setX-master:~$ kubectl get pods --all-namespaces
 ```
 NAMESPACE NAME READY STATUS RESTARTS AGE  
 kube-system calico-node-qkvzh 2/2 Running 0 59m  
@@ -74,14 +74,14 @@ kube-system coredns-576cbf47c7-rn6v4 0/1 ContainerCreating 0 3s
 kube-system coredns-576cbf47c7-vq5dz 0/1 ContainerCreating 0 94m  
 < 省略>  
 ```
-student@master:~$ kubectl -n kube-system delete pod coredns-576cbf47c7-vq5dz coredns-576cbf47c7-rn6v4
+student@setX-master:~$ kubectl -n kube-system delete pod coredns-576cbf47c7-vq5dz coredns-576cbf47c7-rn6v4
 ```
 pod "coredns-576cbf47c7-vq5dz" deleted  
 pod "coredns-576cbf47c7-rn6v4" deleted  
 
 **7. 完了したら、新しいトンネルのtunl0 やcali インターフェイスが確認できるはずです。これには1 分ほどかかるかもしれません。オブジェクトを作成するにつれ、より多くのインターフェイスが作成されます。Pod をデプロイした際に次の出力に表示されるcali インターフェイスがそれに該当します。**
 ```
-student@master:~$ ip a
+student@setX-master:~$ ip a
 ```
 < 省略>  
 
