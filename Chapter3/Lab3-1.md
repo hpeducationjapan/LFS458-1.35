@@ -165,7 +165,7 @@ root@master:~# less calico.yaml
 ```
 ![chap3-1](/uploads/f3fc3ebf2b62dc4da5c8e1e95023d46e/chap3-1.png)
 
-[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/calico.yaml)
+[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/labfiles/calico.yaml)
 
 **11. マスタサーバのプライマリインターフェイスのIP アドレスを探します。**
 
@@ -198,7 +198,7 @@ root@master:~# vim kubeadm-config.yaml
 ```
 ![chap3-2](/uploads/19d0c4b4eae4cea00074a86194d10e65/chap3-2.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
 
 **14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
 
