@@ -112,7 +112,7 @@ student@setX-master:~$ vim first.yaml
 ```
 ![chap3-7](/uploads/855b700f427c5462ab4b5381e2145905/chap3-7.png)
 
-[first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter3/labfiles/first.yaml)
+[first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/labfiles/first.yaml)
 
 **15. オブジェクトをどのように作成したかによって、一旦Deployment を終了して新しく作成するreplace を使用しなければいけない場合があります。**
 ```
