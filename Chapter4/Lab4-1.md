@@ -8,14 +8,14 @@
 
 **1. etcd デーモンのデータディレクトリを探します。Pod の設定はマニフェストにて確認できます。**
 ```
-student@master:~$ sudo grep data-dir /etc/kubernetes/manifests/etcd.yaml
+student@setX-master:~$ sudo grep data-dir /etc/kubernetes/manifests/etcd.yaml
 ```
 
  \- --data-dir=/var/lib/etcd  
 
 **2. etcd コンテナにログインし、etcdctl が提供するオプションを確認します。コンテナ名の補完には、tab キーを利用してください。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
 ```
 
 **etcd コンテナ内で操作**
@@ -50,7 +50,7 @@ student@master:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
 **3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。下記のコマンド例にはコメントが記載されていますが、コメントやバックスラッシュは入力する必要はありま
 せん。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
 -c "ETCDCTL_API=3 \ #Version to use
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
@@ -62,7 +62,7 @@ etcdctl endpoint health" # エンドポイントの動作を確認するため�
 
 **4. クラスタに属するetcd データベースの数を確認します。50% より多くのクォラムを確保するため、3 台や5 台がよく利用されます。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-master -- sh \ # 以前と同様(etcd-masterの名前に注意)
 -c "ETCDCTL_API=3 \ #Version to use
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
@@ -73,7 +73,7 @@ etcdctl member list" # エンドポイントの動作を確認するためのコ
 
 **5. クラスタの状態を、表形式で確認することもできます。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
 -w table endpoint status --cluster" #<-- Note the addition of -w table
@@ -86,7 +86,7 @@ ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.
 ```
 **6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
-student@master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-master -- sh -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
 snapshot save /var/lib/etcd/snapshot.db"
@@ -100,7 +100,7 @@ Snapshot saved at /var/lib/etcd/snapshot.db
 
 **7. ノード上にスナップショットが存在することを確認します。ファイルの更新時刻が少し前の時間になっているべきです。**
 ```
-student@master:~$ sudo ls -l /var/lib/etcd/
+student@setX-master:~$ sudo ls -l /var/lib/etcd/
 ```
  total 3888  
  drwx------ 4 root root 4096 Aug 25 11:22 member  
@@ -113,17 +113,17 @@ student@master:~$ sudo ls -l /var/lib/etcd/
 HA クラスタでは、コントロールプレーンノードは除去・置換されるため、リストアは不要です。リストア方法の詳細は、ここに記載されています: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster 
 
 ```
-student@master:~$ mkdir $HOME/backup
-student@master:~$ sudo cp /var/lib/etcd/snapshot.db $HOME/backup/snapshot.db-$(date +%m-%d-%y)
-student@master:~$ sudo cp /root/kubeadm-config.yaml $HOME/backup/
-student@master:~$ sudo cp -r /etc/kubernetes/pki/etcd $HOME/backup/
+student@setX-master:~$ mkdir $HOME/backup
+student@setX-master:~$ sudo cp /var/lib/etcd/snapshot.db $HOME/backup/snapshot.db-$(date +%m-%d-%y)
+student@setX-master:~$ sudo cp /root/kubeadm-config.yaml $HOME/backup/
+student@setX-master:~$ sudo cp -r /etc/kubernetes/pki/etcd $HOME/backup/
 ```
 
 **クラスタをアップグレード**
 
 **1. まず、APT のパッケージメタデータを更新します。**
 ```
-student@master:~$ sudo apt update
+student@setX-master:~$ sudo apt update
 ```
  Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease  
  Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]  
@@ -134,7 +134,7 @@ student@master:~$ sudo apt update
 **2. 利用可能なパッケージを確認します。一覧が長くなるため、上下にスクロールして最近のバージョンを探します。ここでは、
 1.19.0 を選択します。**
 ```
-student@master:~$ sudo apt-cache madison kubeadm
+student@setX-master:~$ sudo apt-cache madison kubeadm
 ```
 
  kubeadm | 1.19.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages  
@@ -153,13 +153,13 @@ student@master:~$ sudo apt-cache madison kubeadm
 
 **3. kubeadm のバージョン固定を解除し、パッケージを更新します。**
 ```
-student@master:~$ sudo apt-mark unhold kubeadm
+student@setX-master:~$ sudo apt-mark unhold kubeadm
 ```
 
  Canceled hold on kubeadm.  
 
 ```
-student@master:~$ sudo apt-get install -y kubeadm=1.19.0-00
+student@setX-master:~$ sudo apt-get install -y kubeadm=1.19.0-00
 ```
 
  Reading package lists... Done  
@@ -170,13 +170,13 @@ student@master:~$ sudo apt-get install -y kubeadm=1.19.0-00
 
 **4. 他のソフトウェアと一緒に更新されることを防ぐため、再びバージョンを固定します。**
 ```
-student@master:~$ sudo apt-mark hold kubeadm
+student@setX-master:~$ sudo apt-mark hold kubeadm
 ```
  kubeadm set on hold.  
 
 **5. インストールされたKubeadm のバージョンを確認します。**
 ```
-student@master:~$ sudo kubeadm version
+student@setX-master:~$ sudo kubeadm version
 ```
 
  kubeadm version: &version.Info\{Major:"1", Minor:"19", GitVersion:"v1.19.0"GitCommit:"9f2892aab98fe339f3bd70e3c470144299398ace", GitTreeState:"clean",BuildDate:"2020-08-13T16:10:16Z", GoVersion:"go1.13.15", Compiler:"gc", Platform:"linux/amd64"\}  
@@ -184,7 +184,7 @@ student@master:~$ sudo kubeadm version
 **6. マスターノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
 ```
-student@master:~$ kubectl drain master --ignore-daemonsets
+student@setX-master:~$ kubectl drain master --ignore-daemonsets
 ```
  node/master cordoned  
  WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-r6rkh, kube-system/kube-proxy-kngq6  
@@ -198,7 +198,7 @@ student@master:~$ kubectl drain master --ignore-daemonsets
 
 **7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。v1.19.0 よりも新しいバージョンが利用可能かもしれませんが、v1.19.0 を利用してください。**
 ```
-student@master:~$ sudo kubeadm upgrade plan
+student@setX-master:~$ sudo kubeadm upgrade plan
 ```
  [upgrade/config] Making sure the configuration is correct:  
  [upgrade/config] Reading configuration from the cluster...  
@@ -271,7 +271,7 @@ student@master:~$ sudo kubeadm upgrade plan
   
 **8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、yes を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
 ```
-student@master:~$ sudo kubeadm upgrade apply v1.19.0
+student@setX-master:~$ sudo kubeadm upgrade apply v1.19.0
 ```
  [upgrade/config] Making sure the configuration is correct:  
  [upgrade/config] Reading configuration from the cluster...  
@@ -295,7 +295,7 @@ student@master:~$ sudo kubeadm upgrade apply v1.19.0
 
 **10. ノードの状態を確認します。マスターノードはスケジューリングが無効化されているべきです。加えて、一部のソフトウェアが更新されておらず、またデーモンが再起動されていないため、古いバージョンが表示されます。**
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 
 NAME     STATUS                     ROLES    AGE     VERSION
 master   Ready,SchedulingDisabled   master   7h48m   v1.18.1
@@ -305,7 +305,7 @@ worker   Ready                      <none>   7h46m   v1.18.1
 
 **11. kubelet とkubectl の固定を解除します。**
 ```
-student@master:~$ sudo apt-mark unhold kubelet kubectl
+student@setX-master:~$ sudo apt-mark unhold kubelet kubectl
 ```
 
  Canceled hold on kubelet.  
@@ -313,7 +313,7 @@ student@master:~$ sudo apt-mark unhold kubelet kubectl
 
 **12. 両方のパッケージを、kubeadm と同じバージョンに更新します。**
 ```
-student@master:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
+student@setX-master:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
 ```
  Reading package lists... Done  
  Building dependency tree  
@@ -326,19 +326,19 @@ student@master:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
   
 **13. 他の更新操作によって更新されないよう、Kubernetes に関連するソフトウェアを再び固定します。**
 ```
-student@master:~$ sudo apt-mark hold kubelet kubectl
+student@setX-master:~$ sudo apt-mark hold kubelet kubectl
 ```
  kubelet set on hold.  
  kubectl set on hold.  
 
 **14. デーモンを再起動します。**
 ```
-student@master:~$ sudo systemctl daemon-reload
-student@master:~$ sudo systemctl restart kubelet
+student@setX-master:~$ sudo systemctl daemon-reload
+student@setX-master:~$ sudo systemctl restart kubelet
 ```
 **15. マスターノードが新しいバージョンに更新されたことを確認します。その後、他のマスターノードを同じ手順でアップデートします。ただし、sudo kubeadm upgrade apply ではなくsudo kubeadm upgrade node を実行してください。**
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 
 NAME     STATUS                     ROLES    AGE   VERSION
 master   Ready,SchedulingDisabled   master 7h50m   v1.19.0  
@@ -348,13 +348,13 @@ worker   Ready                      <none> 7h48m   v1.18.1
 
 **16. マスターノードをスケジュール可能にします。**
 ```
-student@master:~$ kubectl uncordon master
+student@setX-master:~$ kubectl uncordon master
 ```
  node/master uncordoned  
 
 **17. マスターノードのステータスがReady と表示されることを確認します。**
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 
 NAME   STATUS   ROLES    AGE   VERSION
 master Ready    master   8h    v1.19.0  
@@ -364,13 +364,13 @@ worker Ready    <none>   8h    v1.18.1
 
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをマスターノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
 ```
-student@worker:~$ sudo apt-mark unhold kubeadm
+student@setX-worker:~$ sudo apt-mark unhold kubeadm
 ```
  Canceled hold on kubeadm.  
 
 **19. kubeadm パッケージをマスターノードと同じバージョンに更新します。**
 ```
-student@worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.19.0-00
+student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.19.0-00
 ```
  Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease  
   
@@ -380,13 +380,13 @@ student@worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.19.0-
   
 **20. 　　パッケージを再度固定します。**
 ```
-student@worker:~$ sudo apt-mark hold kubeadm
+student@setX-worker:~$ sudo apt-mark hold kubeadm
 ```
  kubeadm set on hold.  
 
 **21. マスターノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
 ```
-student@master:~$ kubectl drain worker --ignore-daemonsets
+student@setX-master:~$ kubectl drain worker --ignore-daemonsets
 ```
  node/worker cordoned  
  WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-nwm8w, kube-system/kube-proxy-66sh2  
@@ -399,7 +399,7 @@ student@master:~$ kubectl drain worker --ignore-daemonsets
  pod/calico-kube-controllers-5447dc9cbf-5j947 evicted  
  node/worker evicted  
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 
 NAME   STATUS                      ROLES    AGE   VERSION
 master Ready                       master   8h    v1.19.0  
@@ -409,7 +409,7 @@ worker Ready,SchedulingDisabled    <none>   8h    v1.18.1
 
 **22. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
 ```
-student@worker:~$ sudo kubeadm upgrade node
+student@setX-worker:~$ sudo kubeadm upgrade node
 ```
  [upgrade] Reading configuration from the cluster...  
  [upgrade] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -oyaml'  
@@ -421,12 +421,12 @@ student@worker:~$ sudo kubeadm upgrade node
   
 **23. ソフトウェアの固定を解除し、Master ノードと同じバージョンに更新します。**
 ```
-student@worker:~$ sudo apt-mark unhold kubelet kubectl
+student@setX-worker:~$ sudo apt-mark unhold kubelet kubectl
 ```
  Canceled hold on kubelet.  
  Canceled hold on kubectl.  
 ```
-student@worker:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
+student@setX-worker:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
 ```
  Reading package lists... Done  
  Building dependency tree  
@@ -444,20 +444,20 @@ student@worker:~$ sudo apt-get install -y kubelet=1.19.0-00 kubectl=1.19.0-00
   
 **24. 通常のアップデートにてパッケージが更新されないようにします。**
 ```
-student@worker:~$ sudo apt-mark hold kubelet kubectl
+student@setX-worker:~$ sudo apt-mark hold kubelet kubectl
 ```
  kubelet set on hold.  
  kubectl set on hold.  
 
 **25. デーモンプロセスを再起動し、更新されたソフトウェアを反映します。**
 ```
-student@worker:~$ sudo systemctl daemon-reload
-student@worker:~$ sudo systemctl restart kubelet
+student@setX-worker:~$ sudo systemctl daemon-reload
+student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 
 **26. マスターノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
 ```
-student@master:~$ kubectl get node
+student@setX-master:~$ kubectl get node
 
 NAME   STATUS                     ROLES    AGE   VERSION
 master Ready                      master   8h    v1.19.0  
@@ -467,13 +467,13 @@ worker Ready,SchedulingDisabled   <none>   8h    v1.19.0
   
 **27. Pod をWorker ノード上に配置可能にします。**
 ```
-student@master:~$ kubectl uncordon worker
+student@setX-master:~$ kubectl uncordon worker
 ```
  node/worker uncordoned  
   
 **28. 両方のノードがReady ステータスと表示されることを確認します。**
 ```
-student@master:~$ kubectl get nodes
+student@setX-master:~$ kubectl get nodes
 
 NAME     STATUS   ROLES    AGE   VERSION
 master   Ready    master   8h   v1.19.0
