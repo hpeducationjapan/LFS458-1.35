@@ -8,11 +8,11 @@ SSH あるいはPuTTY で、前回の演習でインストールしたノード�
 
 **1. 負荷を生成するstress というコンテナにhog という名前をつけてDeployment を作成します。コンテナが1 つ起動していることを確認します。**
 ```
-student@master:~$ kubectl create deployment hog --image vish/stress
+student@setX-master:~$ kubectl create deployment hog --image vish/stress
 ```
 deployment.apps/hog created
 ```
-student@master:~$ kubectl get deployments
+student@setX-master:~$ kubectl get deployments
 
 NAME   READY   UP-TO-DATE   AVAILABLE   AGE
 hog    1/1     1            1           13s
@@ -21,7 +21,7 @@ hog    1/1     1            1           13s
 
 **2. describe コマンドを利用して詳細を確認してから、YAML フォーマットで出力内容を確認します。リソースの利用を制限する設定が存在していないはずです。代わりに、{} のような空の波括弧があります。**
 ```
-student@master:~$ kubectl describe deployment hog
+student@setX-master:~$ kubectl describe deployment hog
 
 Name:                   hog
 Namespace:              default
@@ -32,7 +32,7 @@ Annotations:            deployment.kubernetes.io/revision: 1
 
 ```
 ```
-student@master:~$ kubectl get deployment hog -o yaml
+student@setX-master:~$ kubectl get deployment hog -o yaml
 
 apiVersion: apps/v1
 kind: Deployment
@@ -56,12 +56,12 @@ metadata:
 
 **3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。**
 ```
-student@master:~$ kubectl get deployment hog -o yaml > hog.yaml
+student@setX-master:~$ kubectl get deployment hog -o yaml > hog.yaml
 ```
 
 **4. status の出力とcreationTimestamp などを除くのが、おそらくはよいでしょう。さらに、次のようにメモリの制限を追加します。**
 ```
-student@master:~$ vim hog.yaml
+student@setX-master:~$ vim hog.yaml
 ```
 ![chap4-1](/uploads/2f096cd5addb67687788f5315bd22667/chap4-1.png)
 
@@ -71,13 +71,13 @@ student@master:~$ vim hog.yaml
 
 **5. 今修正したファイルを利用してDeployment を置き換えます。**
 ```
-student@master:~$ kubectl replace -f hog.yaml
+student@setX-master:~$ kubectl replace -f hog.yaml
 ```
 deployment.apps/hog replaced
 
 **6. 修正内容が反映されていることを確認します。リソースの制限が表示されるはずです。**
 ```
-student@master:~$ kubectl get deployment hog -o yaml
+student@setX-master:~$ kubectl get deployment hog -o yaml
 
 < 省略>
         resources:
@@ -92,14 +92,14 @@ student@master:~$ kubectl get deployment hog -o yaml
 
 **7. hog コンテナのログを表示し、割り当てられたメモリの量を確認します。**
 ```
-student@master:~$ 
+student@setX-master:~$ 
 
 NAME                   READY   STATUS    RESTARTS   AGE
 hog-64cbfcc7cf-lwq66   1/1     Running   0          2m
 
 ```
 ```
-student@master:~$ kubectl logs hog-64cbfcc7cf-lwq66
+student@setX-master:~$ kubectl logs hog-64cbfcc7cf-lwq66
 ```
 I1102 16:16:42.638972 1 main.go:26] Allocating "0" memory, in "4Ki" chunks, with a 1ms sleep between allocations  
 I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory  
@@ -108,21 +108,21 @@ I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory
 
 **9. hog 設定ファイルを修正します。stress がCPU とメモリを消費するように引数を追加します。args: の行のインデント幅をresources: の行のインデント幅と揃えます。**
 ```
-student@master:~$ vim hog.yaml
+student@setX-master:~$ vim hog.yaml
 ```
 
 ![chap4-2](/uploads/fa43746fae2e7a2492b04bba9bf8fd1b/chap4-2.png)
 
-[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-1.yaml)
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/labfiles/hog-1.yaml)
 
 
 **10. Deployment を再生成します。直ちにCPU の消費量が増加し、stress プログラムに割り当てられるメモリが100M ずつ増加していくことが、実行中のtop コマンドによりわかるはずです。コンテナはどちらのノードにもデプロイされる可能性があるので両方のノードを確認します。**
 ```
-student@master:~$ kubectl delete deployment hog
+student@setX-master:~$ kubectl delete deployment hog
 ```
 deployment.apps "hog" deleted  
 ```
-student@master:~$ kubectl create -f hog.yaml
+student@setX-master:~$ kubectl create -f hog.yaml
 ```
 deployment.apps/hog created  
 
@@ -131,14 +131,14 @@ deployment.apps/hog created
 メモリとCPU の使用量が増加していない場合、コンテナ内で問題が発生していた可能性があります。Kubernetes はコンテナが実行中と表示しているにもかかわらず、実際のワークロードが障害を起こしている可能性があります。あるいは、コンテナ自体が障害を起こしているかもしれません。例えば、パラメータの指定が抜けている場合、コンテナがパニックし、次のような内容を出力する可能性があります。  
 
 ```
-student@master:~$ kubectl get pod
+student@setX-master:~$ kubectl get pod
 
 NAME                   READY   STATUS    RESTARTS   AGE
 hog-1985182137-5bz2w   0/1     Error     1          5s
 
 ```
 ```
-student@master:~$ kubectl logs hog-1985182137-5bz2w
+student@setX-master:~$ kubectl logs hog-1985182137-5bz2w
 ```
 panic: cannot parse '150mi': unable to parse quantity's suffix  
 goroutine 1 [running]:  
@@ -153,14 +153,14 @@ main.main()
 次は、誤ったパラメータの例です。コンテナは起動していますが、メモリを割り当てていません。本来は、YAML ファイルで設定したリソース割り当てが表示されるはずです。  
 
 ```
-student@master:~$ kubectl get po
+student@setX-master:~$ kubectl get po
 
 NAME                   READY   STATUS    RESTARTS   AGE
 hog-1603763060-x3vnn   1/1     Running   0          8s  
 
 ```
 ```
-student@master:~$ kubectl logs hog-1603763060-x3vnn
+student@setX-master:~$ kubectl logs hog-1603763060-x3vnn
 ```
 I0927 21:09:23.514921 1 main.go:26] Allocating "0" memory, in "4ki" chunks, with a 1ms sleep between allocations  
 I0927 21:09:23.514984 1 main.go:39] Spawning a thread to consume CPU  
