@@ -65,7 +65,7 @@ student@setX-master:~$ vim hog.yaml
 ```
 ![chap4-1](/uploads/2f096cd5addb67687788f5315bd22667/chap4-1.png)
 
-[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration/-/blob/master/Chapter4/labfiles/hog-0.yaml)
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter4/labfiles/hog-0.yaml)
 
 
 
