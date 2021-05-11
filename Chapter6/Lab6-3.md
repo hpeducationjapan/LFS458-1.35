@@ -229,7 +229,7 @@ student@setX-master:~$ vim cronjob.yaml
 ![chap6-5](/uploads/c0540dab5b37c39d377e1b8581052790/chap6-5.png)
 
 [cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter6/labfiles/cron-job-0.yaml)
-job名がdate-、実行間隔が1分になっています
+　※注意※このサンプルはjob名がdate-XX、実行間隔が1分になっています
 
 
 **3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2分程かかります。**
