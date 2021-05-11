@@ -109,7 +109,7 @@ student@setX-master:.$ python3 -m json.tool v1/serverresources.json | grep kind
 
 **10. 他のファイルを見ると、9 個表示されます。**
 ```
-student@setX-master:$ 
+student@setX-master:$ python3 -m json.tool apps/v1/serverresources.json | grep kind
 
     "kind": "APIResourceList",
             "kind": "ControllerRevision",
