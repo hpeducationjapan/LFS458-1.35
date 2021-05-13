@@ -254,6 +254,7 @@ data:
   Corefile: |
     .:53 {
         rewrite name regex (.*)\.test\.io {1}.default.svc.cluster.local #<-- この行を追加
+        errors
         health {
            lameduck 5s
         }
