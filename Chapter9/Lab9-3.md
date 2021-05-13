@@ -28,8 +28,8 @@ student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
 root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
 ```
-Geographic area: 6 と  
-Time zone: 79　の入力が必要かもしれません。  
+Geographic area: 6 (Asia)と  
+Time zone: 79　(Tokyo)の入力が必要です。  
 
 **(b) dig コマンドをオプション無しで利用します。ルートネームサーバと、応答したDNS サーバのIP アドレスなどの情
 報が確認できるはずです。**
