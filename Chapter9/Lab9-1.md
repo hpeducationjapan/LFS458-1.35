@@ -73,9 +73,9 @@ Events:
 
 ```
 
-**7. セカンダリノードにLabel を付与します。値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
+**7. セカンダリノードにLabel を付与します。ノード名に注意してください。Labelの値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
 ```
-student@setX-master:~$ kubectl label node worker system=secondOne
+student@setX-master:~$ kubectl label node setX-worker system=secondOne
 ```
 node/worker labeled  
 ```
