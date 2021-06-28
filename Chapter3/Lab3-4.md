@@ -189,7 +189,7 @@ student@setX-master:~$ kubectl scale deployment nginx --replicas=3
 deployment.apps/nginx scaled
 ```
 ```
-student@setX-master:~$ 
+student@setX-master:~$ kubectl get deployment nginx
 
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
 nginx   3/3     3            3           12m
