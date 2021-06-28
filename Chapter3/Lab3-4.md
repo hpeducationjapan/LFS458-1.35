@@ -205,7 +205,7 @@ nginx   192.168.0.3:80,192.168.1.5:80,192.168.1.6:80   7m40s
 
 **23. nginx Deployment の内の一番古いPod を探し当てて、削除します。長い名前にはTab キーを活用しましょう。AGE フィールドを確認し、一番長く起動しているPod を見つけましょう。Pod を削除するとき、tcpdump を実行中のもう1 つのターミナルで何らかの動きがあるはずです。192.168.0 のアドレスを持つPod はおそらくマスタにあり、192.168.1 のアドレスを持つPod はワーカノードにあるでしょう。**
 ```
-student@setX-master:~$ 
+student@setX-master:~$  kubectl get pod -o wide
 
 NAME                     READY   STATUS    RESTARTS   AGE   IP                
 nginx-1423793266-7f1qw   1/1     Running   0          14m   192.168.1.5
