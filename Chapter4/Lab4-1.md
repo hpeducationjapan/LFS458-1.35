@@ -384,9 +384,9 @@ student@setX-worker:~$ sudo apt-mark hold kubeadm
 ```
  kubeadm set on hold.  
 
-**21. マスターノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
+**21. マスターノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。エラーが出た場合、--force オプションをつけてみて下さい。**
 ```
-student@setX-master:~$ kubectl drain worker --ignore-daemonsets
+student@setX-master:~$ kubectl drain worker --ignore-daemonsets (--force)
 ```
  node/worker cordoned  
  WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-nwm8w, kube-system/kube-proxy-66sh2  
