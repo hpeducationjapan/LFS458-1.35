@@ -299,6 +299,7 @@ NAME                COMPLETIONS   DURATION   AGE
 sleepy-1539723240   0/1           61s        61s
 
 ```
+COMPLETIONS は 0/1 です。  
 ```
 student@setX-master:~$ kubectl get cronjobs.batch
 
@@ -306,6 +307,7 @@ NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     1        72s             94s
 
 ```
+ACTIVEが1のままであることに注目して下さい。  
 ```
 student@setX-master:~$ kubectl get jobs
 
@@ -328,6 +330,7 @@ NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     2        31s             2m53s  
 
 ```
+ACTIVEが2である事に注目して下さい。  
 
 **7. 最後にCronJob を削除します。**
 ```
