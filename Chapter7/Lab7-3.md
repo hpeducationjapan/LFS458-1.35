@@ -154,7 +154,7 @@ status:
 
 ```
 
-**13. アップデートポリシーをRollingUpdate に設定して、新しいDaemonSet を作成しましょう。まずは新しい設定ファイルを生成します。非推奨の警告を受けるはずです。**
+**13. アップデートポリシーをRollingUpdate に設定して、新しいDaemonSet を作成しましょう。まずは新しい設定ファイルを生成します。**
 ```
 student@setX-master:~$ kubectl get ds ds-one -o yaml > ds2.yaml
 ```
