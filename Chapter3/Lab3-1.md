@@ -32,9 +32,9 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2 --user=LFtraining --password=Penguin2014
-$ tar -xvf LFS458-JP_V1.18.1_SOLUTIONS.tar.bz2
-
+$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.21.1-u1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
+$ tar -xvf LFS458-JP_V1.21.1-u1_SOLUTIONS.tar.bz2
+ 
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
 
@@ -45,42 +45,46 @@ Ubuntu 18 bionic が一般的な環境となってきましたが、この資料
 <br>
 <br>
 
-**Kubernetes をインストール**
+## Kubernetes をインストール
 
-ノードにログインします。講師と対面で受講している場合は、ノードのIP アドレスを講師から受け取ってください。アクセスするには、.pemあるいは.ppkのキーが必要になります。どちらが必要であるかは、ターミナルでssh を利用しているのかPuTTYを利用しているのかによります。キーは講師が提供します。  
+コントロールプレーンノードにログインします。講師と対面で受講している場合は、ノードの IP アドレスを講師から受け取ってく
+ださい。アクセスするには、.pemあるいは.ppkのキーが必要になります。どちらが必要であるかは、ターミナルで ssh を利用し
+ているのか PuTTY を利用しているのかによります。キーは講師が提供します。  
 
 **1. 1 つ目のノードでターミナルセッションを開きます。**
 
 例えば、1 つ目のGCP ノードにPuTTY あるいはSSH セッションを通して接続します。例ではユーザ名student を利用していますが、違うユーザ名かもしれません。また、例の中のIP アドレスとあなたが利用するIP アドレスも違うでしょう。  
 ```
 [student@laptop ~]$ ssh -i LFS458.pem student@35.226.100.87
-```
+
 The authenticity of host '54.214.214.156 (35.226.100.87)' can't be established.  
 ECDSA key fingerprint is SHA256:IPvznbkx93/Wc+ACwXrCcDDgvBwmvEXC9vmYhk2Wo1E.  
 ECDSA key fingerprint is MD5:d8:c9:4b:b0:b0:82:d3:95:08:08:4a:74:1b:f6:e1:9f.  
 Are you sure you want to continue connecting (yes/no)?yes  
 Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.  
-< 省略>  
+< 省略>
+```
+**2. wget コマンドを使って、講座用のアーカイブをノードにダウンロードし、展開します。
 
-**2. root になってシステムのアップデートとアップグレードを行います。**
+**3. root になってシステムのアップデートとアップグレードを行います。**
 
 いくつか入力が必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
 student@setX-master:~$ sudo -i
 root@setX-master:~# apt-get update && apt-get upgrade -y
-```
+
 < 省略>  
 You can choose this option to avoid being prompted; instead,  
 all necessary restarts will be done for you automatically  
-so you can avoid being asked questions on each library upgrade.  
-
+so you can avoid being asked questions on each library upgrade. 
+```
 ```
 Restart services during package upgrades without asking? [yes/no] yes
-```
+
 < 省略>  
 A new version (/tmp/fileEbke6q) of configuration file /etc/ssh/sshd_config is  
 available, but the version installed currently has been locally modified.  
-<br>  
+  
 1. install the package maintainer's version  
 2. keep the local version currently installed  
 3. show the differences between the versions  
@@ -88,14 +92,16 @@ available, but the version installed currently has been locally modified.
 5. show a 3-way difference between available versions  
 6. do a 3-way merge between available versions  
 7. start a new shell to examine the situation  
+```
 
-**3. nano、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習ではvim を使います。**
+**4. nano、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習ではvim を使います。**
 ```
 root@setX-master:~# apt-get install -y vim
-```
-< 省略>  
 
-**4. Docker をインストールします。**
+< 省略>
+```
+
+**5. Dockerまたはcri-oをインストールします。**
 
 コンテナ環境の主な選択肢はDocker とcri-o です。cri-o は、Ubuntu 上でkubeadm を用いてクラスタを構築する際のデフォルトになっていないため、この講座ではDocker を推奨します。cri-o エンジンはRed Hat 製品のデフォルトで、他でも採用され始めています。本番環境ではまだ広く利用されていませんが、利用してみたい方のためにここで紹介しています。Docker のインストールは1 コマンドで済みます。現時点では、crio のインストールと設定には多数の手順が必要です。さらなる課題に挑戦したければ、cri-o を使いましょう。そうでなければ、Docker をインストールしてください。Docker とcri-o のどちらか1 つをインストールしてください。もし両方がインストールされていると、kubeadm の初期化プロセスはDocker を利用します。また、cri-o を選択した場合は、このテキストと異なる出力となる場合があることに注意しましょう。  
 
@@ -109,7 +115,7 @@ root@setX-master:~# apt-get install -y docker.io
 < 省略>  
 テキストを参照して下さい。  
 
-**5. Kubernetes 用に新しいリポジトリを追加します。**
+**6. Kubernetes 用に新しいリポジトリを追加します。**
 
 tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 18.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。これはタブまたはスペースで4 つに区切られた1 行であることに注意しましょう。  
 ```
@@ -121,35 +127,39 @@ deb http://apt.kubernetes.io/ kubernetes-xenial main
 **6. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
 root@setX-master:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
-```
-OK  
+
+OK
+```  
 
 **7. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
 root@setX-master:~# apt-get update
+
+< 省略>
 ```
-< 省略>  
 
 **8. ソフトウェアをインストールします。**
 
-頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、ソフトウェアをインストールしたバージョンで固定しましょう。
+頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。
 
 ```
 root@setX-master:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
 
+< 省略>
 ```
-< 省略>  
 ```
 root@setX-master:~# apt-mark hold kubelet kubeadm kubectl  
-```
+
 kubelet set on hold.  
 kubeadm set on hold.  
-kubectl set on hold.  
+kubectl set on hold.
+```
 
 **9. Container Networking Interface (CNI) としてCalicoをインストールします**
 
 どのPod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では1 つのクラスタにつき、Pod ネットワークは1 つしか作成できません。今現在CNI-Genie プロジェクトがこの改善に取り組んでいます。   
-コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。    
+コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。  
+    
 本トレーニングで後ほど必要になるNetwork Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトではCNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待するIPv4 アドレス範囲を設定ファイル内から探します。  
 
 
