@@ -371,7 +371,7 @@ kubeadm-config -o yaml'
 [upgrade] Now you should go ahead and upgrade the kubelet package using your package manager.
 ```
   
-**23. ソフトウェアの固定を解除し、Master ノードと同じバージョンに更新します。**
+**23. ソフトウェアの固定を解除し、コントロールプレーンノードと同じバージョンに更新します。**
 ```
 student@setX-worker:~$ sudo apt-mark unhold kubelet kubectl
 
@@ -410,7 +410,7 @@ student@setX-worker:~$ sudo systemctl daemon-reload
 student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 
-**26. マスターノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
+**26. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
 ```
 student@setX-master:~$ kubectl get node
 
