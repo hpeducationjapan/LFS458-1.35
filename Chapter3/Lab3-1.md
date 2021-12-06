@@ -278,7 +278,7 @@ student@setX-master:~$ less .kube/config
 
 apiVersion: v1  
 clusters:  
-\- cluster:  
+- cluster:  
 < 省略>
 ```
 
