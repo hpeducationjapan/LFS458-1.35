@@ -225,7 +225,8 @@ root@setX-master:~# vim kubeadm-config.yaml        #<-- Docker を利用して�
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
 
 
-**CRI-Oを利用する場合**
+**CRI-Oを利用する場合**  
+
 テキストを参照して下さい。  
 
 **15. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
