@@ -79,7 +79,7 @@ student@setX-master:~$ diff first.yaml second.yaml
 ```
 student@setX-master:~$ kubectl create deployment two --image=nginx --dry-run=client -o yaml
 ```
-![chap3-4](/uploads/48aba639bbd2016d6df25ae35906469a/chap3-4.png)
+![chap3-4](/uploads/4731a47e199b5ee82164ea81454f40d7/chap3-4.png)
 
 ```
 student@setX-master:~$ kubectl get deployment
