@@ -15,21 +15,22 @@ Examples:
 
   $ kubectl proxy --api-prefix=/
 < 省略>
-
 ```
 
 **2. API のプレフィックスを設定して、バックグラウンドでプロキシを起動します。Enter を押さないと、プロンプトが表示されない可能性があります。以下の例では、プロセスID である225000 をメモしておきます。プロセスを終了させるために使います。**
 ```
 student@setX-master:~$ kubectl proxy --api-prefix=/ &
-```
+
 [1] 22500  
-Starting to serve on 127.0.0.1:8001  
+Starting to serve on 127.0.0.1:8001 
+```
 
 **3. プロキシコマンド実行時に表示されたIP アドレスとポート番号を指定して、curl コマンドを実行します。出力内容はプロキシを通さない場合と同じになるはずです。ただし、見た目は多少異なっているかもしれません。**
 ```
 student@setX-master:~$ curl http://127.0.0.1:8001/api/
+
+< 省略>
 ```
-< 省略>  
 
 **4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
 ```
@@ -42,7 +43,6 @@ student@setX-master:~$ curl http://127.0.0.1:8001/api/v1/namespaces
     "selfLink": "/api/v1/namespaces",
     "resourceVersion": "86902"
 < 省略>
-
 ```
 
 **5. これ以上必要ないのでプロキシサービスを停止してください。前のステップで使用したプロセスID を使用します。あなたのプロ
@@ -52,3 +52,5 @@ student@setX-master:~$ kill 22500
 ```
 
 以上  
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter6/Lab6-3.md)
