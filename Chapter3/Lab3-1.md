@@ -173,9 +173,9 @@ root@setX-master:~# wget https://docs.projectcalico.org/manifests/calico.yaml
 ```
 root@setX-master:~# less calico.yaml
 ```
-![chap3-1](/uploads/f3fc3ebf2b62dc4da5c8e1e95023d46e/chap3-1.png)
+![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
 
-[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/labfiles/calico.yaml)
+[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/calico.yaml)
 
 **11. マスタサーバのプライマリインターフェイスのIP アドレスを探します。**
 
