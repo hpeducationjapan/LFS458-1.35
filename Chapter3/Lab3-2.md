@@ -1,7 +1,7 @@
 # 課題3.2: クラスタの拡張
 
 ターミナルをもう1 つ開き、2 つ目のノードに接続します。Docker とKubernetes のソフトウェアをインストールします。  
-これらの多くはマスタノードで行った手順です。  
+これらの多くはコントロールプレーンノードで行った手順です。  
 本書では、各ノード用のコマンドを正しく実行できるように、ここで追加するノードにはsetX-worker をプロンプトとして使用します。  
 注意：プロンプトは、ユーザとコマンドを実行するシステムの両者を示します。  
 
@@ -20,10 +20,10 @@ root@setX-worker:~# apt-get update && apt-get upgrade -y
 ```
 root@setX-worker:~# apt-get install -y docker.io
 ```
-**(b) マスタにcri-o を選択した場合:**
-
-<省略>  
-続いてKubeadmをインストールします。  
+**(b) マスタにcri-o を選択した場合:**  
+テキストを参照して下さい。  
+  
+**(c) 続いてKubeadmをインストールします。**  
 
 ```
 root@setX-worker:~# apt-get install -y vim
@@ -33,34 +33,42 @@ deb http://apt.kubernetes.io/ kubernetes-xenial main
 
 root@setX-worker:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 root@setX-worker:~# apt-get update
-root@setX-worker:~# apt-get install -y kubeadm=1.18.1-00 kubelet=1.18.1-00 kubectl=1.18.1-00
+root@setX-worker:~# apt-get install -y kubeadm=1.20.1-00 kubelet=1.20.1-00 kubectl=1.20.1-00
 root@setX-worker:~# apt-mark hold kubeadm kubelet kubectl
 ```
 
-**2. master サーバのIP アドレスを見つけます。**
+**2. コントロールプレーンサーバのIP アドレスを見つけます。**
 
-インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。  
+インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。 
+```
+student@setX-master:~$ hostname -i
+
+10.128.0.3
+``` 
 ```
 student@setX-master:~$ ip addr show ens4 | grep inet
-```
-inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
-inet6 fe80::4001:aff:fe8e:2/64 scope link  
 
-**3. 現時点では、join コマンドをマスタノードからコピー＆ペーストしましょう。**
+  inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
+  inet6 fe80::4001:aff:fe8e:2/64 scope link  
+```
+
+**3. この時点で、join コマンドをコントロールプレーンノードからコピー＆ペーストしましょう。**
 
 このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。  
 
 ```
 studentsetX-r:~$ sudo kubeadm token list
-```
+
 TOKEN TTL EXPIRES USAGES...  
 27eee4.6e66ff60318da929 23h 2017-11-03T13:27:33Z authe....  
+```
 
-**4. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。**
+**4. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。。cri-o を利用している場合、Docker が見つからない警告が表示されるかもしれません。**
 ```
 studentsetX-r:~$ sudo kubeadm token create
-```
+
 27eee4.6e66ff60318da929
+```
 
 **5. ノードを安全にクラスタに追加することを保証するために、マスタノードでDiscovery Token CA Cert Hash を作成し、利用しましょう。これはマスタノード、あるいはCA ファイルのコピーがある場所で実行します。長い出力内容を表示するはずです。**
 ```
@@ -68,18 +76,19 @@ studentsetX-r:~$ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl r
 ```
 6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0  
 
-**6. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8smaster という名前を割り当てます。**
+**6. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8scp という名前を割り当てます。**
 ```
 root@setX-worker:~# vim /etc/hosts
-```
-10.128.0.3 k8smaster &emsp;&emsp;#<-- この行を追加  
-127.0.0.1 localhost  
-....  
 
-**7. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。マスタサーバのプライベートなIP アドレスと6443 番ポートを利用します。マスタノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
+10.128.0.3 k8scp        #<-- この行を追加  
+127.0.0.1 localhost
+...
 ```
-root@setX-worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8smaster:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
+
+**7. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。コントロールプレーンサーバのプライベートなIP アドレスと6443 番ポートを利用します。コントロールプレーンノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
 ```
+root@setX-worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8scp:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
+
 [preflight] Running pre-flight checks  
 [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the Docker cgroup driver. The recommended driver is "systemd". Please follow the guide at https://kubernetes.io/docs/setup/cri/  
 [preflight] Reading configuration from the cluster...  
@@ -93,18 +102,23 @@ This node has joined the cluster:
 * Certificate signing request was sent to apiserver and a response was received.  
 * The Kubelet was informed of the new secure connection details.  
 Run 'kubectl get nodes' on the control-plane to see this node join the cluster.  
+```
 
 **8. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
 ```
 root@setX-worker:~# exit
 student@setX-worker:~$ kubectl get nodes
-```
+
 The connection to the server localhost:8080 was refused  
-\- did you specify the right host or port?  
+- did you specify the right host or port?
+```
+  
 ```
 student@setX-worker:~$ ls -l .kube  
-```
+
 ls: cannot access '.kube': No such file or directory  
+```
+
 
 
 以上
