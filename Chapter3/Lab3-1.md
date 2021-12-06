@@ -337,3 +337,5 @@ kind: InitConfiguration
 ```
 
 以上
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/Lab3-2.md)
