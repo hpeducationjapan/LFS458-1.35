@@ -124,21 +124,21 @@ root@setX-master:~# vim /etc/apt/sources.list.d/kubernetes.list
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 
-**6. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
+**7. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
 root@setX-master:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 
 OK
 ```  
 
-**7. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
+**8. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
 root@setX-master:~# apt-get update
 
 < 省略>
 ```
 
-**8. ソフトウェアをインストールします。**
+**9. ソフトウェアをインストールします。**
 
 頻繁にリリースされているので、コマンドラインでイコールサイン(=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。
 
@@ -155,7 +155,7 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**9. Container Networking Interface (CNI) としてCalicoをインストールします**
+**10. Container Networking Interface (CNI) としてCalicoをインストールします**
 
 どのPod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では1 つのクラスタにつき、Pod ネットワークは1 つしか作成できません。今現在CNI-Genie プロジェクトがこの改善に取り組んでいます。   
 コンテナ間・Pod 間・Pod とService 間・外部ネットワークとService 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。  
@@ -167,7 +167,7 @@ kubectl set on hold.
 root@setX-master:~# wget https://docs.projectcalico.org/manifests/calico.yaml
 
 ```
-**10. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
+**11. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
 
 ファイル内には多くの設定があります。少し時間を取り、ファイル全体を確認しましょう。CALICO_IPV4POOL_CIDR は、その値がいかなるものでも、次のステップで実行するkubeadm init に与える値と一致しなければいけません。  
 ```
@@ -177,12 +177,18 @@ root@setX-master:~# less calico.yaml
 
 [calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/calico.yaml)
 
-**11. マスタサーバのプライマリインターフェイスのIP アドレスを探します。**
+**12. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
-次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。  
+。次の例では、ens4 インターフェイスで、IP ア
+ドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。IP アドレスを探す方法は 2 つあります。    
+```
+root@setX-master:~# hostname -i
+
+10.128.0.3
+```
 ```
 root@setX-master:~# ip addr show
-```
+
 ....  
 2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc mq state UP group default qlen 1000  
 link/ether 42:01:0a:80:00:18 brd ff:ff:ff:ff:ff:ff  
@@ -191,29 +197,42 @@ valid_lft forever preferred_lft forever
 inet6 fe80::4001:aff:fe80:18/64 scope link  
 valid_lft forever preferred_lft forever  
 ....  
+```
 
-**12. マスタサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8smaster という名前を割り当てます。**
+**13. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8smaster という名前を割り当てます。**
 ```
 root@setX-master:~# vim /etc/hosts
 
-10.128.0.3 k8smaster #<-- この行を追加
+10.128.0.3 k8scp       #<-- この行を追加
 127.0.0.1 localhost
 ....
 ```
-**13. クラスタ用の設定ファイルを作成しましょう。***
+**14. クラスタ用の設定ファイルを作成しましょう。***
 
-多くのオプションが含まれていますが、設定するのはコントロールプレーンのエンドポイント、デプロイするソフトウェアのバージョン、podSubnet の値のみです。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなくノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。  
+多くのオプションが含まれていますが、Docker と cri-o で異なります。Docker を利
+用している場合は、設定するのはコントロールプレーンのエンドポイント、デプロイするソフトウェアのバージョン、podSubnet の
+値のみです。cri-o を利用している場合は他にも多くの変数を設定する必要があります。講座のアーカイブに含まれているファイ
+ルを利用して下さい。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなくノードのエイ
+リアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続け
+ます。  
+
+**Dockerを利用する場合**
 ```
-root@setX-master:~# vim kubeadm-config.yaml
+root@setX-master:~# vim kubeadm-config.yaml        #<-- Docker を利用している場合のみ
 ```
-![chap3-2](/uploads/19d0c4b4eae4cea00074a86194d10e65/chap3-2.png)
+![chap3-2](/uploads/5a6e39b962f4e185a01d72596b3360f7/chap3-2.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
 
-**14. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
+
+**CRI-Oを利用する場合**
+テキストを参照して下さい。  
+
+**15. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
 
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
 注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。  
+注意: cri-o を利用している場合は設定ファイルを変更して下さい。  
 ```
 root@setX-master:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
 ```
@@ -245,36 +264,39 @@ kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \
 --discovery-token-ca-cert-hash sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd  
 
 
-**15. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
+**16. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
 root@setX-master:~# exit
 logout
 student@setX-master:~$ mkdir -p $HOME/.kube
 student@setX-master:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 student@setX-master:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
-student@setX-master:~$ less .kube/config
 ```
+```
+student@setX-master:~$ less .kube/config
+
 apiVersion: v1  
 clusters:  
 \- cluster:  
-< 省略>  
+< 省略>
+```
 
-**16. クラスタにネットワークプラグインの設定を適用します。**
+**17. クラスタにネットワークプラグインの設定を適用します。**
 
 最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
 
 ```
 student@setX-master:~$ sudo cp /root/calico.yaml .
 student@setX-master:~$ kubectl apply -f calico.yaml
-```
+
 configmap/calico-config created  
 customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created  
 customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created  
 customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created  
-< 省略>  
+< 省略> 
+```
 
-
-**17. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
+**18. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
 
 まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
 ```
@@ -286,7 +308,7 @@ student@setX-master:~$ source <(kubectl completion bash)
 student@setX-master:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
-**18. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
+**19. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
 
 サブコマンドの最初の3 文字を入力してからTab キーを押します。自動補完はdefault namespace を想定します。別のnamespace で自動補完を使用するためには、最初にnamespace を入力しましょう。Tab を何度も押すと、可能な値のリストが表示されます。必要な名前が使用できるまで入力を続けます。まず現在のノードを確認し(あなたのノード名はlfs458-で始まっていないかもしれません)、次にkube-system 内のPod を確認しましょう。  
 もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found  
@@ -296,20 +318,21 @@ student@setX-master:~$ kubectl des<Tab> n<Tab><Tab> lfs458-<Tab>
 student@setX-master:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
-**19. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
+**20. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
 student@setX-master:~$ sudo kubeadm config print init-defaults
+
+apiVersion: kubeadm.k8s.io/v1beta2
+bootstrapTokens:
+- groups:
+  - system:bootstrappers:kubeadm:default-node-token
+  token: abcdef.0123456789abcdef
+  ttl: 24h0m0s
+  usages:
+  - signing
+  - authentication
+kind: InitConfiguration
+ < 省略>
 ```
-apiVersion: kubeadm.k8s.io/v1beta2  
-bootstrapTokens:  
-\- groups:  
-\- system:bootstrappers:kubeadm:default-node-token  
-token: abcdef.0123456789abcdef  
-ttl: 24h0m0s  
-usages:  
-\- signing  
-\- authentication  
-kind: InitConfiguration  
-< 省略>  
 
 以上
