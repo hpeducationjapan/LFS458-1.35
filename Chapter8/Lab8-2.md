@@ -2,11 +2,12 @@
 
 まずNFS サーバをデプロイします。NFS サーバの検証後、Pod がClaim(要求) するNFS のPersistent Volume を作成します。  
 
-**1. マスタノードにNFS サーバをインストールしましょう。**
+**1. コントロールプレーンノードにNFS サーバをインストールしましょう。**
 ```
 student@setX-master:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
+
+< 省略>
 ```
-< 省略>  
 
 **2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
 ```
@@ -22,7 +23,6 @@ student@setX-master:~$ sudo vim /etc/exports
 以下を追加
 
 /opt/sfw/ *(rw,sync,no_root_squash,subtree_check)
-
 ```  
 
 **4. /etc/exportsの設定の変更を反映します。**
@@ -35,43 +35,48 @@ student@setX-master:~$ sudo exportfs -ra
 **ワーカーノードで実施**
 ```
 student@setX-worker:~$ sudo apt-get -y install nfs-common
+
+< 省略>
 ```
-< 省略>  
 ```
-student@setX-worker:~$ showmount -e k8smaster
-```
+student@setX-worker:~$ showmount -e k8scp
+
 Export list for k8smaster:  
-/opt/sfw *  
+/opt/sfw *
+```
 ```
 student@setX-worker:~$ sudo mount k8smaster:/opt/sfw /mnt
 student@setX-worker:~$ ls -l /mnt
-```
-total 4  
--rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt  
 
-**6. マスタノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
+total 4  
+-rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt 
+``` 
+
+**6. コントロールプレーンノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
 
 **マスターノードで実施**
 
 ```
 student@setX-master:~$ vim PVol.yaml
 ```
-![chap8-6](/uploads/fe12a9bc26d6e82c76a40daba5bf4af2/chap8-6.png)
+![chap8-6](/uploads/fed67cdb4e8d34420f43bd6887521f2e/chap8-6.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter8/labfiles/PVol-0.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter8/labfiles/PVol-0.yaml)
 
 
 **7. PersistentVolume を作成し、作成できたことを確認しましょう。**
 ```
 student@setX-master:~$ kubectl create -f PVol.yaml
+
+persistentvolume/pvvol-1 created
 ```
-persistentvolume/pvvol-1 created  
 ```
 student@setX-master:~$ kubectl get pv
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
 pvvol-1   1Gi        RWX            Retain           Available                                   4s
-
 ```
 
 以上  
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter8/Lab8-3.md)
