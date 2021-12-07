@@ -21,9 +21,10 @@ kind はDeployment とし、nginx というLabel を付けましょう。レプ�
 ```
 student@setX-master:~$ vim nginx-one.yaml
 ```
-![chap9-1](/uploads/c146d587802471c31a90b0bf029a3a95/chap9-1.png)
+![chap9-4](/uploads/2cc1cde8f5ee709e95dd1813f0bf8da2/chap9-4.png)
 
 [nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter9/labfiles/nginx-one-0.yaml)
+
  
 **2. クラスタ内のノードのLabel を一覧表示してみましょう。**
 ```
