@@ -7,24 +7,25 @@ Accounting namespace に作成しました。Ubuntu を使ってテスト用の�
 student@setX-master:~$ vim nettool.yaml
 ```
 
-![chap9-3](/uploads/1193e8e39d44c1908f58f0f0b723955d/chap9-3.png)
+![chap9-3](/uploads/d79556d2d1cff8896d2e64e59a0fdc0f/chap9-3.png)
 
-[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.19/-/blob/master/Chapter9/labfiles/nettool.yaml)
+[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter9/labfiles/nettool.yaml)
 
 
 **2. Pod を作成し、コンテナにログインします。**
 ```
 student@setX-master:~$ kubectl create -f nettool.yaml
 
+pod/ubuntu created
+```
+```
 student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
-
 ```
 
 **コンテナ内**
 
 **(a) DNS およびネットワークを調査するために、いくつかのツールを追加します。インストールにあたって、地理的なエ
-リアとタイムゾーンの情報が尋ねられます。Austin にいる人であれば、はじめに2. America、そしてCentral Time
-となるChicago を回答します。**
+リアとタイムゾーンの情報が尋ねられます。日本の場合は、はじめにGeographic area: 6 (Asia)、そしてTime zone: 79　(Tokyo) を入力します。**
 ```
 root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
 ```
@@ -48,7 +49,6 @@ root@ubuntu:/# dig
 ;; SERVER: 10.96.0.10#53(10.96.0.10)
 ;; WHEN: Mon Dec 14 16:23:01 JST 2020
 ;; MSG SIZE  rcvd: 431
-
 ```
 
 **(c) また、/etc/resolv.confも見てみましょう。ネームサーバや、完全修飾ドメイン名(FQDN) でない場合に検索するデフ
@@ -60,7 +60,6 @@ nameserver 10.96.0.10
 search default.svc.cluster.local svc.cluster.local cluster.local
 c.endless-station-188822.internal google.internal
 options ndots:5
-
 ```
 
 **(d) dig コマンドを使って、DNS サーバに関するより多くの情報を見てみましょう。-x オプションを使って、既知のIP か
@@ -79,7 +78,6 @@ root@ubuntu:/# dig @10.96.0.10 -x 10.96.0.10
 ;; SERVER: 10.96.0.10#53(10.96.0.10)
 ;; WHEN: Thu Aug 27 23:39:14 CDT 2020
 ;; MSG SIZE rcvd: 139
-
 ```
 
 **(e) 作成したservice-lab Service の名前と、このService が作成されたnamespace を思い出しましょう。これらの
@@ -99,15 +97,15 @@ root@ubuntu:/# curl service-lab.accounting.svc.cluster.local.
         font-family: Tahoma, Verdana, Arial, sans-serif;
     }
 ...
-
 ```
 
 **(f) Service の名前を使って、デフォルトページを見てみましょう。nettool がdefault namespace にあるため、失敗す
 るはずです。**
 ```
 root@ubuntu:/# curl service-lab
+
+curl: (6) Could not resolve host: service-lab
 ```
-curl: (6) Could not resolve host: service-lab  
 
 **(g) accounting namespace を名前に追加して、再度挑戦してみましょう。異なるnamespace であっても、通信が到
 達することができます。**
@@ -119,8 +117,8 @@ root@ubuntu:/# curl service-lab.accounting
 <head>
 <title>Welcome to nginx!</title>
 < 省略>
-
 ```
+  
 **(h) コンテナから抜けて、kube-system namespace 内で可動するService を確認します。出力内容から、kube-dns
 Service がDNS ServerIP を持ち、またDNS が利用するポートを公開してることがわかります。**
 ```
@@ -133,7 +131,6 @@ student@setX-master:~$ kubectl -n kube-system get svc
 
 NAME       TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
 kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   42h
-
 ```
 
 **3. Service を詳しく調査します。中でも、Service が通信するPod を定義するために利用されている、Selector に注目しましょう。**
@@ -151,7 +148,6 @@ student@setX-master:~$ kubectl -n kube-system get svc kube-dns -o yaml
   sessionAffinity: None
   type: ClusterIP
 ...
-
 ```
 
 **4. 全てのnamespace の中から、同じラベルを持つPod を探します。coredns を含むKubernetes システムに必要なPod 全てが、このラベルを持っていることがわかります。**
@@ -166,7 +162,6 @@ kube-system   coredns-f9fd979d6-4dxpl                    1/1     Running   0    
 kube-system   coredns-f9fd979d6-nxfrz                    1/1     Running   0          41h
 kube-system   kube-proxy-f4vxx                           1/1     Running   0          41h
 kube-system   kube-proxy-pdxwd                           1/1     Running   0          41h
-
 ```
 
 **5. coredns Pod のうち一つを選んで詳細を見てみましょう。Pod のspec に目を通してみると、利用されているイメージなどの全ての設定情報が確認できます。ConfigMap に由来する設定が見つかるはずです。**
@@ -194,7 +189,6 @@ spec:
       name: coredns
     name: config-volume
 ...
-
 ```
 
 **6. kube-system namespace にあるConfigMap を確認します。**
@@ -207,9 +201,8 @@ coredns                              1      43h
 extension-apiserver-authentication   6      43h
 kube-proxy                           2      43h
 kubeadm-config                       2      43h
-kubelet-config-1.18                  1      43h
-kubelet-config-1.19                  1      41h
-
+kubelet-config-1.20                  1      43h
+kubelet-config-1.21                  1      41h
 ```
 
 **7. coredns ConfigMap の詳細を見てみましょう。cluster.local ドメインが表示されることに注意してください。**
@@ -241,7 +234,6 @@ data:
     }
 kind: ConfigMap
 ...
-
 ```
 
 **8. 多くのオプションやゾーンファイルを設定することが可能ですが、まずは簡単な設定変更を行いましょう。test.ioがcluster.local にリダイレクトされるように、rewrite の定義を追加してください。各行の詳細は、coredns.ioにて確認す
@@ -273,7 +265,6 @@ data:
         reload
         loadbalance
   }      
-
 ```
 **9. coredns Pod を削除して、更新されたConfigMap を再読込みさせます。**
 ```
@@ -281,27 +272,25 @@ student@setX-master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-s4j98
 
 pod "coredns-f9fd979d6-s4j98" deleted
 pod "coredns-f9fd979d6-xlpzf" deleted
-
 ```
 
 **10. 新しいWeb サーバと、アドレスの動作を検証するためのClusterIP Service を作成します。逆引きができるよう、新しいServiceのIP を記録してください。**
 ```
 student@setX-master:~$ kubectl create deployment nginx --image=nginx
-```
-deployment.apps/nginx created  
 
+deployment.apps/nginx created
+```
 ```
 student@setX-master:~$ kubectl expose deployment nginx --type=ClusterIP --port=80
-```
-service/nginx expose  
 
+service/nginx expose
+```
 ```
 student@setX-master:~$ kubectl get svc
 
 NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
 kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   3d15h
 nginx        ClusterIP   10.104.248.141 <none>        80/TCP    7s
-
 ```
 
 **11. ubuntu コンテナにログインし、IP 名前解決をした後、URL の書き換え動作をテストします。**
@@ -322,7 +311,6 @@ root@ubuntu:/# dig -x 10.104.248.141
 ;; ANSWER SECTION:
 141.248.104.10.in-addr.arpa. 30 IN PTR nginx.default.svc.cluster.local.
 ....
-
 ```
 
 **(b) 逆引きができたので、正引きをテストします。IP は前の手順で使ったものと同じであるべきです。**
@@ -336,7 +324,6 @@ root@ubuntu:/# dig nginx.default.svc.cluster.local.
 ;; ANSWER SECTION:
 nginx.default.svc.cluster.local. 30 IN A 10.104.248.141
 ....
-
 ```
 
 **(c) test.io ドメインに関して追加したrewrite ルールによって、IP が解決可能かをテストします。レスポンスには、リクエスト先として指定されたFQDN ではなく、もとのService 名が含まれることに注意してください。**
@@ -350,7 +337,6 @@ root@ubuntu:/# dig nginx.test.io
 ;; ANSWER SECTION:
 nginx.default.svc.cluster.local. 30 IN A 10.104.248.141
 ....
-
 ```
 
 **12. コンテナから抜けてConfigMap を編集し、answer セクションを追加します。**
@@ -374,15 +360,15 @@ data:
         errors
         health {
 ....
-
 ```
 
 **13. coredns Pod を削除し、更新したConfigMap が確実に読み込まれるようにします。**
 ```
 student@setX-master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-fv9qn coredns-f9fd979d6-lnxn5
-```
+
 pod "coredns-f9fd979d6-fv9qn" deleted  
-pod "coredns-f9fd979d6-lnxn5" deleted  
+pod "coredns-f9fd979d6-lnxn5" deleted 
+```
 
 **14. ubuntu コンテナに再度ログインします。今回は、レスポンスにはリクエスト先として指定されたFQDN が表示されるはずです。**
 ```
@@ -400,7 +386,6 @@ root@ubuntu:/# dig nginx.test.io
 ;; ANSWER SECTION:
 nginx.
 ....
-
 ```
 
 **15. コンテナから抜け、DNS テスト用のツールを含んだコンテナを削除し、リソースを復元します。**
@@ -411,3 +396,5 @@ student@setX-master:~$ kubectl delete -f nettool.yaml
 ```
 
 以上
+
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter9/Lab9-4.md)
