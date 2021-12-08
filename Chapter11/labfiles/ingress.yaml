@@ -1,0 +1,19 @@
+1 apiVersion: networking.k8s.io/v1
+2 kind: Ingress
+3 metadata:
+4 name: ingress-test
+5 namespace: default
+6 spec:
+7 rules:
+8 - host: www.external.com
+9 http:
+10 paths:
+11 - backend:
+12 service:
+13 name: web-one
+14 port:
+15 number: 80
+16 path: /
+17 pathType: ImplementationSpecific
+18 status:
+19 loadBalancer: {}
