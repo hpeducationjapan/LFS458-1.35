@@ -225,7 +225,7 @@ pvvol-1   1Gi        RWX            Retain           Released   small/pvc-one   
 ```
 student@setX-master:~$ kubectl get pv/pvvol-1 -o yaml
 ```
-![chap8-10](/uploads/24e577c6146d7ed320f4ccc68dad5591/chap8-10.png)
+![chap8-10](/uploads/b675574faad5d8fd1db9fc57556980f1/chap8-10.png)
 
 
 **18. 現時点ではオブジェクトを削除し、再作成する必要があります。削除プラグインは現在開発中です。まず、Retain ポリシーを利用するVolume を再作成しましょう。**
