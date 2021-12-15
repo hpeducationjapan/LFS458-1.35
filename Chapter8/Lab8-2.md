@@ -59,7 +59,7 @@ total 4
 ```
 student@setX-master:~$ vim PVol.yaml
 ```
-![chap8-6](/uploads/fed67cdb4e8d34420f43bd6887521f2e/chap8-6.png)
+![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
 
 [PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter8/labfiles/PVol-0.yaml)
 
