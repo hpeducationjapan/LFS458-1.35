@@ -68,7 +68,7 @@ Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.
 
 **3. root になってシステムのアップデートとアップグレードを行います。**
 
-いくつか入力が必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
+基本的に入力は求められませんが、いくつか必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
 student@setX-master:~$ sudo -i
 root@setX-master:~# apt-get update && apt-get upgrade -y
