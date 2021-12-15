@@ -162,9 +162,9 @@ status:
 
 **13. アップデートポリシーをRollingUpdate に設定して、新しいDaemonSet を作成しましょう。まずは新しい設定ファイルを生成します。**
 ```
-student@setX-master:~$ kubectl get ds ds-one -o yaml --export > ds2.yaml
+student@setX-master:~$ kubectl get ds ds-one -o yaml > ds2.yaml
 ```
-(テキストでは  --export  をつけていて1.19ではエラーになります。)　　
+(テキストでは  --export  をつけていてこのバージョンではエラーになります。)　　
 
 **14. ファイルを修正します。名前を ds-two に、 69 行目あたりのアップデートストラテジをデフォルトのRollingUpdate に変更します。**
 ```
