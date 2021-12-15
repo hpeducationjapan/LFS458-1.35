@@ -53,7 +53,7 @@ peer.crt peer.key server.crt server.key
 **3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。下記のコマンド例にはコメントが記載されていますが、コメントやバックスラッシュは入力する必要はありま
 せん。**
 ```
-student@setX-master:~$ kubectl -n kube-system exec -it etcd-k8scp -- sh \ # 以前と同様
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-setXX-master -- sh \ # 前と同じ
 -c "ETCDCTL_API=3 \ #Version to use
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
@@ -66,7 +66,7 @@ https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.94
 **4. クラスタに属するetcd データベースの数を確認します。50% より多くのクォラムを確保するため、3 台や5 台がProduction 環
 境ではよく利用されます。今回の演習では 1 台のみの構成を利用します。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
 ```
-student@setX-master:~$ kubectl -n kube-system exec -it etcd-k8scp -- sh -c \
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-setXX-master -- sh -c \
 "ETCDCTL_API=3 etcdctl --cert=./peer.crt --key=./peer.key --cacert=./ca.crt \
 --endpoints=https://127.0.0.1:2379 member list"
 
@@ -76,7 +76,7 @@ student@setX-master:~$ kubectl -n kube-system exec -it etcd-k8scp -- sh -c \
 
 **5. -w オプションを追加で指定することで、クラスタの状態を、表形式で確認することもできます。**
 ```
-student@setX-master:~$  kubectl -n kube-system exec -it etcd-k8scp -- sh -c "ETCDCTL_API=3 \
+student@setX-master:~$  kubectl -n kube-system exec -it etcd-setXX-master -- sh -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
 etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
@@ -90,7 +90,7 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
 
 **6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
-student@setX-master:~$  kubectl -n kube-system exec -it etcd-k8scp -- sh -c "ETCDCTL_API=3 \
+student@setX-master:~$  kubectl -n kube-system exec -it etcd-setXX-master -- sh -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
 snapshot save /var/lib/etcd/snapshot.db "
