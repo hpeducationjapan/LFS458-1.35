@@ -41,11 +41,11 @@ student@setX-worker:~$ sudo apt-get -y install nfs-common
 ```
 student@setX-worker:~$ showmount -e k8scp
 
-Export list for k8smaster:  
+Export list for k8scp:  
 /opt/sfw *
 ```
 ```
-student@setX-worker:~$ sudo mount k8smaster:/opt/sfw /mnt
+student@setX-worker:~$ sudo mount k8scp:/opt/sfw /mnt
 student@setX-worker:~$ ls -l /mnt
 
 total 4  
