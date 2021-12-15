@@ -232,6 +232,9 @@ student@setX-master:~$ kubectl create -f cronjob.yaml
 
 cronjob.batch/sleepy created
 ```
+Warning: batch/v1beta1 CronJob is deprecated in v1.21+, unavailable in v1.25+; use batch/v1 CronJob  
+が表示された後でCronJobが作成されます。将来 batch/v1beta1 は使えなくなります。  
+
 ```
 student@setX-master:~$ kubectl get cronjobs.batch
 
