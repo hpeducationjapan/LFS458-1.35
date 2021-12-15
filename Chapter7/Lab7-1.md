@@ -158,7 +158,7 @@ student@setX-master:~$ kubectl get rs
 No resources found in default namespaces. 
 ```
 ```
-student@setX-master:~$ 
+student@setX-master:~$ kubectl get pod
 
 NAME           READY   STATUS    RESTARTS   AGE
 rs-one-3c6pb   1/1     Running   0          16m  
