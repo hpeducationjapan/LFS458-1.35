@@ -53,7 +53,7 @@ student@setX-master:~$ kubectl get pods --all-namespaces
 NAMESPACE   NAME                                     READY STATUS  RESTARTS AGE
 kube-system calico-node-jlgwr                        1/1   Running 0        6m
 kube-system calico-kube-controllers-74b888b647-wlqf5 1/1   Running 0        6m
-kube-system calico-node-tpvnr                        2/2   Running 0        6m
+kube-system calico-node-tpvnr                        1/1   Running 0        6m
 kube-system coredns-78fcdf6894-nc5cn                 1/1   Running 0        17m
 kube-system coredns-78fcdf6894-xs96m                 1/1   Running 0        17m
 < 省略>
