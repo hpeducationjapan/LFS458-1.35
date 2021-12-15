@@ -67,8 +67,8 @@ https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.94
 境ではよく利用されます。今回の演習では 1 台のみの構成を利用します。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
 ```
 student@setX-master:~$ kubectl -n kube-system exec -it etcd-setXX-master -- sh -c \
-"ETCDCTL_API=3 etcdctl --cert=./peer.crt --key=./peer.key --cacert=./ca.crt \
---endpoints=https://127.0.0.1:2379 member list"
+"ETCDCTL_API=3 etcdctl --cert=/etc/kubernetes/pki/etcd/peer.crt --key=/etc/kubernetes/pki/etcd/peer.key \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt --endpoints=https://127.0.0.1:2379 member list"
 
 
  fb50b7ddbf4930ba, started, master, https://10.128.0.35:2380, https://10.128.0.35:2379, false 
