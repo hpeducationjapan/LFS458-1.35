@@ -1,25 +1,26 @@
-1 ....
-2 spec:
-3 rules:
-4 - host: internal.org
-5 http:
-6 paths:
-7 - backend:
-8 service:
-9 name: web-two
-10 port:
-11 number: 80
-12 path: /
-13 pathType: ImplementationSpecific
-14 - host: www.external.com
-15 http:
-16 paths:
-17 - backend:
-18 service:
-19 name: web-one
-20 port:
-21 number: 80
-22 path: /
-23 pathType: ImplementationSpecific
-24 status:
-25 ....
+....
+spec:
+  rules:
+  - host: internal.org
+    http:
+      paths:
+      - backend:
+          service:
+            name: web-two
+            port:
+              number: 80
+        path: /
+        pathType: ImplementationSpecific
+  - host: www.external.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: web-one
+            port:
+              number: 80
+        path: /
+        pathType: ImplementationSpecific
+status:
+  loadBalancer: {}
+....
