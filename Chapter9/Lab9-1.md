@@ -37,8 +37,7 @@ student@setX-master:~$ kubectl get nodes --show-labels
 ```
 student@setX-master:~$ kubectl create -f nginx-one.yaml
 
-Error from server (NotFound): error when creating　
-"nginx-one.yaml": namespaces "accounting" not found
+Error from server (NotFound): error when creating "nginx-one.yaml": namespaces "accounting" not found
 ```  
 
 **4. accounting Namespace を作成し、Deployment を再作成してみましょう。今回はエラーは起きないはずです。**
