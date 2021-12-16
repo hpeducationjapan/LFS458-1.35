@@ -71,10 +71,9 @@ Node:           <none>
 
 < 省略>
 Events:
-  Type     Reason            Age        From  ....
-  ----     ------            ----       ----  
-  Warning  FailedScheduling  <unknown>   default-scheduler     
-0/2 nodes are available: 2 node(s) didn't match node selector.
+  Type     Reason            Age                From               Message
+  ----     ------            ----               ----               -------
+  Warning  FailedScheduling  27s (x2 over 28s)  default-scheduler  0/2 nodes are available: 2 node(s) didn't match Pod's node affinity/selector.
 ```
 
 **7. セカンダリノードにLabel を付与します。ノード名に注意してください。Labelの値は大文字と小文字を区別することに注意してください。Label が付与されていることを確認しましょう。**
