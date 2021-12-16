@@ -86,13 +86,8 @@ node/worker labeled
 student@setX-master:~$ kubectl get nodes --show-labels
 
 NAME     STATUS   ROLES                  AGE   VERSION   LABELS
-k8scp    Ready    control-plane,master   15h   v1.21.1   beta.kubernetes.io/arch=amd64,
-beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=k8scp,
-kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node-role.kubernetes.io/master=,
-node.kubernetes.io/exclude-from-external-load-balancers=
-worker   Ready    <none>                 15h   v1.21.1   beta.kubernetes.io/arch=amd64,
-beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=worker,
-kubernetes.io/os=linux,system=secondOne
+k8scp    Ready    control-plane,master   15h   v1.21.1   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=k8scp,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node-role.kubernetes.io/master=,node.kubernetes.io/exclude-from-external-load-balancers=
+worker   Ready    <none>                 15h   v1.21.1   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=worker,kubernetes.io/os=linux,system=secondOne
 ```
 
 **8. accounting Namespace のPod を一覧表示してみましょう。まだPending 状態のものがあるかもしれません。Deployment を作成してからあまり時間が経っていないと、設定したLabel の値をシステムがまだ確認していない場合があるからです。1 分経ってもPod がPending と表示されたままの場合、Pod を1 つ削除してみましょう。Pod を削除した後に再確認すると、2 つのPod がRunning 状態になっているはずです。状態を変更したことにより、Deployment コントローラが両方のPod の状態を確認したからです。**
