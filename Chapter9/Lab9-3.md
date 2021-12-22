@@ -9,7 +9,7 @@ student@setX-master:~$ vim nettool.yaml
 
 ![chap9-3](/uploads/d79556d2d1cff8896d2e64e59a0fdc0f/chap9-3.png)
 
-[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter9/labfiles/nettool.yaml)
+[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter9/labfiles/nettool.yaml)
 
 
 **2. Pod を作成し、コンテナにログインします。**
@@ -397,4 +397,4 @@ student@setX-master:~$ kubectl delete -f nettool.yaml
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter9/Lab9-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter9/Lab9-4.md)
