@@ -64,7 +64,7 @@ student@setX-master:~$ vim hog.yaml
 ```
 ![chap4-1](/uploads/29eede3df1e5952ae036ba772636d5aa/chap4-1.png)
 
-[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter4/labfiles/hog-0.yaml)
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter4/labfiles/hog-0.yaml)
 
 
 
@@ -113,7 +113,7 @@ student@setX-master:~$ vim hog.yaml
 
 ![chap4-2](/uploads/9dcb0c5c0a4c6102605f83f2daf5fbe7/chap4-2.png)
 
-[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter4/labfiles/hog-1.yaml)
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter4/labfiles/hog-1.yaml)
 
 
 **10. Deployment を再生成します。直ちにCPU の消費量が増加し、stress プログラムに割り当てられるメモリが100M ずつ増加していくことが、実行中のtop コマンドによりわかるはずです。コンテナはどちらのノードにもデプロイされる可能性があるので両方のノードを確認します。メモリや CPU が少ないノードでは、問題が発生する可能性があるので注意が必要です。コントロール
@@ -175,4 +175,4 @@ I0927 21:09:23.514997 1 main.go:29] Allocated "0" memory
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter4/Lab4-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter4/Lab4-3.md)
