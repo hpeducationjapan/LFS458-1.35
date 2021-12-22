@@ -123,4 +123,4 @@ pod "busybox" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter6/Lab6-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter6/Lab6-2.md)
