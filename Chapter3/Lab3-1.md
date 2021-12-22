@@ -175,7 +175,7 @@ root@setX-master:~# less calico.yaml
 ```
 ![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
 
-[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/calico.yaml)
+[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter3/labfiles/calico.yaml)
 
 **12. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
@@ -222,7 +222,7 @@ root@setX-master:~# vim kubeadm-config.yaml        #<-- Docker を利用して�
 ```
 ![chap3-2](/uploads/5a6e39b962f4e185a01d72596b3360f7/chap3-2.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-2.21/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
 
 
 **CRI-Oを利用する場合**  
