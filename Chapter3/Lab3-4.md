@@ -46,7 +46,7 @@ student@setX-master:~$ kubectl get deployment nginx -o yaml
 
 ![chap3-3](/uploads/f83b5e4c2f85fc1c229d39a0653028b3/chap3-3.png)
 
-**5. 再度コマンドを実行し、出力内容をファイルにリダイレクトします。次にファイルを編集します。creationTimestamp とresourceVersion、selfLink とuid の行を削除します。そして、上記の行が既に削除済みなら120 行あたりにあるはずのstatus: 以降の行を削除します。**
+**5. 再度コマンドを実行し、出力内容をファイルにリダイレクトします。次にファイルを編集します。creationTimestamp とresourceVersionとuid の行を削除します。そして、上記の行が既に削除済みなら120 行あたりにあるはずのstatus: 以降の行を削除します。(テキストにはSelfLinkを削除と記載されていますが実際は存在しません)**
 ```
 student@setX-master:~$ kubectl get deployment nginx -o yaml > first.yaml
 student@setX-master:~$ vim first.yaml
@@ -116,7 +116,7 @@ See 'kubectl expose -h' for help and examples.
 
 **14. オブジェクトの設定を無停止で変更するには、apply とedit とpatch のサブコマンドを利用します。apply コマンドは今回設定したい値、現在の設定、1 つ前の過去の設定の3 つを比較し、加えるべき変更を決定します。記述していないフィールドは影響を受けません。edit 機能はget を実行し、エディタを開き、apply を実行します。JSON パッチとマージパッチの組み合わせ、あるいは戦略的なマージパッチ機能で、その場でAPI オブジェクトを更新することができます。  
 設定内に初期化後の更新が不可能なリソースフィールドがある場合、replace --force オプションで停止して更新を行う必要があります。これはリソースを一旦削除してから再作成します。  
-ファイルを修正します。31 行目あたりにコンテナ名があるので、次のようにポート情報を追加します。**
+ファイルを修正します。107 行目あたりにコンテナ名があるので、次のようにポート情報を追加します。（テキストでは32行目と記載されています。手順通りに実施した場合、「managedFields:」が含まれているため行数が変ります。）**
 ```
 student@setX-master:~$ vim first.yaml
 ```
