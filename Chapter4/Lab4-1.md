@@ -301,9 +301,9 @@ worker Ready                    <none>               7h48m v1.20.1
 
 **16. コントロールプレーンノードをスケジュール可能にします。**
 ```
-student@setX-master:~$ kubectl uncordon k8scp
+student@setX-master:~$ kubectl uncordon setX-master
 
-node/k8scp uncordoned
+node/setX-master uncordoned
 ```
 
 **17. コントロールプレーンノードのステータスがReady と表示されることを確認します。**
