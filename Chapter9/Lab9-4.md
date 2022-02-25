@@ -34,9 +34,9 @@ deployment.apps "nginx-one" deleted
 
 **5. セカンダリノードからLabel を削除しましょう。ここでの書式は、削除したいキー（この場合はsystem）の直後にマイナス記号を付けます。**
 ```
-student@setX-master:~$ kubectl label node worker system-
+student@setX-master:~$ kubectl label node setX-worker system-
 
-node/worker labeled
+node/setX-worker labeled
 ```
 
 
