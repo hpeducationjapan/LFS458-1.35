@@ -421,9 +421,9 @@ worker Ready,SchedulingDisabled <none>               8h  v1.21.1
   
 **27. Pod をWorker ノード上に配置可能にします。**
 ```
-student@setX-master:~$ kubectl uncordon worker
+student@setX-master:~$ kubectl uncordon setX-worker
 
-node/worker uncordoned
+node/setX-worker uncordoned
 ```
   
 **28. 両方のノードがReady ステータスと表示されることを確認します。**
