@@ -191,9 +191,9 @@ Platform:"linux/amd64"}
 **6. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
 ```
-student@setX-master:~$ kubectl drain k8scp --ignore-daemonsets
+student@setX-master:~$ kubectl drain setX-master --ignore-daemonsets
 
-node/k8scp cordoned
+node/setX-master cordoned
 WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-r6rkh, kube-system/kube-proxy-kngq6
 evicting pod kube-system/calico-kube-controllers-5447dc9cbf-6d7nw
 evicting pod kube-system/coredns-66bff467f8-brl45
