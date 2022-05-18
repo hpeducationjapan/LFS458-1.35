@@ -199,7 +199,7 @@ valid_lft forever preferred_lft forever
 ....  
 ```
 
-**13. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8smaster という名前を割り当てます。**
+**13. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8scp という名前を割り当てます。**
 ```
 root@setX-master:~# vim /etc/hosts
 
