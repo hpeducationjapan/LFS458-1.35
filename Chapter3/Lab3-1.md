@@ -289,49 +289,41 @@ root@setX-master:~# vim kubeadm-config.yaml
 ![chap3-9](/uploads/33743e27ad7b5bfd5469c72ced4a0cb9/chap3-9.png)
 
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
+ 
 
-
-**CRI-Oを利用する場合**  
-
-テキストを参照して下さい。  
-
-**15. マスタノードを初期化し、出力内容を一行ずつ読みましょう。**
+**23. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
 
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
-注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。  
-注意: cri-o を利用している場合は設定ファイルを変更して下さい。  
+注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。    
 ```
 root@setX-master:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
+
+(teeを使い、のちの確認のために出力を保存します。)
+
+[init] Using Kubernetes version: v1.23.1
+[preflight] Running pre-flight checks
+[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the
+Docker cgroup driver. The recommended driver is "systemd".
+< 省略 >
+You can now join any number of the control-plane node
+running the following command on each as root:
+kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
+--discovery-token-ca-cert-hash
+,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd \
+--control-plane --certificate-key 911d41fcada89a18210489afaa036cd8e192b1f122ebb1b79cce1818f642fab8
+Please note that the certificate-key gives access to cluster sensitive
+data, keep it secret!
+As a safeguard, uploaded-certs will be deleted in two hours; If
+necessary, you can use
+"kubeadm init phase upload-certs --upload-certs" to reload certs afterward.
+Then you can join any number of worker nodes by running the following
+on each as root:
+kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
+--discovery-token-ca-cert-hash
+,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd
 ```
-teeを使い、のちの確認のために出力を保存します。
 
-**注目**
-
-次はkubeadm init の出力です。入力を進める前に次のステップを読みましょう。  
-
-[init] Using Kubernetes version: v1.18.1  
-[preflight] Running pre-flight checks  
-[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the  
-Docker cgroup driver. The recommended driver is "systemd".  
-....  
-You can now join any number of the control-plane node  
-running the following command on each as root:  
-
-kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \  
---discovery-token-ca-cert-hash sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd \  
---control-plane --certificate-key 911d41fcada89a18210489afaa036cd8e192b1f122ebb1b79cce1818f642fab8  
-Please note that the certificate-key gives access to cluster sensitive  
-data, keep it secret!  
-As a safeguard, uploaded-certs will be deleted in two hours; If  
-necessary, you can use  
-"kubeadm init phase upload-certs --upload-certs" to reload certs afterward.  
-Then you can join any number of worker nodes by running the following  
-on each as root:  
-kubeadm join k8smaster:6443 --token vapzqi.et2p9zbkzk29wwth \  
---discovery-token-ca-cert-hash sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd  
-
-
-**16. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
+**24. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
 root@setX-master:~# exit
 logout
@@ -348,7 +340,7 @@ clusters:
 < 省略>
 ```
 
-**17. クラスタにネットワークプラグインの設定を適用します。**
+**25. クラスタにネットワークプラグインの設定を適用します。**
 
 最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
 
@@ -363,7 +355,7 @@ customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.
 < 省略> 
 ```
 
-**18. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
+**26. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
 
 まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
 ```
@@ -375,17 +367,23 @@ student@setX-master:~$ source <(kubectl completion bash)
 student@setX-master:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
-**19. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
+**27. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
 
 サブコマンドの最初の3 文字を入力してからTab キーを押します。自動補完はdefault namespace を想定します。別のnamespace で自動補完を使用するためには、最初にnamespace を入力しましょう。Tab を何度も押すと、可能な値のリストが表示されます。必要な名前が使用できるまで入力を続けます。まず現在のノードを確認し(あなたのノード名はlfs458-で始まっていないかもしれません)、次にkube-system 内のPod を確認しましょう。  
-もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found  
-のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
+もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
 ```
 student@setX-master:~$ kubectl des<Tab> n<Tab><Tab> lfs458-<Tab>
 student@setX-master:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
-**20. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
+**28. kubeadm help コマンドを調べます。コマンドからの出力は省略しています。ヘルプトピックを確認しましょう。**
+```
+student@setX-master:~$ kubectl help
+
+student@setX-master:~$ kubectl help create
+```
+
+**29. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
 student@setX-master:~$ sudo kubeadm config print init-defaults
 
