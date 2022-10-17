@@ -139,12 +139,12 @@ Get:5 http://security.ubuntu.com/ubuntu bionic-security InRelease [88.7 kB]
 ```
 
 **2. 利用可能なパッケージを確認します。一覧が長くなるため、上下にスクロールして最近のバージョンを探します。ここでは、
-1.21.1 を選択します。**
+1.24.1 を選択します。**
 ```
 student@setX-master:~$ sudo apt-cache madison kubeadm
 
-kubeadm | 1.21.1-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.21.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+kubeadm | 1.24.1-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+kubeadm | 1.24.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
 kubeadm | 1.20.7-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
 kubeadm | 1.20.6-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
 kubeadm | 1.20.5-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
@@ -163,7 +163,7 @@ student@setX-master:~$ sudo apt-mark unhold kubeadm
 Canceled hold on kubeadm.
 ```
 ```
-student@setX-master:~$  sudo apt-get install -y kubeadm=1.21.1-00
+student@setX-master:~$  sudo apt-get install -y kubeadm=1.24.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -182,7 +182,7 @@ student@setX-master:~$ sudo apt-mark hold kubeadm
 ```
 student@setX-master:~$ sudo kubeadm version
 
-kubeadm version: &version.Info{Major:"1", Minor:"20", GitVersion:"v1.21.1",
+kubeadm version: &version.Info{Major:"1", Minor:"20", GitVersion:"v1.24.1",
 GitCommit:"c4d752765b3bbac2237bf87cf0b1c2e307844666", GitTreeState:"clean",
 BuildDate:"2020-12-18T12:07:13Z", GoVersion:"go1.15.5", Compiler:"gc",
 Platform:"linux/amd64"}
@@ -204,7 +204,7 @@ pod/coredns-66bff467f8-q5ms8 evicted
 node/k8scp evicted
 ```
 
-**7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。v1.21.1 よりも新しいバージョンが利用可能かもしれませんが、v1.21.1 を利用してください。**
+**7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。v1.24.1 よりも新しいバージョンが利用可能かもしれませんが、v1.24.1 を利用してください。**
 ```
 student@setX-master:~$ sudo kubeadm upgrade plan
 
@@ -215,15 +215,15 @@ student@setX-master:~$ sudo kubeadm upgrade plan
 [upgrade] Running cluster health checks
 [upgrade] Fetching available versions to upgrade to
 [upgrade/versions] Cluster version: v1.20.0
-[upgrade/versions] kubeadm version: v1.21.1
-[upgrade/versions] Target version: v1.21.1
+[upgrade/versions] kubeadm version: v1.24.1
+[upgrade/versions] Target version: v1.24.1
 [upgrade/versions] Latest version in the v1.20 series: v1.20.7
 < 省略>
 ```
   
 **8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、yes を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
 ```
-student@setX-master:~$ sudo kubeadm upgrade apply v1.21.1
+student@setX-master:~$ sudo kubeadm upgrade apply v1.24.1
 
 [upgrade/config] Making sure the configuration is correct:
 [upgrade/config] Reading configuration from the cluster...
@@ -231,14 +231,14 @@ student@setX-master:~$ sudo kubeadm upgrade apply v1.21.1
 kubeadm-config -o yaml'
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
-[upgrade/version] You have chosen to change the cluster version to "v1.21.1"
+[upgrade/version] You have chosen to change the cluster version to "v1.24.1"
 [upgrade/versions] Cluster version: v1.20.1
-[upgrade/versions] kubeadm version: v1.21.1
+[upgrade/versions] kubeadm version: v1.24.1
 [upgrade/confirm] Are you sure you want to proceed with the upgrade? [y/N]: y #<--- y を入力
 
 < 省略>
 
-[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.21.1". Enjoy!
+[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.24.1". Enjoy!
 
 [upgrade/kubelet] Now that your control plane is upgraded, please proceed with
 upgrading your kubelets if you haven't already done so.
@@ -265,7 +265,7 @@ student@setX-master:~$ sudo apt-mark unhold kubelet kubectl
 
 **12. 両方のパッケージを、kubeadm と同じバージョンに更新します。**
 ```
-student@setX-master:~$ sudo apt-get install -y kubelet=1.21.1-00 kubectl=1.21.1-00
+student@setX-master:~$ sudo apt-get install -y kubelet=1.24.1-00 kubectl=1.24.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -273,8 +273,8 @@ Reading state information... Done
 
 < 省略>
 
-Setting up kubelet (1.21.1-00) ...
-Setting up kubectl (1.21.1-00) ...
+Setting up kubelet (1.24.1-00) ...
+Setting up kubectl (1.24.1-00) ...
 ```
   
 **13. 他の更新操作によって更新されないよう、Kubernetes に関連するソフトウェアを再び固定します。**
@@ -295,7 +295,7 @@ student@setX-master:~$ sudo systemctl restart kubelet
 student@setX-master:~$ kubectl get node
 
 NAME   STATUS                   ROLES                AGE   VERSION
-k8scp  Ready,SchedulingDisabled control-plane,master 7h50m v1.21.1
+k8scp  Ready,SchedulingDisabled control-plane,master 7h50m v1.24.1
 worker Ready                    <none>               7h48m v1.20.1
 ```
 
@@ -311,7 +311,7 @@ node/setX-master uncordoned
 student@setX-master:~$ kubectl get node
 
 NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 8h  v1.21.1
+k8scp  Ready  control-plane,master 8h  v1.24.1
 worker Ready  <none>               8h  v1.20.1
 ```
 
@@ -324,13 +324,13 @@ Canceled hold on kubeadm.
 
 **19. kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。**
 ```
-student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.21.1-00
+student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.24.1-00
 
 Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease
 
 < 省略>
 
-Setting up kubeadm (1.21.0-00) ...
+Setting up kubeadm (1.24.0-00) ...
 ```
   
 **20. パッケージを再度固定します。**
@@ -379,7 +379,7 @@ Canceled hold on kubelet.
 Canceled hold on kubectl. 
 ```
 ```
-student@setX-worker:~$ sudo apt-get install -y kubelet=1.21.1-00 kubectl=1.21.1-00
+student@setX-worker:~$ sudo apt-get install -y kubelet=1.24.1-00 kubectl=1.24.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -388,12 +388,12 @@ The following packages were automatically installed and are no longer required:
 
 < 省略>
 
-Preparing to unpack .../kubectl_1.21.1-00_amd64.deb ...
-Unpacking kubectl (1.21.1-00) over (1.20.1-00) ...
-Preparing to unpack .../kubelet_1.21.1-00_amd64.deb ...
-Unpacking kubelet (1.21.1-00) over (1.20.1-00) ...
-Setting up kubelet (1.21.1-00) ...
-Setting up kubectl (1.21.1-00) ...
+Preparing to unpack .../kubectl_1.24.1-00_amd64.deb ...
+Unpacking kubectl (1.24.1-00) over (1.20.1-00) ...
+Preparing to unpack .../kubelet_1.24.1-00_amd64.deb ...
+Unpacking kubelet (1.24.1-00) over (1.20.1-00) ...
+Setting up kubelet (1.24.1-00) ...
+Setting up kubectl (1.24.1-00) ...
 ```
   
 **24. 通常のアップデートにてパッケージが更新されないようにします。**
@@ -415,8 +415,8 @@ student@setX-worker:~$ sudo systemctl restart kubelet
 student@setX-master:~$ kubectl get node
 
 NAME   STATUS                   ROLES                AGE VERSION
-k8scp  Ready                    control-plane,master 8h  v1.21.1
-worker Ready,SchedulingDisabled <none>               8h  v1.21.1
+k8scp  Ready                    control-plane,master 8h  v1.24.1
+worker Ready,SchedulingDisabled <none>               8h  v1.24.1
 ```
   
 **27. Pod をWorker ノード上に配置可能にします。**
@@ -431,10 +431,10 @@ node/setX-worker uncordoned
 student@setX-master:~$ kubectl get nodes
 
 NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 8h  v1.21.1
-worker Ready  <none>               8h  v1.21.1
+k8scp  Ready  control-plane,master 8h  v1.24.1
+worker Ready  <none>               8h  v1.24.1
 ```
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter4/Lab4-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter4/Lab4-2.md)
