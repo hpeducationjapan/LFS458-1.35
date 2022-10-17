@@ -119,30 +119,84 @@ root@setX-master:~# apt-get install -y vim
 < 省略>
 ```
 
-**6. Dockerまたはcri-oをインストールします。**
+**6. コンテナ環境の主な選択肢は containerd、cri-o そして Docker です。この講座では、構築が簡単なこととクラウドプロバイダにて広く利用されていることから、containerd を推奨します。**
 
-コンテナ環境の主な選択肢はDocker とcri-o です。cri-o は、Ubuntu 上でkubeadm を用いてクラスタを構築する際のデフォルトになっていないため、この講座ではDocker を推奨します。cri-o エンジンはRed Hat 製品のデフォルトで、他でも採用され始めています。本番環境ではまだ広く利用されていませんが、利用してみたい方のためにここで紹介しています。Docker のインストールは1 コマンドで済みます。現時点では、crio のインストールと設定には多数の手順が必要です。さらなる課題に挑戦したければ、cri-o を使いましょう。そうでなければ、Docker をインストールしてください。Docker とcri-o のどちらか1 つをインストールしてください。もし両方がインストールされていると、kubeadm の初期化プロセスはDocker を利用します。また、cri-o を選択した場合は、このテキストと異なる出力となる場合があることに注意しましょう。  
+cri-o エンジンは Red Hat 製品のデフォルトで、他でも採用され始めています。Docker のインストールは 1 コマンドで済みます。
+containerd のインストールと設定には、現時点ではいくつかのステップが必要です。エンジンは一つだけインストールしてください。複数のエンジンがインストールされている場合、kubeadm の初期化プロセスでは、検索パターンのために Docker を利用します。containerd 以外のエンジンを利用した場合は、いくつかのコマンドで異なる出力が表示されるかもしれないことに注意して下さい。    
 
-**(a) Docker を使用する場合:** 
+**7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は省略可能です。**
 ```
-root@setX-master:~# apt-get install -y docker.io
+root@setX-master:~# apt install curl apt-transport-https vim git wget gnupg2 \
+software-properties-common apt-transport-https ca-certificates uidmap -y
+
+< 省略 >
 ```
-< 省略>  
 
-**(b) CRI-O を使用する場合:**  
-< 省略>  
-テキストを参照して下さい。  
+**8. swap を無効化していない場合は、無効化してください。クラウドプロバイダーは、swap をイメージ内で無効化しています。**
+```
+root@setX-master:~# swapoff -a
+```
 
-**6. Kubernetes 用に新しいリポジトリを追加します。**
+**9. 下記の手順により、モジュールが利用可能になるよう、ロードします。**
+```
+root@setX-master:~# modprobe overlay
 
-tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 18.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。これはタブまたはスペースで4 つに区切られた1 行であることに注意しましょう。  
+root@setX-master:~# modprobe br_netfilter
+```
+
+**10. Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェルが大なり記号 (>) を付加することに注意して下さい。**
+```
+root@setX-master:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+EOF
+
+net.bridge.bridge-nf-call-iptables = 1
+net.ipv4.ip_forward = 1
+```
+
+**11. 変更が現在のカーネルでも利用されるようにします**
+```
+root@setX-master:~# sysctl --system
+
+* Applying /etc/sysctl.d/10-console-messages.conf ...
+kernel.printk = 4 4 1 7
+* Applying /etc/sysctl.d/10-ipv6-privacy.conf ...
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+* Applying /etc/sysctl.d/10-kernel-hardening.conf ...
+kernel.kptr_restrict = 1
+< 省略 >
+```
+
+**12. ソフトウェアのインストールに必要な鍵をインストールします**
+```
+root@setX-master:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+OK
+```
+
+**13. containerd をインストールします**
+```
+root@setX-master:~# apt install containerd -y
+
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
+< 省略 >
+```
+
+**14. Kubernetes 用に新しいリポジトリを追加します。**
+
+tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 20.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。これはタブまたはスペースで4 つに区切られた1 行であることに注意しましょう。  
 ```
 root@setX-master:~# vim /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 
-**7. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
+**15. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
 root@setX-master:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 
