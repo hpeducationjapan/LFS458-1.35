@@ -61,6 +61,7 @@ Ubuntu 18 bionic が一般的な環境となってきましたが、この資料
 例えば、1 つ目のGCP ノードにPuTTY あるいはSSH セッションを通して接続します。例ではユーザ名student を利用していますが、違うユーザ名かもしれません。非 root ユーザがなければ作成して下さい。また、例の中の IP アドレスとあなたが利用する IP アドレスも違うでしょう。pem あるいは ppk 鍵のアクセスモードの変更
 が必要かもしれません。  
 ```
+[student@laptop ~]$ chmod 400 LFS458-JP.pem
 [student@laptop ~]$ ssh -i LFS458.pem student@35.226.100.87
 
 The authenticity of host '54.214.214.156 (35.226.100.87)' can't be established.  
@@ -70,9 +71,15 @@ Are you sure you want to continue connecting (yes/no)?yes
 Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.  
 < 省略>
 ```
-**2. wget コマンドを使って、講座用のアーカイブをノードにダウンロードし、展開します。
+**2. 先の wget コマンドを使って、講座用のアーカイブをノードにダウンロードし、展開します。コピーして貼り付けする場合、アンダ
+ースコアが貼り付けされない場合があります。**  
 
-**3. root になってシステムのアップデートとアップグレードを行います。**
+**3. PDF あるいは eLearning を利用している場合は、コピー・ペーストを使わず、コマンドを打ち込むことを推奨します。コマンドを
+打ち込むことで、コマンドおよびその意味の両方を覚えることができます。長いハッシュや出力をコピーするほうが遥かに簡単、
+といった例外は有りますが、学びにはなりません。**
+
+**4. root になってシステムのアップデートとアップグレードを行います。いくつか入力が必要となるかもしれません。その場合、再起
+動を許可し、現在ローカルにインストールされているバージョンを維持します。まず yes を入力し、それから 2 を入力します。**
 
 基本的に入力は求められませんが、いくつか必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
@@ -98,16 +105,21 @@ available, but the version installed currently has been locally modified.
 5. show a 3-way difference between available versions  
 6. do a 3-way merge between available versions  
 7. start a new shell to examine the situation  
+
+What do you want to do about modified configuration file sshd_config? 2
+
+< 省略>
 ```
 
-**4. nano、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習ではvim を使います。**
+**5. nano(使い勝手の良いエディタ)、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習で
+は vim を使います。**
 ```
 root@setX-master:~# apt-get install -y vim
 
 < 省略>
 ```
 
-**5. Dockerまたはcri-oをインストールします。**
+**6. Dockerまたはcri-oをインストールします。**
 
 コンテナ環境の主な選択肢はDocker とcri-o です。cri-o は、Ubuntu 上でkubeadm を用いてクラスタを構築する際のデフォルトになっていないため、この講座ではDocker を推奨します。cri-o エンジンはRed Hat 製品のデフォルトで、他でも採用され始めています。本番環境ではまだ広く利用されていませんが、利用してみたい方のためにここで紹介しています。Docker のインストールは1 コマンドで済みます。現時点では、crio のインストールと設定には多数の手順が必要です。さらなる課題に挑戦したければ、cri-o を使いましょう。そうでなければ、Docker をインストールしてください。Docker とcri-o のどちらか1 つをインストールしてください。もし両方がインストールされていると、kubeadm の初期化プロセスはDocker を利用します。また、cri-o を選択した場合は、このテキストと異なる出力となる場合があることに注意しましょう。  
 
