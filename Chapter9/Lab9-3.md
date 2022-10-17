@@ -9,7 +9,7 @@ student@setX-master:~$ vim nettool.yaml
 
 ![chap9-3](/uploads/d79556d2d1cff8896d2e64e59a0fdc0f/chap9-3.png)
 
-[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter9/labfiles/nettool.yaml)
+[nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter9/labfiles/nettool.yaml)
 
 
 **2. Pod を作成し、コンテナにログインします。**
@@ -202,7 +202,7 @@ extension-apiserver-authentication   6      43h
 kube-proxy                           2      43h
 kubeadm-config                       2      43h
 kubelet-config-1.20                  1      43h
-kubelet-config-1.21                  1      41h
+kubelet-config-1.24                  1      41h
 ```
 
 **7. coredns ConfigMap の詳細を見てみましょう。cluster.local ドメインが表示されることに注意してください。**
@@ -397,4 +397,4 @@ student@setX-master:~$ kubectl delete -f nettool.yaml
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.21/-/blob/main/Chapter9/Lab9-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter9/Lab9-4.md)
