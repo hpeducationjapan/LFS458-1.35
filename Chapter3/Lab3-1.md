@@ -286,7 +286,7 @@ root@setX-master:~# vim /etc/hosts
 root@setX-master:~# vim kubeadm-config.yaml
 
 ```
-![chap3-2](/uploads/5a6e39b962f4e185a01d72596b3360f7/chap3-2.png)
+![chap3-9](/uploads/33743e27ad7b5bfd5469c72ced4a0cb9/chap3-9.png)
 
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
 
