@@ -110,7 +110,7 @@ rs-one-3c6pb   1/1     Running   0          8m
 
 **10. 次にPod をReplicaSet から分離しましょう。まずPod のLabel を修正し、system: の値をIsolatedPod に変更します。**
 ```
-student@setX-master:~$ kubectl edit po rs-one-3c6pb
+student@setX-master:~$ kubectl edit pod rs-one-3c6pb
 
 ....
   labels:
@@ -129,7 +129,7 @@ rs-one   2         2         2       4m
 
 **12. ラベルkey にsystem が設定されているPod を表示します。3 つのPod が表示され、そのうちの1 つは他のPod より新しく作成されているはずです。system ラベルがIsolated のPod の他に、ReplicaSet は常にPod のレプリカが2 つある状態を保ちます。**
 ```
-student@setX-master:~$ kubectl get po -L system
+student@setX-master:~$ kubectl get pod -L system
 
 NAME           READY   STATUS    RESTARTS   AGE    SYSTEM
 rs-one-3c6pb   1/1     Running   0          10m    IsolatedPod  
@@ -144,7 +144,7 @@ student@setX-master:~$ kubectl delete rs rs-one
 replicaset.apps "rs-one" deleted
 ```
 ```
-student@setX-master:~$ kubectl get po 
+student@setX-master:~$ kubectl get pod 
 
 NAME           READY   STATUS        RESTARTS   AGE
 rs-one-3c6pb   1/1     Running       0          14m  
@@ -166,7 +166,7 @@ rs-one-3c6pb   1/1     Running   0          16m
 
 **15. Label を指定して、残っているPod を削除します。**
 ```
-student@setX-master:~$ kubectl delete po -l system=IsolatedPod
+student@setX-master:~$ kubectl delete pod -l system=IsolatedPod
 
 pod "rs-one-3c6pb" deleted
 ```
