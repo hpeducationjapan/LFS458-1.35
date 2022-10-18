@@ -28,7 +28,7 @@ NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AG
 ds-one   2         2         2       2            2           <none>          1m
 ```
 ```
-student@setX-master:~$ kubectl get po 
+student@setX-master:~$ kubectl get pod 
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-b1dcv   1/1     Running   0          2m  
