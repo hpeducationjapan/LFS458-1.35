@@ -11,12 +11,13 @@ sudo docker image ls nginx
 
 **1. まず、前述のセクションで作成したDaemonSet の現在のupdateStrategy の設定を確認します。**
 ```
-student@setX-master:~$ kubectl get ds ds-one -o yaml | grep -A 3 Strategy
+student@setX-master:~$ kubectl get ds ds-one -o yaml | grep -A 4 Strategy
 
   updateStrategy:
     rollingUpdate:
-      maxUnavailable: 1
-    type: RollingUpdate
+    maxSurge: 0
+    maxUnavailable: 1
+  type: RollingUpdate
 ```
 
 **2. OnDelete アップデートストラテジを使うようにオブジェクトを編集します。これにより、Pod のいくつかを手動で強制終了できるようになり、それらが再作成されたら、イメージを更新します。**
