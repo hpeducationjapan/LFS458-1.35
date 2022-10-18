@@ -157,12 +157,12 @@ pod "shell-demo" created
 ```
 student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
 
-/dev/xvda1      9.7G  4.2G  5.6G  43% /etc/cars
+/dev/xvda1      9.6G  3.2G  6.4G  34%   /etc/cars
 ```
 ```
 student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
 
-Shelby　に続いてあなたのプロンプトが表示されます。
+Shelby　# に続いてあなたのプロンプトが表示されます。
 ```
 
 **11. 利用していたPod とConfigMap を削除しましょう。**
