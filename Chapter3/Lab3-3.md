@@ -6,8 +6,8 @@
 student@setX-master:~$ kubectl get node
 
 NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 28m v1.20.1
-worker Ready  <none>               50s v1.20.1
+k8scp  Ready  control-plane,master 28m v1.23.1
+worker Ready  <none>               50s v1.23.1
 ```
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
@@ -32,7 +32,7 @@ CreationTimestamp: Wed, 26 May 2021 22:04:03 +0000
 Taints:            node-role.kubernetes.io/master:NoSchedule
 ```
 
-**3. では、コントロールプレーンサーバがKubernetes システムに必要ではないPod を実行することを許可しましょう。マスタノードはセキュリティとパフォーマンス上の理由から、Taint を持って起動しています。トレーニング環境としてマスタノードを利用できるようにしましょう。なお、本番環境ではこの手順を省いたほうがよいでしょう。末尾のマイナス記号(-) はtaint を削除するための書式です。2 番目のノードはtaint を有さないため、not found エラーとなりますが問題ありません。**
+**3. では、コントロールプレーンサーバがKubernetes システムに必要ではないPod を実行することを許可しましょう。マスタノードはセキュリティとパフォーマンス上の理由から、Taint を持って起動しています。トレーニング環境としてマスタノードを利用できるようにしましょう。なお、本番環境ではこの手順を省いたほうがよいでしょう。末尾のマイナス記号(-) はtaint を削除するための書式です。2 番目のノードはtaint を有さないため、not found エラーとなりますが問題ありません。。複数の Taint があるかもしれません。全てがなくなるまで、確認・削除を繰り返します。**
 ```
 student@setX-master:~$ kubectl describe node | grep -i taint
 
@@ -53,7 +53,7 @@ student@setX-master:~$ kubectl get pods --all-namespaces
 NAMESPACE   NAME                                     READY STATUS  RESTARTS AGE
 kube-system calico-node-jlgwr                        1/1   Running 0        6m
 kube-system calico-kube-controllers-74b888b647-wlqf5 1/1   Running 0        6m
-kube-system calico-node-tpvnr                        1/1   Running 0        6m
+kube-system calico-node-tpvnr                        2/2   Running 0        6m
 kube-system coredns-78fcdf6894-nc5cn                 1/1   Running 0        17m
 kube-system coredns-78fcdf6894-xs96m                 1/1   Running 0        17m
 < 省略>
@@ -94,6 +94,21 @@ UNKNOWN group default qlen 1000
       valid_lft forever preferred_lft forever
 < 省略>
 ```
+
+**7. Containerd はruntime-endpoint の古い記法を未だ利用している場合があります。unix//: のような宣言されていないリソースタイプに関するエラーが見られるかもしれません。crictl 設定を更新します。設定可能な内容が多数あります。一つを設定し、作成された設定ファイルを確認します。**
+```
+student@cp:~$ sudo crictl config --set runtime-endpoint=unix:///run/containerd/containerd.sock --set image-endpoint=unix:///run/containerd/containerd.sock
+
+student@cp:~$ sudo cat /etc/crictl.yaml
+
+runtime-endpoint: "unix:///run/containerd/containerd.sock"
+image-endpoint: "unix:///run/containerd/containerd.sock"
+timeout: 0
+debug: false
+pull-image-on-create: false
+disable-pull-on-run: false
+```
+
 
 以上
 
