@@ -67,7 +67,7 @@ student@setX-master:~$ kubectl create -f first.yaml
 deployment.apps/nginx created
 ```
 
-**8. 今回繰り返した手順の出力内容と、最初の出力内容を比較します。削除したcreationTimestamp、resourceVersion、uidが新しいファイルに存在するはずです。これらはリソースを作成するたびに作成されるので、衝突や間違った情報を防ぐためにyaml ファイルから削除しておく必要があるのです。status: もハードコードすべきではありません。**  
+**8. 今回繰り返した手順の出力内容と、最初の出力内容を比較します。削除したcreationTimestamp、resourceVersion、uidが新しいファイルに存在するはずです。これらはリソースを作成するたびに作成されるので、衝突や間違った情報を防ぐためにyaml ファイルから削除しておく必要があるかもしれません。タイムスタンプが違っていることもあるかもしれません。status: もハードコードすべきではありません。**  
 ```
 student@setX-master:~$ kubectl get deployment nginx -o yaml > second.yaml
 student@setX-master:~$ diff first.yaml second.yaml
@@ -75,7 +75,7 @@ student@setX-master:~$ diff first.yaml second.yaml
 < 省略>
 ```
 
-**9. 生の出力を使って作業したので、今度は便利なYAML やJSON を作成する別の2 つの方法を見てみましょう。--dry-run オプションを使用して、オブジェクトを作成せずに内容を確認します。先のnginx Deployment のみが見つかるはずです。この出力には、以前削除したオブジェクト固有の情報は含んでいませんが、apiVersion などのさまざまな出力を含みます。**
+**9. 生の出力を使って作業したので、今度は便利なYAML やJSON を作成する別の2 つの方法を見てみましょう。--dry-run オプションを使用して、オブジェクトを作成せずに内容を確認します。先のnginx Deployment のみが見つかるはずです。この出力には、以前削除したオブジェクト固有の情報は含んでいませんが、さまざまな出力を含みます。**
 ```
 student@setX-master:~$ kubectl create deployment two --image=nginx --dry-run=client -o yaml
 ```
