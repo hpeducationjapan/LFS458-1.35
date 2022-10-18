@@ -42,33 +42,33 @@ daemonset.apps/ds-one image updated
 
 **4. 前述のセクションで確認したPod のImage: パラメータは変わっていないことを確認します。**
 ```
-student@setX-master:~$ kubectl describe po ds-one-b1dcv |grep Image:
+student@setX-master:~$ kubectl describe pod ds-one-b1dcv |grep Image:
 
 Image: nginx:1.15.1
 ```
 
 **5. Pod を削除します。代わりのPod が起動するまで待ち、もう一度バージョンを確認します。**
 ```
-student@setX-master:~$ kubectl delete po ds-one-b1dcv
+student@setX-master:~$ kubectl delete pod ds-one-b1dcv
 
 pod "ds-one-b1dcv" deleted
 ```
 ```
-student@setX-master:~$ kubectl get po
+student@setX-master:~$ kubectl get pod
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-xc86w   1/1     Running   0          19s  
 ds-one-z31r4   1/1     Running   0          4m8s  
 ```
 ```
-student@setX-master:~$ kubectl describe po ds-one-xc86w |grep Image:
+student@setX-master:~$ kubectl describe pod ds-one-xc86w |grep Image:
 
 Image: nginx:1.16.1-alpine
 ```
 
 **6. 古い方のPod で実行しているイメージを確認します。バージョンはまだ1.15.1 と表示されるはずです。**
 ```
-student@setX-master:~$ kubectl describe po ds-one-z31r4 |grep Image:
+student@setX-master:~$ kubectl describe pod ds-one-z31r4 |grep Image:
 
 Image: nginx:1.15.1
 ```
@@ -114,19 +114,19 @@ student@setX-master:~$ kubectl rollout undo ds ds-one --to-revision=1
 daemonset.apps/ds-one rolled back 
 ```
 ```
-student@setX-master:~$ kubectl describe po ds-one-xc86w |grep Image:
+student@setX-master:~$ kubectl describe pod ds-one-xc86w |grep Image:
 
 Image: nginx:1.16.1-alpine 
 ```
 
 **10. Pod を削除し、代わりのPod が作成されるのを待ってから、もう一度イメージのバージョンを確認しましょう。**
 ```
-student@setX-master:~$ kubectl delete po ds-one-xc86w
+student@setX-master:~$ kubectl delete pod ds-one-xc86w
 
 pod "ds-one-xc86w" deleted
 ```
 ```
-student@setX-master:~$ kubectl get po
+student@setX-master:~$ kubectl get pod
 
 NAME           READY   STATUS      RESTARTS   AGE
 ds-one-qc72k   1/1     Running     0          10s  
@@ -134,7 +134,7 @@ ds-one-xc86w   0/1     Terminating 0          12m
 ds-one-z31r4   1/1     Running     0          28m  
 ```
 ```
-student@setX-master:~$ kubectl describe po ds-one-qc72k |grep Image:
+student@setX-master:~$ kubectl describe pod ds-one-qc72k |grep Image:
 
 Image: nginx:1.15.1
 ```
@@ -187,7 +187,7 @@ student@setX-master:~$ kubectl create -f ds2.yaml
 daemonset.apps/ds-two created
 ```
 ```
-student@setX-master:~$ kubectl get po
+student@setX-master:~$ kubectl get pod
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-qc72k   1/1     Running   0          28m  
@@ -196,7 +196,7 @@ ds-two-10khc   1/1     Running   0          5m
 ds-two-kzp9g   1/1     Running   0          5m  
 ```
 ```
-student@setX-master:~$ kubectl describe po ds-two-10khc |grep Image:
+student@setX-master:~$ kubectl describe pod ds-two-10khc |grep Image:
 
 Image: nginx:1.15.1 
 ```
@@ -220,7 +220,7 @@ ds-two   2         2         2       2            2           <none>          10
 
 **18. 今度はPod の作成時からの経過時間を確認します。2 つのPod がDaemonSet より直近に作成されているはずです。また、ローリングアップデートではPod を1 つずつ停止・再作成するため、2 つのPod の間に数秒の差があるはずです。**
 ```
-student@setX-master:~$ kubectl get po
+student@setX-master:~$ kubectl get pod
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-qc72k   1/1     Running   0          36m  
@@ -231,7 +231,7 @@ ds-two-8lx7k   1/1     Running   0          32s
 
 **19. Pod がソフトウェアの新しいバージョンを利用していることを確認します。**
 ```
-student@setX-master:~$ kubectl describe po ds-two-8lx7k |grep Image:
+student@setX-master:~$ kubectl describe pod ds-two-8lx7k |grep Image:
 
 Image: nginx:1.16.1-alpine
 ```
