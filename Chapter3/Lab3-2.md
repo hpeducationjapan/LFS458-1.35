@@ -51,7 +51,7 @@ root@setX-worker:~# apt-get update
 
 (f) リポジトリを更新し、Kubernetes ソフトウェアをインストールします。コントロールプレーンのバージョンと必ず一致させて下さい。
 
-root@setX-worker:~# apt-get install -y kubeadm=1.22.1-00 kubelet=1.23.1-00 kubectl=1.23.1-00
+root@setX-worker:~# apt-get install -y kubeadm=1.23.1-00 kubelet=1.23.1-00 kubectl=1.23.1-00
 
 (g) システム更新時にバージョンが維持されるようにします
 
