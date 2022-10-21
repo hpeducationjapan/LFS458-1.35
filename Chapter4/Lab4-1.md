@@ -179,10 +179,8 @@ student@setX-master:~$ sudo apt-mark hold kubeadm
 ```
 student@setX-master:~$ sudo kubeadm version
 
-kubeadm version: &version.Info{Major:"1", Minor:"20", GitVersion:"v1.24.1",
-GitCommit:"c4d752765b3bbac2237bf87cf0b1c2e307844666", GitTreeState:"clean",
-BuildDate:"2020-12-18T12:07:13Z", GoVersion:"go1.15.5", Compiler:"gc",
-Platform:"linux/amd64"}
+kubeadm version: &version.Info{Major:"1", Minor:"24", GitVersion:"v1.24.1", GitCommit:"3ddd0f45aa91e2f30c70734b175631bec5b5825a", GitTreeState:"clean", BuildDate:"2022-05-24T12:24:38Z", GoVersion:"go1.18.2", Compiler:"gc", Platform:"linux/amd64"}
+
 ``` 
   
 **6. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
