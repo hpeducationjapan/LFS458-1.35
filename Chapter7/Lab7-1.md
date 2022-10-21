@@ -69,7 +69,10 @@ rs-one-3c6pb   1/1     Running   0          5m4s
 ```
 student@setX-master:~$ kubectl delete rs rs-one --cascade=false
 
+warning: --cascade=false is deprecated (boolean value) and can be replaced with --cascade=orphan.
 replicaset.apps "rs-one" deleted
+
+ワーニングが表示されますが削除はされています。
 ```
 
 **7. もう一度ReplicaSet とPod を確認します。**
