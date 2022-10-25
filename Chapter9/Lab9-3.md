@@ -25,12 +25,10 @@ student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
 **コンテナ内**
 
 **(a) DNS およびネットワークを調査するために、いくつかのツールを追加します。インストールにあたって、地理的なエ
-リアとタイムゾーンの情報が尋ねられます。日本の場合は、はじめにGeographic area: 6 (Asia)、そしてTime zone: 79　(Tokyo) を入力します。**
+リアとタイムゾーンの情報が尋ねられた場合、はじめにGeographic area: 6 (Asia)、そしてTime zone: 79　(Tokyo) を入力します。**
 ```
 root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
 ```
-Geographic area: 6 (Asia)と  
-Time zone: 79　(Tokyo)の入力が必要です。  
 
 **(b) dig コマンドをオプション無しで利用します。ルートネームサーバと、応答したDNS サーバのIP アドレスなどの情
 報が確認できるはずです。**
