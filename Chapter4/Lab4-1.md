@@ -50,15 +50,14 @@ peer.crt peer.key server.crt server.key
 ```
 **コンテナ内ここまで**
 
-**3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。下記のコマンド例にはコメントが記載されていますが、コメントやバックスラッシュは入力する必要はありま
-せん。**
+**3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。テキストにはコメントが記載されていますが、以下はそのままコピーして実行可能なように変更してあります。etcdのPod名を変更して実行してください。*
 ```
-student@setX-master:~$ kubectl -n kube-system exec -it etcd-setXX-master -- sh \ # 前と同じ
--c "ETCDCTL_API=3 \ #Version to use
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \ # CA 証明書を指定
-ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \ # サーバ証明書と鍵を指定
+kubectl -n kube-system exec -it etcd-setXX-master -- sh \
+-c "ETCDCTL_API=3 \
+ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
+ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
 ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
-etcdctl endpoint health" # エンドポイントの動作を確認するためのコマンド
+etcdctl endpoint health"
 
 https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.942936ms 
 ```
