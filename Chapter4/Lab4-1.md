@@ -52,7 +52,7 @@ peer.crt peer.key server.crt server.key
 
 **3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。テキストにはコメントが記載されていますが、以下はそのままコピーして実行可能なように変更してあります。etcdのPod名を変更して実行してください。*
 ```
-kubectl -n kube-system exec -it etcd-setXX-master -- sh \
+student@setX-master:~$ kubectl -n kube-system exec -it etcd-setXX-master -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
