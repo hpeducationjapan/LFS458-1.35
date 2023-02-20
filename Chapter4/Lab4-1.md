@@ -99,8 +99,10 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
 ```
 student@setX-master:~$  kubectl -n kube-system exec -it etcd-setXX-master -- sh \
 -c "ETCDCTL_API=3 \
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
-ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key etcdctl --endpoints=https://127.0.0.1:2379 \
+ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
+ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
+ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
+etcdctl --endpoints=https://127.0.0.1:2379 \
 snapshot save /var/lib/etcd/snapshot.db "
 
 {"level":"info","ts":1598380941.6584022,"caller":"snapshot/v3_snapshot.go:110","msg":"created temporary db file","path":"/var/lib/etcd/snapshot.db.part"}  
