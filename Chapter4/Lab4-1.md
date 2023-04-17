@@ -135,6 +135,14 @@ student@setX-master:~$ sudo cp /root/kubeadm-config.yaml $HOME/backup/
 student@setX-master:~$ sudo cp -r /etc/kubernetes/pki/etcd $HOME/backup/
 ```
 
+**9. リストア中に誤りがあると、クラスタが利用できなくなる場合があります。問題を起こしてクラスタを再構築することにな
+らないように、演習の最後にデータベースのリストアを試してみて下さい。リストア手順の詳細はここで確認できます。**
+
+https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster
+
+<br>
+<br>
+
 **クラスタをアップグレード**
 
 **1. まず、rootユーザーでrepositoryのpublic keyを更新後、studentユーザーに戻り、APT のパッケージメタデータを更新します。**
