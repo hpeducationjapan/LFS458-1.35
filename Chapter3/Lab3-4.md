@@ -98,7 +98,7 @@ student@setX-master:~$ kubectl get deployments nginx -o yaml
 ```
 student@setX-master:~$ kubectl get deployment nginx -o json
 ```
-![chap3-6](/uploads/236cd0fa8c7b1d59413e50bd6e10bc4d/chap3-6.png)
+![chap3-11](/uploads/de4bc2d5bd8e08b84df29a5d68eaeef6/chap3-11.png)
 
 **12. 新たにデプロイしたnginx コンテナは軽量なウェブサーバです。このウェブサーバのデフォルトのホーム画面を見るためにService を作成する必要があります。まずコマンドのヘルプを確認しましょう。出力の前半に実行例が表示されます。**
 ```
