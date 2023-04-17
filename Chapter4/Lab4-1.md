@@ -460,4 +460,4 @@ worker Ready  <none>               8h  v1.24.1
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter4/Lab4-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter4/Lab4-2.md)
