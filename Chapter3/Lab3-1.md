@@ -217,12 +217,12 @@ root@setX-master:~# apt-get update
 < 省略>
 ```
 
-**17. ソフトウェアをインストールします。**
+**17. Kubernetesソフトウェアをインストールします。**
 
 頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。   
 
 ```
-root@setX-master:~# apt-get install -y kubeadm=1.23.1-00 kubelet=1.23.1-00 kubectl=1.23.1-00
+root@setX-master:~# apt-get install -y kubeadm=1.25.1-00 kubelet=1.25.1-00 kubectl=1.25.1-00
 
 < 省略>
 ```
@@ -236,11 +236,13 @@ kubectl set on hold.
 
 **18. Container Networking Interface (CNI) としてどの Pod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では 1 つのクラスタにつき、Pod ネットワークは 1 つしか作成できません。今現在 CNI-Genie プロジェクトがこの改善に取り組んでいます。**
 
-コンテナ間・Pod 間・Pod と Service 間・外部ネットワークと Service 間の通信ができるネットワークが必要です。Dockerはdocker0 仮想ブリッジとveth 仮想インターフェイスを利用しており、通信するためにはそのホストで作業する必要があります。
-本トレーニングで後ほど必要になる Network Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトでは CNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待する IPv4 アドレス範囲を設定ファイル内から探します。
+コンテナ間・Pod 間・Pod と Service 間・外部ネットワークと Service 間の通信ができるネットワークが必要です。本トレーニングで後ほど必要になる Network Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトでは CNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待する IPv4 アドレス範囲を設定ファイル内から探します。
+
+Cilium ネットワークプラグインは人気を集めており、eBPF などを含む非常に多くにオプションがあります。現時点では、試験はまだ Calico を参照しています。もしも演習を二回試したい場合は、代わりに Cilium をインストールする方法が付録に記載されています。
+
 
 ```
-root@setX-master:~# wget https://docs.projectcalico.org/manifests/calico.yaml
+root@setX-master:~# wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 
 ```
 **19. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
