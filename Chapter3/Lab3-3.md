@@ -97,9 +97,9 @@ UNKNOWN group default qlen 1000
 
 **7. Containerd はruntime-endpoint の古い記法を未だ利用している場合があります。unix//: のような宣言されていないリソースタイプに関するエラーが見られるかもしれません。crictl 設定を更新します。設定可能な内容が多数あります。一つを設定し、作成された設定ファイルを確認します。**
 ```
-student@cp:~$ sudo crictl config --set runtime-endpoint=unix:///run/containerd/containerd.sock --set image-endpoint=unix:///run/containerd/containerd.sock
+student@setX-master:~$ sudo crictl config --set runtime-endpoint=unix:///run/containerd/containerd.sock --set image-endpoint=unix:///run/containerd/containerd.sock
 
-student@cp:~$ sudo cat /etc/crictl.yaml
+student@setX-master:~$ sudo cat /etc/crictl.yaml
 
 runtime-endpoint: "unix:///run/containerd/containerd.sock"
 image-endpoint: "unix:///run/containerd/containerd.sock"
