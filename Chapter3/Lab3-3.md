@@ -40,10 +40,10 @@ Taints:         node-role.kubernetes.io/master:NoSchedule
 Taints:         <none>
 ```
 ```
-student@setX-master:~$ kubectl taint nodes --all node-role.kubernetes.io/master-
+student@setX-master:~$ kubectl taint nodes --all node-role.kubernetes.io/control-plane-
 
 node/master untainted  
-error: taint "node-role.kubernetes.io/master:" not found 
+error: taint "node-role.kubernetes.io/control-plane" not found 
 ```
 
 **4. DNS とCalico の使用準備が完了しているかどうかを確認します。すべてのステータスがRunning となっているはずです。Pending からの移行には1～2 分かかる場合もあります。**  
