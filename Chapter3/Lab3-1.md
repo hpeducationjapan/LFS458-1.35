@@ -168,14 +168,24 @@ kernel.kptr_restrict = 1
 
 **12. ソフトウェアのインストールに必要な鍵をインストールします**
 ```
-root@setX-master:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+root@setX-master:~# sudo mkdir -p /etc/apt/keyrings
+root@setX-master:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+| sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 
-OK
+root@setX-master:~# echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
 ```
 
 **13. containerd をインストールします**
 ```
-root@setX-master:~# apt install containerd -y
+root@setX-master:~# apt-get update && apt-get install containerd.io -y
+root@setX-master:~# containerd config default | tee /etc/containerd/config.toml
+root@setX-master:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
+root@setX-master:~# systemctl restart containerd
+
 
 Reading package lists... Done
 Building dependency tree
