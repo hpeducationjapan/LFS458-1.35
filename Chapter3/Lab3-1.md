@@ -309,7 +309,7 @@ root@setX-master:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | t
 
 (teeを使い、のちの確認のために出力を保存します。)
 
-[init] Using Kubernetes version: v1.23.1
+[init] Using Kubernetes version: v1.25.1
 [preflight] Running pre-flight checks
 [WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the
 Docker cgroup driver. The recommended driver is "systemd".
