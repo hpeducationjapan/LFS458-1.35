@@ -53,4 +53,4 @@ student@setX-master:~$ kill 22500
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter6/Lab6-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter6/Lab6-3.md)
