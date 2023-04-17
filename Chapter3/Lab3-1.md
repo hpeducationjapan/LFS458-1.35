@@ -40,14 +40,10 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 $ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.26.1_SOLUTIONS.tar.xz \
 --user=LFtraining --password=Penguin2014
 
-$ tar -xvf LFS458-JP_V1.26.1_SOLUTIONS.tar.bz2
+$ tar -xvf tar -xvf LFS458-JP_V1.26.1_SOLUTIONS.tar.xz
  
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
-
-**Bionic**
-
-Ubuntu 18 bionic が一般的な環境となってきましたが、この資料の執筆時点では一致するバイナリがKubernetes レポジトリ内に存在しません。アップデートが提供されるまでは、Ubuntu 16 xenial 用のバイナリを利用することも可能です。  
 
 <br>
 <br>
