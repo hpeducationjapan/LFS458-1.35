@@ -12,7 +12,7 @@ student@setX-master:~$ vim ds.yaml
 
 ![chap7-2](/uploads/64cb53689fa1b623f8737e19e53e9a46/chap7-2.png)
 
-[ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter7/labfiles/ds.yaml)
+[ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter7/labfiles/ds.yaml)
 
 
 **2. DaemonSet を作成し、状態を確認します。クラスタ内のノード1 つにつきPod が1 つあるはずです。**
@@ -44,4 +44,4 @@ Image: nginx:1.15.1
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter7/Lab7-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter7/Lab7-3.md)
