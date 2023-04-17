@@ -252,7 +252,7 @@ root@setX-master:~# wget https://raw.githubusercontent.com/projectcalico/calico/
 ```
 root@setX-master:~# less calico.yaml
 ```
-![chap3-10](/uploads/a18123c0a930bdae1a5b0f871d34b53e/chap3-10.png)
+![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
 
 [calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter3/labfiles/calico.yaml)
 
@@ -295,7 +295,7 @@ root@setX-master:~# vim /etc/hosts
 root@setX-master:~# vim kubeadm-config.yaml
 
 ```
-![chap3-9](/uploads/33743e27ad7b5bfd5469c72ced4a0cb9/chap3-9.png)
+![chap3-10](/uploads/a18123c0a930bdae1a5b0f871d34b53e/chap3-10.png)
 
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
  
