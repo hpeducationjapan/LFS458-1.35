@@ -12,17 +12,15 @@
 (a) student@setX-worker:~$ sudo -i
 (b) root@setX-worker:~# apt-get update && apt-get upgrade -y
 ```
-< 再度、サービスの再起動を許可し、現在ローカルにインストールされているバージョンを維持します>  
+< 質問された場合、サービスの再起動を許可し、現在ローカルにインストールされているバージョンを維持します>  
 
 ```
 (c) containerd エンジンをインストールし、依存ソフトウェアとともに起動します
 
-root@setX-worker:~# sudo apt install curl apt-transport-https vim git wget gnupg2 software-properties-common apt-transport-https ca-certificates uidmap -y
+root@setX-worker:~# sudo apt install curl apt-transport-https vim git wget gnupg2 software-properties-common ca-certificates uidmap -y
 
 root@setX-worker:~# sudo swapoff -a
-
 root@setX-worker:# sudo modprobe overlay
-
 root@setX-worker:# sudo modprobe br_netfilter
 
 root@setX-worker:# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
@@ -33,9 +31,15 @@ EOF
 
 root@setX-worker:# sudo sysctl --system
 
-root@setX-worker:# curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+root@setX-worker:~# sudo mkdir -p /etc/apt/keyrings
+root@setX-worker:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+| sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 
-root@setX-worker:# apt install containerd -y
+root@setX-worker:~# echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
 
 (d) Kubernetes リポジトリを追加します
 
@@ -51,7 +55,7 @@ root@setX-worker:~# apt-get update
 
 (f) リポジトリを更新し、Kubernetes ソフトウェアをインストールします。コントロールプレーンのバージョンと必ず一致させて下さい。
 
-root@setX-worker:~# apt-get install -y kubeadm=1.23.1-00 kubelet=1.23.1-00 kubectl=1.23.1-00
+root@setX-worker:~# apt-get install -y kubeadm=1.25.1-00 kubelet=1.25.1-00 kubectl=1.25.1-00
 
 (g) システム更新時にバージョンが維持されるようにします
 
