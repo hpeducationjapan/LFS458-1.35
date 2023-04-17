@@ -37,8 +37,10 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-$ wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.24.1-u1_SOLUTIONS.tar.xz --user=LFtraining --password=Penguin2014
-$ tar -xvf LFS458-JP_V1.24.1-u1_SOLUTIONS.tar.xz
+wget https://training.linuxfoundation.org/cm/LFS458-JP/LFS458-JP_V1.26.1_SOLUTIONS.tar.xz \
+--user=LFtraining --password=Penguin2014
+
+$ tar -xvf LFS458-JP_V1.26.1_SOLUTIONS.tar.bz2
  
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
