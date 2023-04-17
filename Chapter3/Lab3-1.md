@@ -245,7 +245,7 @@ root@setX-master:~# less calico.yaml
 ```
 ![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
 
-[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter3/labfiles/calico.yaml)
+[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter3/labfiles/calico.yaml)
 
 **20. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
@@ -288,7 +288,7 @@ root@setX-master:~# vim kubeadm-config.yaml
 ```
 ![chap3-9](/uploads/33743e27ad7b5bfd5469c72ced4a0cb9/chap3-9.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
  
 
 **23. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
@@ -402,4 +402,4 @@ kind: InitConfiguration
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.24/-/blob/main/Chapter3/Lab3-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter3/Lab3-2.md)
