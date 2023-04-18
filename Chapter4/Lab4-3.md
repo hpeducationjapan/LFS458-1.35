@@ -45,7 +45,7 @@ No resources found in default namespace.
 student@setX-master:~$ kubectl get LimitRange --all-namespaces  
 
 NAMESPACE         NAME                 CREATED AT
-low-usage-limit   low-resource-range   2019-01-08T17:54:22
+low-usage-limit   low-resource-range   2023-04-18T01:19:31Z
 ```
 
 **5. namespace 内に新しいDeployment を作成します。**
