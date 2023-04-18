@@ -24,33 +24,33 @@ hog    1/1     1            1           13s
 ```
 student@setX-master:~$ kubectl describe deployment hog
 
-Name:                   hog
-Namespace:              default
-CreationTimestamp:      Tue, 08 Jan 2019 17:01:54 +0000
-Labels:                 app=hog
-Annotations:            deployment.kubernetes.io/revision: 1
-< 省略>
+Name: hog
+Namespace: default
+CreationTimestamp: Thu, 23 Feb 2023 10:15:53 +0000
+Labels: app=hog
+Annotations: deployment.kubernetes.io/revision: 1
+< 省略 >
 ```
 ```
 student@setX-master:~$ kubectl get deployment hog -o yaml
 
 apiVersion: apps/v1
 kind: Deployment
-metadata:
-< 省略>
+Metadata:
+< 省略 >
   template:
-    metadata:
-      creationTimestamp: null
-      labels:
-        app: hog
-    spec:
-      containers:
-      - image: vish/stress
-        imagePullPolicy: Always
-        name: stress
-        resources: {}
-        terminationMessagePath: /dev/termination-log
-< 省略>
+  metadata:
+    creationTimestamp: null
+    labels:
+      app: hog
+  spec:
+    containers:
+    - image: vish/stress
+      imagePullPolicy: Always
+      name: stress
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+< 省略 >
 ```
 
 **3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。**
