@@ -47,7 +47,7 @@ first.yamlが存在しない場合はそのまま以下を実行して、ファ�
 
 student@setX-master:~$ vim nfs-pod.yaml
 ```
-![chap8-8](/uploads/164aac5975eff4cfe37420db6611ff4c/chap8-8.png)
+![chap8-14](/uploads/6a985c7b37c7e7bd8009f4cbf3266da4/chap8-14.png)
 
 [nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/labfiles/nfs-pod.yaml)
 
