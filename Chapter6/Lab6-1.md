@@ -26,11 +26,11 @@ clusters:
 
 **2. 最近のリリースでは、Kubernetes によるトークンシークレットの作成は、もはや自動ではありません。そのため、ユーザが望むとおりに設計する必要があります。以下に示すコマンドを利用して、トークンを作成します。**
 ```
-student@cp:~$ export token=$(kubectl create token default)
+student@setX-master:~$ export token=$(kubectl create token default)
 ```
 **3. クラスタから基本的な API の情報を取得できるかを試します。サーバ名、ポート番号、トークンを渡します。また、-k オプションを利用することで証明書を利用する必要がなくなります。**
 ```
-student@cp:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
+student@setX-master:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
 
 {
   "kind": "APIGroupList",
@@ -48,7 +48,7 @@ student@cp:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $toke
 
 **4. 同じコマンドで、今度は API v1 の情報を表示します。ただし、パスが/apis から/api/v1 に変わっていることに注意しましょう。**
 ```
-student@cp:~$ curl https://k8scp:6443/api/v1 --header "Authorization: Bearer $token" -k
+student@setX-master:~$ curl https://k8scp:6443/api/v1 --header "Authorization: Bearer $token" -k
 
 < 省略>
 ```
