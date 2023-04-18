@@ -218,6 +218,8 @@ student@setX-master:~$ cp job.yaml cronjob.yaml
 ```
 
 **2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。**
+
+** 注意：テキストではCronJobのApiVersionがbatch/v1beta1と記載されていますが、Kubernetes V1.5からbatch/v1に変更になりました。cronjob.yamlリンクを参照して下さい。**
 ```
 student@setX-master:~$ vim cronjob.yaml
 ```
