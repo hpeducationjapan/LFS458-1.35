@@ -156,16 +156,17 @@ Get:5 http://security.ubuntu.com/ubuntu bionic-security InRelease [88.7 kB]
 <省略>
 ```
 
-**2. 利用可能なパッケージを確認します。一覧が長くなるため、上下にスクロールして最近のバージョンを探します。現在インストールされているバージョンの次のフルバージョンを選択してください。例えば、前の演習で1.23.1 を使ってクラスタを構築した場合は、1.24.1 を選択します。1.27.1 を使った場合は、1.28.1 を選択します。1.29.1 を使った場合は、1.30.1 を選択することになります。"madison" という用語が使われているのは、madison と呼ばれる Debian のツールが基となっています。**
+**2. 利用可能なパッケージを確認します。一覧が長くなるため、上下にスクロールして最近のバージョンを探します。現在インストールされているバージョンの次のフルバージョンを選択してください。例えば、前の演習で1.24.1 を使ってクラスタを構築した場合は、1.25.1 を選択します。1.27.1 を使った場合は、1.28.1 を選択します。1.29.1 を使った場合は、1.30.1 を選択することになります。"madison" という用語が使われているのは、madison と呼ばれる Debian のツールが基となっています。**
 ```
 student@setX-master:~$ sudo apt-cache madison kubeadm
 
-kubeadm | 1.24.3-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.24.2-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.24.1-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.24.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.23.9-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-kubeadm | 1.23.8-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.26.1-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.26.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.25.9-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.25.8-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.25.7-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.25.6-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm |  1.25.5-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
 < 省略 >
 
 ```  
@@ -178,7 +179,7 @@ student@setX-master:~$ sudo apt-mark unhold kubeadm
 Canceled hold on kubeadm.
 ```
 ```
-student@setX-master:~$  sudo apt-get install -y kubeadm=1.24.1-00
+student@setX-master:~$  sudo apt-get install -y kubeadm=1.26.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -193,11 +194,11 @@ student@setX-master:~$ sudo apt-mark hold kubeadm
  kubeadm set on hold. 
 ```
 
-**5. インストールされたKubeadm のバージョンを確認します。**
+**5. インストールされたKubeadm のバージョンを確認します。先ほどインストールした新しいバージョンが表示されるはずです。**
 ```
 student@setX-master:~$ sudo kubeadm version
 
-kubeadm version: &version.Info{Major:"1", Minor:"24", GitVersion:"v1.24.1", GitCommit:"3ddd0f45aa91e2f30c70734b175631bec5b5825a", GitTreeState:"clean", BuildDate:"2022-05-24T12:24:38Z", GoVersion:"go1.18.2", Compiler:"gc", Platform:"linux/amd64"}
+kubeadm version: &version.Info{Major:"1", Minor:"26", GitVersion:"v1.26.1", GitCommit:"8f94681cd294aa8cfd3407b8191f6c70214973a4", GitTreeState:"clean", BuildDate:"2023-01-18T15:56:50Z", GoVersion:"go1.19.5", Compiler:"gc", Platform:"linux/amd64"}
 
 ``` 
   
@@ -214,10 +215,10 @@ evicting pod kube-system/coredns-66bff467f8-q5ms8
 pod/calico-kube-controllers-5447dc9cbf-6d7nw evicted
 pod/coredns-66bff467f8-brl45 evicted
 pod/coredns-66bff467f8-q5ms8 evicted
-node/k8scp evicted
+node/setX-master drained
 ```
 
-**7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。利用している.1 アップデートよりも新しいバージョンが利用か可能かもしれませんが。前の演習でクラスタを 1.22.1 を使って構築した場合は1.23.1 を利用します。1.24.1 を使って構築した場合は 1.25.1 に更新します。出力を確認し、アップデートによる変更を確認しましょう。**
+**7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。利用している.1 アップデートよりも新しいバージョンが利用か可能かもしれませんが。前の演習でクラスタを 1.25.1 を使って構築した場合は1.26.1 を利用します。1.26.1 を使って構築した場合は 1.27.1 に更新します。出力を確認し、アップデートによる変更を確認しましょう。**
 ```
 student@setX-master:~$ sudo kubeadm upgrade plan
 
@@ -227,38 +228,37 @@ student@setX-master:~$ sudo kubeadm upgrade plan
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
 [upgrade] Fetching available versions to upgrade to
-[upgrade/versions] Cluster version: v1.23.1
-[upgrade/versions] kubeadm version: v1.24.1
-[upgrade/versions] Target version: v1.24.3
-[upgrade/versions] Latest version in the v1.22 series: v1.23.9
+[upgrade/versions] Cluster version: v1.25.1
+[upgrade/versions] kubeadm version: v1.26.1
+[upgrade/versions] Target version: v1.26.1
+[upgrade/versions] Latest version in the v1.24 series: v1.25.6
 < 省略 >
 
 ```
   
-**8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、yes を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
+**8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、、yes に相当する y を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
 ```
-student@setX-master:~$ sudo kubeadm upgrade apply v1.24.1
+student@setX-master:~$ sudo kubeadm upgrade apply v1.26.1
 
 [upgrade/config] Making sure the configuration is correct:
 [upgrade/config] Reading configuration from the cluster...
-[upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm
-,→ kubeadm-config -o yaml'
+[upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
-[upgrade/version] You have chosen to change the cluster version to "v1.24.1"
-[upgrade/versions] Cluster version: v1.23.1
-[upgrade/versions] kubeadm version: v1.24.1
+[upgrade/version] You have chosen to change the cluster version to "v1.26.1"
+[upgrade/versions] Cluster version: v1.25.1
+[upgrade/versions] kubeadm version: v1.26.1
 [upgrade/confirm] Are you sure you want to proceed with the upgrade? [y/N]: y #<--- y を入力
 [upgrade/prepull] Pulling images required for setting up a Kubernetes cluster
 [upgrade/prepull] This might take a minute or two, depending on the speed of your internet connection
 [upgrade/prepull] You can also perform this action in beforehand using 'kubeadm config images pull'
-[upgrade/apply] Upgrading your Static Pod-hosted control plane to version "v1.24.1" (timeout: 5m0s).a
+[upgrade/apply] Upgrading your Static Pod-hosted control plane to version "v1.26.1" (timeout: 5m0s).a
 < 省略 >
 
-[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.24.1". Enjoy!
+[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.26.1". Enjoy!
 
-[upgrade/kubelet] Now that your control plane is upgraded, please proceed with
-upgrading your kubelets if you haven't already done so.
+[upgrade/kubelet] Now that your control plane is upgraded, please proceed with upgrading your kubelets if you haven't already done so.
+
 ```
    
 **9. projectcalico.org やその他のCNI について、更新に対応するバージョンを確認します。apply コマンドが何かしらの情報を表示する場合がありますが、Kubernetes に直接関連しないプロジェクトについても、新しいバージョンに対応するよう、アップデートする必要があります。**
@@ -267,9 +267,9 @@ upgrading your kubelets if you haven't already done so.
 ```
 student@setX-master:~$ kubectl get node
 
-NAME   STATUS                   ROLES                AGE   VERSION
-k8scp  Ready,SchedulingDisabled control-plane,master 7h48m v1.23.1
-worker Ready                    <none>               7h46m v1.23.1
+NAME           STATUS                     ROLES           AGE   VERSION
+setX-master   Ready,SchedulingDisabled   control-plane   18h   v1.25.1
+setX-worker   Ready                      <none>          18h   v1.25.1
 ```
 
 **11. kubelet とkubectl の固定を解除します。**
@@ -282,7 +282,7 @@ student@setX-master:~$ sudo apt-mark unhold kubelet kubectl
 
 **12. 両方のパッケージを、kubeadm と同じバージョンに更新します。**
 ```
-student@setX-master:~$ sudo apt-get install -y kubelet=1.24.1-00 kubectl=1.24.1-00
+student@setX-master:~$ sudo apt-get install -y kubelet=1.26.1-00 kubectl=1.26.1-00
 
 Reading package lists... Done
 Building dependency tree
@@ -309,12 +309,12 @@ student@setX-master:~$ sudo systemctl restart kubelet
 ```
 student@setX-master:~$ kubectl get node
 
-NAME   STATUS                   ROLES                AGE   VERSION
-k8scp  Ready,SchedulingDisabled control-plane,master 7h50m v1.24.1
-worker Ready                    <none>               7h48m v1.23.1
+NAME           STATUS                     ROLES           AGE   VERSION
+setX-master   Ready,SchedulingDisabled   control-plane   18h   v1.26.1
+setX-worker   Ready                      <none>          18h   v1.25.1
 ```
 
-**16. コントロールプレーンノードをスケジュール可能にします。**
+**16. コントロールプレーンノードをスケジュール可能にします。ノード名は実際の環境のノード名に一致するように変更して下さい。**
 ```
 student@setX-master:~$ kubectl uncordon setX-master
 
@@ -325,9 +325,9 @@ node/setX-master uncordoned
 ```
 student@setX-master:~$ kubectl get node
 
-NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 8h  v1.24.1
-worker Ready  <none>               8h  v1.23.1
+NAME           STATUS   ROLES           AGE   VERSION
+setX-master   Ready    control-plane   18h   v1.26.1
+setX-worker   Ready    <none>          18h   v1.25.1
 ```
 
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをコントロールプレーンノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
