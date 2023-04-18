@@ -337,26 +337,13 @@ student@setX-worker:~$ sudo apt-mark unhold kubeadm
 Canceled hold on kubeadm. 
 ```
 
-**19. kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。その前にrootユーザーでrepositoryのpublic keyを更新しておきます。**
+**19. kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。**
 ```
-student@setX-worker:~$ sudo -i
-
-root@setX-worker:~# curl -O https://packages.cloud.google.com/apt/doc/apt-key.gpg && apt-key add apt-key.gpg
-
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  1210  100  1210    0     0  18615      0 --:--:-- --:--:-- --:--:-- 18615
-OK
-
-
-root@setX-worker:~# exit
-
-
-student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.24.1-00
+student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.26.1-00
 
 < 省略>
 
-Setting up kubeadm (1.24.1-00) ...
+Setting up kubeadm (1.26.1-00) ...
 ```
   
 **20. パッケージを再度固定します。**
@@ -370,7 +357,7 @@ kubeadm set on hold.
 ```
 student@setX-master:~$ kubectl drain setX-worker --ignore-daemonsets
 
-node/worker cordoned
+node/setX-worker cordoned
 WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-nwm8w, kube-system/kube-proxy-66sh2
 evicting pod default/before-688b465898-2sdx7
 evicting pod default/after-6967f9db5-ws852
@@ -379,7 +366,7 @@ evicting pod kube-system/calico-kube-controllers-5447dc9cbf-5j947
 
 pod/coredns-66bff467f8-nxclf evicted
 pod/calico-kube-controllers-5447dc9cbf-5j947 evicted
-node/worker evicted
+node/setX-worker drained
 ```
 
 **22. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
@@ -387,8 +374,7 @@ node/worker evicted
 student@setX-worker:~$ sudo kubeadm upgrade node
 
 [upgrade] Reading configuration from the cluster...
-[upgrade] FYI: You can look at this config file with 'kubectl -n kube-system get cm
-kubeadm-config -o yaml'
+[upgrade] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
 [preflight] Running pre-flight checks
 [preflight] Skipping prepull. Not a control plane node.
 [upgrade] Skipping phase. Not a control plane node.
@@ -405,15 +391,15 @@ Canceled hold on kubelet.
 Canceled hold on kubectl. 
 ```
 ```
-student@setX-worker:~$ sudo apt-get install -y kubelet=1.24.1-00 kubectl=1.24.1-00
+student@setX-worker:~$ sudo apt-get install -y kubelet=1.26.1-00 kubectl=1.26.1-00
 
 Reading package lists... Done
 Building dependency tree
 
 < 省略>
 
-Setting up kubelet (1.24.1-00) ...
-Setting up kubectl (1.24.1-00) ...
+Setting up kubelet (1.26.1-00) ...
+Setting up kubectl (1.26.1-00) ...
 ```
   
 **24. 通常のアップデートにてパッケージが更新されないようにします。**
@@ -434,9 +420,9 @@ student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 student@setX-master:~$ kubectl get node
 
-NAME   STATUS                   ROLES                AGE VERSION
-k8scp  Ready                    control-plane,master 8h  v1.24.1
-worker Ready,SchedulingDisabled <none>               8h  v1.24.1
+NAME           STATUS                     ROLES           AGE   VERSION
+setX-master   Ready                      control-plane   18h   v1.26.1
+setX-worker   Ready,SchedulingDisabled   <none>          18h   v1.26.1
 ```
   
 **27. Pod をWorker ノード上に配置可能にします。**
@@ -450,9 +436,9 @@ node/setX-worker uncordoned
 ```
 student@setX-master:~$ kubectl get nodes
 
-NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 8h  v1.24.1
-worker Ready  <none>               8h  v1.24.1
+NAME           STATUS   ROLES           AGE   VERSION
+setX-master   Ready    control-plane   19h   v1.26.1
+setX-worker   Ready    <none>          18h   v1.26.1
 ```
 
 以上
