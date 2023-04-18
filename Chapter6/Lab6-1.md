@@ -24,47 +24,13 @@ clusters:
 < 省略>
 ```
 
-**2. 次に、bearer token を見つける必要があります。これはデフォルトのトークンの一部です。まずはクラスタ全体のトークン一覧を確認してから、デフォルトのnamespace のトークン一覧を確認します。クラスタの各コントローラにsecret があるはずです。**
+**2. 最近のリリースでは、Kubernetes によるトークンシークレットの作成は、もはや自動ではありません。そのため、ユーザが望むとおりに設計する必要があります。以下に示すコマンドを利用して、トークンを作成します。**
 ```
-student@setX-master:~$ kubectl get secrets --all-namespaces
-
-NAMESPACE         NAME                                             TYPE                               ...
-default           default-token-jdqp7                              kubernetes.io/service-account-token...  
-kube-public       default-token-b2prn                              kubernetes.io/service-account-token...  
-kube-system       attachdetach-controller-token-ckwvh              kubernetes.io/servic...  
-kube-system       bootstrap-signer-token-wpx66                     kubernetes.io/service-accou...
-< 省略>
+student@cp:~$ export token=$(kubectl create token default)
 ```
+**3. クラスタから基本的な API の情報を取得できるかを試します。サーバ名、ポート番号、トークンを渡します。また、-k オプションを利用することで証明書を利用する必要がなくなります。**
 ```
-student@setX-master:~$ kubectl get secrets
-
-NAME                  TYPE                                  DATA   AGE
-default-token-jdqp7   kubernetes.io/service-account-token   3      23h
-```
-
-**3. Secret の詳細を確認します。出力されているtoken: の情報が必要になります。**
-```
-student@setX-master:~$ kubectl describe secret default-token-jdqp7
-
-Name:         default-token-jdqp7
-Namespace:    default
-Labels:       <none>
-< 省略>
-token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJrdWJlcm5ldGVz  
-L3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3Bh  
-Y2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubm  
-< 省略>
-```
-
-**4. マウスでコピー＆ペースト、もしくはcut コマンドかawk コマンドを実行し、eyJh から末尾までの部分をtoken という変数に保存します。環境によってトークンのデータは異なります。また、CA 証明書の取得コマンドは正規表現を利用しているため、PDF
-からのコマンドのコピー＆ペーストが機能せず、手動での置換が必要となる場合があることに注意して下さい。**
-```
-student@setX-master:~$ export token=$(kubectl describe secret default-token-jdqp7 |grep ^token |cut -f7 -d ' ')
-```
-
-**5. クラスタから基本的なAPI の情報を取得できるかを試します。サーバ名、ポート番号、トークンを渡します。また、-k オプションを利用することで証明書を利用する必要がなくなります。**
-```
-student@setX-master:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
+student@cp:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
 
 {
   "kind": "APIGroupList",
@@ -77,16 +43,17 @@ student@setX-master:~$ curl https://k8scp:6443/apis --header "Authorization: Bea
           "groupVersion": "apiregistration.k8s.io/v1",
           "version": "v1"
 < 省略>
+
 ```
 
-**6. 同じコマンドで、今度はAPI v1 の情報を表示します。ただし、パスが/apis から/api/v1 に変わっていることに注意しましょう。**
+**4. 同じコマンドで、今度は API v1 の情報を表示します。ただし、パスが/apis から/api/v1 に変わっていることに注意しましょう。**
 ```
-student@setX-master:~$ curl https://k8scp:6443/api/v1 --header "Authorization: Bearer $token" -k
+student@cp:~$ curl https://k8scp:6443/api/v1 --header "Authorization: Bearer $token" -k
 
 < 省略>
 ```
 
-**7. 次にnamespace の一覧を取得します。エラーとなるはずです。クラスタ内のすべてのnamespace を見るためのRBAC 権限を持っていないsystem:serviceaccount:default ユーザとして閲覧しようとしているからです。**
+**5. 次にnamespace の一覧を取得します。エラーとなるはずです。クラスタ内のすべてのnamespace を見るためのRBAC 権限を持っていないsystem:serviceaccount:default ユーザとして閲覧しようとしているからです。**
 ```
 student@setX-master:~$ curl https://k8scp:6443/api/v1/namespaces --header "Authorization: Bearer $token" -k
 
@@ -95,7 +62,7 @@ student@setX-master:~$ curl https://k8scp:6443/api/v1/namespaces --header "Autho
 < 省略>
 ```
 
-**8. Pod に含まれている証明書を活用してAPI を利用することができます。**
+**6. Pod に含まれている証明書を活用してAPI を利用することができます。**
 
 証明書は/var/run/secrets/kubernetes.io/serviceaccount/ というディレクトリ以下に自動的に配置されていて、Podから利用できるようになっています。シンプルなPod をデプロイしてリソースを見ていきます。tokenファイルを開くと、$token 変数に設定した値と同じであることが確認できます。busybox コンテナに対して-i で標準入力を開き、-t でターミナルを割り当てます。ターミナルを終了してもコンテナは再起動せず、Pod は「Completed」状態となります。  
 ```
@@ -114,7 +81,7 @@ ca.crt namespace token
 
 **コンテナ内ここまで**
 
-**9. 最後にbusybox Pod を削除します。**
+**7. 最後にbusybox Pod を削除します。**
 ```
 student@setX-master:~$ kubectl delete pod busybox
 
