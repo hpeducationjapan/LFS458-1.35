@@ -145,19 +145,8 @@ https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#rest
 
 **[クラスタをアップグレード]**
 
-**1. まず、rootユーザーでrepositoryのpublic keyを更新後、studentユーザーに戻り、APT のパッケージメタデータを更新します。**
+**1. まず、APT のパッケージメタデータを更新します。**
 ```
-student@setX-master:~$ sudo -i
-root@setX-master:~# curl -O https://packages.cloud.google.com/apt/doc/apt-key.gpg && apt-key add apt-key.gpg
-
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  1210  100  1210    0     0  18615      0 --:--:-- --:--:-- --:--:-- 18615
-OK
-
-root@setX-master:~# exit
-
-
 student@setX-master:~$ sudo apt update
 
 Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease
