@@ -217,9 +217,8 @@ CronJob は、指定した時間にバッチJob を実行するための監視�
 student@setX-master:~$ cp job.yaml cronjob.yaml
 ```
 
-**2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。**
-
-** 注意：テキストではCronJobのApiVersionがbatch/v1beta1と記載されていますが、Kubernetes V1.5からbatch/v1に変更になりました。cronjob.yamlリンクを参照して下さい。**
+**2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。
+(注意：テキストではCronJobのApiVersionがbatch/v1beta1と記載されていますが、Kubernetes V1.25からbatch/v1に変更になりました。cronjob.yamlリンクを参照して下さい。)**
 ```
 student@setX-master:~$ vim cronjob.yaml
 ```
@@ -233,10 +232,7 @@ student@setX-master:~$ vim cronjob.yaml
 student@setX-master:~$ kubectl create -f cronjob.yaml
 
 cronjob.batch/sleepy created
-```
-Warning: batch/v1beta1 CronJob is deprecated in v1.24+, unavailable in v1.25+; use batch/v1 CronJob  
-が表示された後でCronJobが作成されます。将来 batch/v1beta1 で Cronjob は使えなくなります。  
-batch/v1 を使うとワーニングは表示されなくなります。  
+``` 
 
 ```
 student@setX-master:~$ kubectl get cronjobs.batch
