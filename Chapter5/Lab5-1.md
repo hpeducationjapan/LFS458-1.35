@@ -28,7 +28,7 @@ UZ3MHhPREV5TVRNeE56UTJNelJhTURReApGekFWQmdOVkJBb1REbk41YzNS
 
 **3. ほぼ同じコマンドですが、今回はclient-key-data をkey 変数に設定します。**
 ```
-student@setX-master:~$  export key=$(grep client-key-data $HOME/.kube/config |cut -d " " -f 6)
+student@setX-master:~$ export key=$(grep client-key-data $HOME/.kube/config |cut -d " " -f 6)
 student@setX-master:~$ echo $key
 
 < 省略>
