@@ -201,9 +201,9 @@ student@setX-master:~$ kubectl describe pod ds-two-10khc |grep Image:
 Image: nginx:1.15.1 
 ```
 
-**16. 設定ファイルを修正し、イメージを1.16.1-alpine のような新しいバージョンに設定しましょう。--record オプションを含めます。**
+**16. 設定ファイルを修正し、新しいバージョンに設定しましょう。**
 ```
-student@setX-master:~$ kubectl edit ds ds-two --record
+student@setX-master:~$ kubectl edit ds ds-two
 
 ....  
   - image: nginx:1.16.1-alpine  
@@ -248,7 +248,7 @@ student@setX-master:~$ kubectl rollout history ds ds-two
 daemonsets "ds-two"  
 REVISION  CHANGE-CAUSE
 1         <none>
-2         kubectl edit ds ds-two --record=true
+2         <none>
 
 ```
 
