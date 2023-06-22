@@ -7,7 +7,7 @@ Accounting namespace に作成しました。Ubuntu を使ってテスト用の�
 student@setX-master:~$ vim nettool.yaml
 ```
 
-![chap9-3](/uploads/d79556d2d1cff8896d2e64e59a0fdc0f/chap9-3.png)
+![chap9-6](/uploads/040ba2683cbff57446601823b3cb20a8/chap9-6.png)
 
 [nettool.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter9/labfiles/nettool.yaml)
 
