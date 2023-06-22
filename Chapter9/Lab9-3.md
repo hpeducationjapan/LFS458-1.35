@@ -382,7 +382,7 @@ root@ubuntu:/# dig nginx.test.io
 ;nginx.test.io. IN A
 
 ;; ANSWER SECTION:
-nginx.
+nginx.test.io. 30 IN A 10.104.248.141
 ....
 ```
 
