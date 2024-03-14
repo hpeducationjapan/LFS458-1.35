@@ -78,8 +78,8 @@ Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.
 
 基本的に入力は求められませんが、いくつか必要となるかもしれません。必要なら、再起動を許可し、現在ローカルにインストールされているバージョンを維持します。まずyes を入力し、それから2 を入力します。  
 ```
-student@setX-master:~$ sudo -i
-root@setX-master:~# apt-get update && apt-get upgrade -y
+student@setX-cp:~$ sudo -i
+root@setX-cp:~# apt-get update && apt-get upgrade -y
 
 < 省略>  
 You can choose this option to avoid being prompted; instead,  
@@ -109,7 +109,7 @@ What do you want to do about modified configuration file sshd_config? 2
 **5. nano(使い勝手の良いエディタ)、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習で
 は vim を使います。**
 ```
-root@setX-master:~# apt-get install -y vim
+root@setX-cp:~# apt-get install -y vim
 
 < 省略>
 ```
@@ -120,7 +120,7 @@ root@setX-master:~# apt-get install -y vim
 
 **7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は省略可能です。**
 ```
-root@setX-master:~# apt install curl apt-transport-https vim git wget gnupg2 \
+root@setX-cp:~# apt install curl apt-transport-https vim git wget gnupg2 \
 software-properties-common apt-transport-https ca-certificates uidmap -y
 
 < 省略 >
@@ -128,19 +128,19 @@ software-properties-common apt-transport-https ca-certificates uidmap -y
 
 **8. swap を無効化していない場合は、無効化してください。クラウドプロバイダーは、swap をイメージ内で無効化しています。**
 ```
-root@setX-master:~# swapoff -a
+root@setX-cp:~# swapoff -a
 ```
 
 **9. 下記の手順により、モジュールが利用可能になるよう、ロードします。**
 ```
-root@setX-master:~# modprobe overlay
+root@setX-cp:~# modprobe overlay
 
-root@setX-master:~# modprobe br_netfilter
+root@setX-cp:~# modprobe br_netfilter
 ```
 
 **10. Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェルが大なり記号 (>) を付加することに注意して下さい。**
 ```
-root@setX-master:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
+root@setX-cp:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
@@ -151,7 +151,7 @@ net.ipv4.ip_forward = 1
 
 **11. 変更が現在のカーネルでも利用されるようにします**
 ```
-root@setX-master:~# sysctl --system
+root@setX-cp:~# sysctl --system
 
 * Applying /etc/sysctl.d/10-console-messages.conf ...
 kernel.printk = 4 4 1 7
@@ -165,11 +165,11 @@ kernel.kptr_restrict = 1
 
 **12. ソフトウェアのインストールに必要な鍵をインストールします**
 ```
-root@setX-master:~# sudo mkdir -p /etc/apt/keyrings
-root@setX-master:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+root@setX-cp:~# sudo mkdir -p /etc/apt/keyrings
+root@setX-cp:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
 | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 
-root@setX-master:~# echo \
+root@setX-cp:~# echo \
 "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
 https://download.docker.com/linux/ubuntu \
 $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
@@ -178,10 +178,10 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 
 **13. containerd をインストールします**
 ```
-root@setX-master:~# apt-get update && apt-get install containerd.io -y
-root@setX-master:~# containerd config default | tee /etc/containerd/config.toml
-root@setX-master:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
-root@setX-master:~# systemctl restart containerd
+root@setX-cp:~# apt-get update && apt-get install containerd.io -y
+root@setX-cp:~# containerd config default | tee /etc/containerd/config.toml
+root@setX-cp:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
+root@setX-cp:~# systemctl restart containerd
 
 
 Reading package lists... Done
@@ -195,21 +195,21 @@ The following packages were automatically installed and are no longer required:
 
 tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 20.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。これはタブまたはスペースで4 つに区切られた1 行であることに注意しましょう。  
 ```
-root@setX-master:~# vim /etc/apt/sources.list.d/kubernetes.list
+root@setX-cp:~# vim /etc/apt/sources.list.d/kubernetes.list
 
 deb http://apt.kubernetes.io/ kubernetes-xenial main
 ```
 
 **15. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
-root@setX-master:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+root@setX-cp:~# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
 
 OK
 ```  
 
 **16. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
 ```
-root@setX-master:~# apt-get update
+root@setX-cp:~# apt-get update
 
 < 省略>
 ```
@@ -219,12 +219,12 @@ root@setX-master:~# apt-get update
 頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。   
 
 ```
-root@setX-master:~# apt-get install -y kubeadm=1.25.1-00 kubelet=1.25.1-00 kubectl=1.25.1-00
+root@setX-cp:~# apt-get install -y kubeadm=1.25.1-00 kubelet=1.25.1-00 kubectl=1.25.1-00
 
 < 省略>
 ```
 ```
-root@setX-master:~# apt-mark hold kubelet kubeadm kubectl  
+root@setX-cp:~# apt-mark hold kubelet kubeadm kubectl  
 
 kubelet set on hold.  
 kubeadm set on hold.  
@@ -239,7 +239,7 @@ Cilium ネットワークプラグインは人気を集めており、eBPF な�
 
 
 ```
-root@setX-master:~# wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
+root@setX-cp:~# wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 
 ```
 **19. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
@@ -247,7 +247,7 @@ root@setX-master:~# wget https://raw.githubusercontent.com/projectcalico/calico/
 ファイル内には多くの設定があります。少し時間を取り、ファイル全体を確認しましょう。CALICO_IPV4POOL_CIDR は、その値がいかなるものでも、次のステップで実行するkubeadm init に与える値と一致しなければいけません。インスタンスの既存の IP アドレス範囲との競合を回避します。  
 注意: デフォルト値を表すコメントがある場合があります。  
 ```
-root@setX-master:~# less calico.yaml
+root@setX-cp:~# less calico.yaml
 ```
 ![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
 
@@ -258,12 +258,12 @@ root@setX-master:~# less calico.yaml
 次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。IP アドレスを探す方法は 2 つあります。  
     
 ```
-root@setX-master:~# hostname -i
+root@setX-cp:~# hostname -i
 
 10.128.0.3
 ```
 ```
-root@setX-master:~# ip addr show
+root@setX-cp:~# ip addr show
 
 ....  
 2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc mq state UP group default qlen 1000  
@@ -277,7 +277,7 @@ valid_lft forever preferred_lft forever
 
 **21. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8scp という名前を割り当てます。**
 ```
-root@setX-master:~# vim /etc/hosts
+root@setX-cp:~# vim /etc/hosts
 
 10.128.0.3 k8scp       #<-- この行を追加
 127.0.0.1 localhost
@@ -289,7 +289,7 @@ root@setX-master:~# vim /etc/hosts
 多くのオプションが含まれていますが、containerd、Docer、cri-oで異なります。講座のアーカイブに含まれているファイルを利用して下さい。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなく/etc/hostsに追加したノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。ファイルは口座のアーカイブ内にもあります。  
 
 ```
-root@setX-master:~# vim kubeadm-config.yaml
+root@setX-cp:~# vim kubeadm-config.yaml
 
 ```
 ![chap3-10](/uploads/a18123c0a930bdae1a5b0f871d34b53e/chap3-10.png)
@@ -302,7 +302,7 @@ root@setX-master:~# vim kubeadm-config.yaml
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
 注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。    
 ```
-root@setX-master:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
+root@setX-cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
 
 (teeを使い、のちの確認のために出力を保存します。)
 
@@ -331,14 +331,14 @@ kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
 
 **24. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
-root@setX-master:~# exit
+root@setX-cp:~# exit
 logout
-student@setX-master:~$ mkdir -p $HOME/.kube
-student@setX-master:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-student@setX-master:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+student@setX-cp:~$ mkdir -p $HOME/.kube
+student@setX-cp:~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+student@setX-cp:~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 ```
-student@setX-master:~$ less .kube/config
+student@setX-cp:~$ less .kube/config
 
 apiVersion: v1  
 clusters:  
@@ -351,8 +351,8 @@ clusters:
 最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
 
 ```
-student@setX-master:~$ sudo cp /root/calico.yaml .
-student@setX-master:~$ kubectl apply -f calico.yaml
+student@setX-cp:~$ sudo cp /root/calico.yaml .
+student@setX-cp:~$ kubectl apply -f calico.yaml
 
 configmap/calico-config created  
 customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created  
@@ -365,12 +365,12 @@ customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.
 
 まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
 ```
-student@setX-master:~$ sudo apt-get install bash-completion -y
+student@setX-cp:~$ sudo apt-get install bash-completion -y
 ```
 < ログアウトしてログインし直します>  
 ```
-student@setX-master:~$ source <(kubectl completion bash)
-student@setX-master:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
+student@setX-cp:~$ source <(kubectl completion bash)
+student@setX-cp:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
 **27. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
@@ -378,20 +378,20 @@ student@setX-master:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 サブコマンドの最初の3 文字を入力してからTab キーを押します。自動補完はdefault namespace を想定します。別のnamespace で自動補完を使用するためには、最初にnamespace を入力しましょう。Tab を何度も押すと、可能な値のリストが表示されます。必要な名前が使用できるまで入力を続けます。まず現在のノードを確認し(あなたのノード名はcpで始まっていないかもしれません)、次にkube-system 内のPod を確認しましょう。  
 もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
 ```
-student@setX-master:~$ kubectl des<Tab> n<Tab><Tab> cp<Tab>
-student@setX-master:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
+student@setX-cp:~$ kubectl des<Tab> n<Tab><Tab> cp<Tab>
+student@setX-cp:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
 **28. kubeadm help コマンドを調べます。コマンドからの出力は省略しています。ヘルプトピックを確認しましょう。**
 ```
-student@setX-master:~$ kubectl help
+student@setX-cp:~$ kubectl help
 
-student@setX-master:~$ kubectl help create
+student@setX-cp:~$ kubectl help create
 ```
 
 **29. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
-student@setX-master:~$ sudo kubeadm config print init-defaults
+student@setX-cp:~$ sudo kubeadm config print init-defaults
 
 apiVersion: kubeadm.k8s.io/v1beta3
 bootstrapTokens:
