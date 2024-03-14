@@ -120,8 +120,8 @@ root@setX-cp:~# apt-get install -y vim
 
 **7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は省略可能です。**
 ```
-root@setX-cp:~# apt install curl apt-transport-https vim git wget gnupg2 \
-software-properties-common apt-transport-https ca-certificates uidmap -y
+root@setX-cp:~#  apt install curl apt-transport-https vim git wget \
+software-properties-common ca-certificates -y
 
 < 省略 >
 ```
