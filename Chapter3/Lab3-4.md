@@ -270,3 +270,5 @@ student@setX-master:~$ curl 10.100.61.122:80
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/Lab3-5.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/tree/main)
