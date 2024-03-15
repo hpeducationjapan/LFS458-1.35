@@ -5,9 +5,9 @@
 ```
 student@setX-master:~$ kubectl get node
 
-NAME   STATUS ROLES                AGE VERSION
-k8scp  Ready  control-plane,master 28m v1.23.1
-worker Ready  <none>               50s v1.23.1
+NAME          STATUS   ROLES           AGE   VERSION
+set0-cp       Ready    control-plane   13m   v1.27.11
+set0-worker   Ready    <none>          72s   v1.27.11
 ```
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
