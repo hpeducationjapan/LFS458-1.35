@@ -67,7 +67,7 @@ student@setX-master:~$ vim simpleshell.yaml
 ```
 ![chap8-1](/uploads/636b15c471c45cc0dce6eefcc42f19f9/chap8-1.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/labfiles/simpleshell-0.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/simpleshell-0.yaml)
 
 
 **5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
@@ -93,7 +93,7 @@ student@setX-master:~$ vim simpleshell.yaml
 ```
 ![chap8-2](/uploads/f52a350dd4f7b5a5af409bd1e3e0b3b7/chap8-2.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/labfiles/simpleshell-1.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/simpleshell-1.yaml)
 
 ```
 student@setX-master:~$ kubectl create -f simpleshell.yaml
@@ -122,7 +122,7 @@ student@setX-master:~$ vim car-map.yaml
 ```
 ![chap8-3](/uploads/1fcfb61e58e507d693941346e3f793a0/chap8-3.png)
 
-[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/labfiles/car-map.yaml)
+[car-map.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/car-map.yaml)
 
 
 **8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
@@ -144,7 +144,7 @@ student@setX-master:~$ vim simpleshell.yaml
 ```
 ![chap8-5](/uploads/8dc3699ae18ed83fc0568d3cf372de86/chap8-5.png)
 
-[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/labfiles/simpleshell-2.yaml)
+[simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/simpleshell-2.yaml)
 
 
 **10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
@@ -180,4 +180,4 @@ configmap "colors" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter8/Lab8-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/Lab8-2.md)
