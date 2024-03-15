@@ -233,29 +233,7 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**18. Container Networking Interface (CNI) としてどの Pod ネットワークを使うかを決定する際、想定されるクラスタへの要件を考慮して選択しましょう。現時点では 1 つのクラスタにつき、Pod ネットワークは 1 つしか作成できません。今現在 CNI-Genie プロジェクトがこの改善に取り組んでいます。**
-
-コンテナ間・Pod 間・Pod と Service 間・外部ネットワークと Service 間の通信ができるネットワークが必要です。本トレーニングで後ほど必要になる Network Policies が利用可能な、Calico をネットワークプラグインとして使用します。現在、Calico はデフォルトでは CNI を使用するデプロイを行いません。Calico のより新しいバージョンでは、メインファイルにRBAC を含んでいます。ダウンロードが完了したらコンテナでの使用を期待する IPv4 アドレス範囲を設定ファイル内から探します。
-
-Cilium ネットワークプラグインは人気を集めており、eBPF などを含む非常に多くにオプションがあります。現時点では、試験はまだ Calico を参照しています。もしも演習を二回試したい場合は、代わりに Cilium をインストールする方法が付録に記載されています。
-
-
-```
-root@setX-cp:~# wget https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
-
-```
-**19. ファイルの閲覧にはless を使用します。コンテナにアサインされたIPV4 プールを探します。**
-
-ファイル内には多くの設定があります。少し時間を取り、ファイル全体を確認しましょう。CALICO_IPV4POOL_CIDR は、その値がいかなるものでも、次のステップで実行するkubeadm init に与える値と一致しなければいけません。インスタンスの既存の IP アドレス範囲との競合を回避します。  
-注意: デフォルト値を表すコメントがある場合があります。  
-```
-root@setX-cp:~# less calico.yaml
-```
-![chap3-1](/uploads/3608bfc017d2014ade849fad22c1e97c/chap3-1.png)
-
-[calico.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/labfiles/calico.yaml)
-
-**20. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
+**18. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
 次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。IP アドレスを探す方法は 2 つあります。  
     
@@ -277,7 +255,7 @@ valid_lft forever preferred_lft forever
 ....  
 ```
 
-**21. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8scp という名前を割り当てます。**
+**19. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8scp という名前を割り当てます。**
 ```
 root@setX-cp:~# vim /etc/hosts
 
@@ -286,7 +264,7 @@ root@setX-cp:~# vim /etc/hosts
 ....
 ```
 
-**22. クラスタ用の設定ファイルを作成しましょう。***
+**20. クラスタ用の設定ファイルを作成しましょう。***
 
 多くのオプションが含まれていますが、containerd、Docer、cri-oで異なります。講座のアーカイブに含まれているファイルを利用して下さい。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなく/etc/hostsに追加したノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。ファイルは口座のアーカイブ内にもあります。  
 
@@ -299,7 +277,7 @@ root@setX-cp:~# vim kubeadm-config.yaml
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
  
 
-**23. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
+**21. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
 
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
 注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。    
@@ -308,17 +286,18 @@ root@setX-cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee k
 
 (teeを使い、のちの確認のために出力を保存します。)
 
-[init] Using Kubernetes version: v1.25.1
+[init] Using Kubernetes version: v1.27.1
 [preflight] Running pre-flight checks
-[WARNING IsDockerSystemdCheck]: detected "cgroupfs" as the
-Docker cgroup driver. The recommended driver is "systemd".
+
 < 省略 >
+
 You can now join any number of the control-plane node
 running the following command on each as root:
 kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
 --discovery-token-ca-cert-hash
 ,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd \
---control-plane --certificate-key 911d41fcada89a18210489afaa036cd8e192b1f122ebb1b79cce1818f642fab8
+--control-plane --certificate-key
+,→ 911d41fcada89a18210489afaa036cd8e192b1f122ebb1b79cce1818f642fab8
 Please note that the certificate-key gives access to cluster sensitive
 data, keep it secret!
 As a safeguard, uploaded-certs will be deleted in two hours; If
@@ -331,7 +310,7 @@ kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
 ,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd
 ```
 
-**24. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
+**22. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
 ```
 root@setX-cp:~# exit
 logout
@@ -348,22 +327,33 @@ clusters:
 < 省略>
 ```
 
-**25. クラスタにネットワークプラグインの設定を適用します。**
+**23. Container Networking Interface (CNI) にどのポッド ネットワークを使用するかを決定するには、クラスターで予想される需要を考慮する必要があります。 CNI-Genie プロジェクトはこれを変更しようとしていますが、クラスタごとに存在できるポッド ネットワークは 1 つだけです。**
 
-最初にファイルを、root 以外のユーザのカレントディレクトリにコピーすることを忘れずに。
+ネットワークでは、コンテナー間、ポッド間、ポッドからサービス、および外部からサービス間の通信が可能である必要があります。
+今回Cilium をネットワーク プラグインとして使用します。これにより、コースの後半でネットワーク ポリシーを使用できるようになります。 現在、Cilium はデフォルトの CNI ではありません。  
+
+Cilium は通常、「cilium install」または「helm install」コマンドを使用してインストールされます。 今回は、以下のコマンドを使用して作成した cilium-cni.yaml ファイルを使います。以下のコマンドを実行する必要はありません。参照用です。  
+
+$ helm repo add cilium https://helm.cilium.io/
+$ helm repo update
+$ helm template cilium cilium/cilium --version 1.14.1 \
+--namespace kube-system > cilium.yaml
+
+以下のようにcilium-cni.yaml使ってインストールします。
 
 ```
-student@setX-cp:~$ sudo cp /root/calico.yaml .
-student@setX-cp:~$ kubectl apply -f calico.yaml
+student@setX-cp:~$ find $HOME -name cilium-cni.yaml
+student@setX-cp:~$ kubectl apply -f /home/student/LFS458/SOLUTIONS/s_03/cilium-cni.yaml
 
-configmap/calico-config created  
-customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created  
-customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created  
-customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created  
+
+serviceaccount/cilium created
+serviceaccount/cilium-operator created
+secret/cilium-ca created
+configmap/cilium-config created  
 < 省略> 
 ```
 
-**26. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
+**24. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
 
 まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
 ```
