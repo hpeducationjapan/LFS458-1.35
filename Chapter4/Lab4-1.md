@@ -145,14 +145,22 @@ https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#rest
 
 **[クラスタをアップグレード]**
 
-**1. まず、APT のパッケージメタデータを更新します。**
+**1. まず、レポジトリを1.28用に変更して、APT のパッケージメタデータを更新します。**
+```
+ student@setX-cp:~$ sudo vim /etc/apt/sources.list.d/kubernetes.list
+
+1.27を1.28に書き換え
+
+deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /
+```
 ```
 student@setX-cp:~$ sudo apt update
 
-Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease
-Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]
-Get:3 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB]
-Get:5 http://security.ubuntu.com/ubuntu bionic-security InRelease [88.7 kB]
+Hit:1 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal InRelease
+Hit:2 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-updates InRelease
+Hit:3 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-backports InRelease
+Hit:4 https://download.docker.com/linux/ubuntu focal InRelease
+
 <省略>
 ```
 
