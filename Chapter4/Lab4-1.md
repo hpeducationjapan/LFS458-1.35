@@ -459,3 +459,5 @@ set0-worker   Ready    <none>          114m   v1.28.1
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter4/Lab4-2.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/tree/main?ref_type=heads)
