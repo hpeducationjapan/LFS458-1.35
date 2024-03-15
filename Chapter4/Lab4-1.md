@@ -237,34 +237,32 @@ student@setX-cp:~$ sudo kubeadm upgrade plan
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
 [upgrade] Fetching available versions to upgrade to
-[upgrade/versions] Cluster version: v1.25.1
-[upgrade/versions] kubeadm version: v1.26.1
-[upgrade/versions] Target version: v1.26.1
-[upgrade/versions] Latest version in the v1.24 series: v1.25.6
+[upgrade/versions] Cluster version: v1.27.1
+[upgrade/versions] kubeadm version: v1.28.1
+I0315 16:53:18.385743    6381 version.go:256] remote version is much newer: v1.29.2; falling back to: stable-1.28
+[upgrade/versions] Target version: v1.28.7
+
 < 省略 >
 
 ```
   
 **8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、、yes に相当する y を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
 ```
-student@setX-cp:~$ sudo kubeadm upgrade apply v1.26.1
+student@setX-cp:~$ sudo kubeadm upgrade apply v1.28.1
 
 [upgrade/config] Making sure the configuration is correct:
 [upgrade/config] Reading configuration from the cluster...
 [upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
-[upgrade/version] You have chosen to change the cluster version to "v1.26.1"
-[upgrade/versions] Cluster version: v1.25.1
-[upgrade/versions] kubeadm version: v1.26.1
-[upgrade/confirm] Are you sure you want to proceed with the upgrade? [y/N]: y #<--- y を入力
-[upgrade/prepull] Pulling images required for setting up a Kubernetes cluster
-[upgrade/prepull] This might take a minute or two, depending on the speed of your internet connection
-[upgrade/prepull] You can also perform this action in beforehand using 'kubeadm config images pull'
-[upgrade/apply] Upgrading your Static Pod-hosted control plane to version "v1.26.1" (timeout: 5m0s).a
+[upgrade/version] You have chosen to change the cluster version to "v1.28.1"
+[upgrade/versions] Cluster version: v1.27.1
+[upgrade/versions] kubeadm version: v1.28.1
+[upgrade] Are you sure you want to proceed? [y/N]: y
+
 < 省略 >
 
-[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.26.1". Enjoy!
+[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.28.1". Enjoy!
 
 [upgrade/kubelet] Now that your control plane is upgraded, please proceed with upgrading your kubelets if you haven't already done so.
 
@@ -276,9 +274,9 @@ student@setX-cp:~$ sudo kubeadm upgrade apply v1.26.1
 ```
 student@setX-cp:~$ kubectl get node
 
-NAME           STATUS                     ROLES           AGE   VERSION
-setX-cp   Ready,SchedulingDisabled   control-plane   18h   v1.25.1
-setX-worker   Ready                      <none>          18h   v1.25.1
+NAME          STATUS                     ROLES           AGE    VERSION
+set0-cp       Ready,SchedulingDisabled   control-plane   103m   v1.27.11
+set0-worker   Ready                      <none>          102m   v1.27.11
 ```
 
 **11. kubelet とkubectl の固定を解除します。**
@@ -291,7 +289,7 @@ student@setX-cp:~$ sudo apt-mark unhold kubelet kubectl
 
 **12. 両方のパッケージを、kubeadm と同じバージョンに更新します。**
 ```
-student@setX-cp:~$ sudo apt-get install -y kubelet=1.26.1-00 kubectl=1.26.1-00
+student@setX-cp:~$ sudo apt-get install -y kubelet=1.28.1-1.1 kubectl=1.28.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -318,9 +316,9 @@ student@setX-cp:~$ sudo systemctl restart kubelet
 ```
 student@setX-cp:~$ kubectl get node
 
-NAME           STATUS                     ROLES           AGE   VERSION
-setX-cp   Ready,SchedulingDisabled   control-plane   18h   v1.26.1
-setX-worker   Ready                      <none>          18h   v1.25.1
+NAME          STATUS                     ROLES           AGE    VERSION
+set0-cp       Ready,SchedulingDisabled   control-plane   107m   v1.28.1
+set0-worker   Ready                      <none>          105m   v1.27.11
 ```
 
 **16. コントロールプレーンノードをスケジュール可能にします。ノード名は実際の環境のノード名に一致するように変更して下さい。**
@@ -334,9 +332,9 @@ node/setX-cp uncordoned
 ```
 student@setX-cp:~$ kubectl get node
 
-NAME           STATUS   ROLES           AGE   VERSION
-setX-cp   Ready    control-plane   18h   v1.26.1
-setX-worker   Ready    <none>          18h   v1.25.1
+NAME          STATUS   ROLES           AGE    VERSION
+set0-cp       Ready    control-plane   108m   v1.28.1
+set0-worker   Ready    <none>          106m   v1.27.11
 ```
 
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをコントロールプレーンノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
