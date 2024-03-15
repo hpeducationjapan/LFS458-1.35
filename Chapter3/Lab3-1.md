@@ -120,8 +120,8 @@ root@setX-cp:~# apt-get install -y vim
 
 **7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は省略可能です。**
 ```
-root@setX-cp:~#  apt install curl apt-transport-https vim git wget \
-software-properties-common ca-certificates -y
+root@setX-cp:~# apt install curl apt-transport-https vim git wget \
+software-properties-common lsb-release ca-certificates -y
 
 < 省略 >
 ```
@@ -141,10 +141,12 @@ root@setX-cp:~# modprobe br_netfilter
 **10. Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェルが大なり記号 (>) を付加することに注意して下さい。**
 ```
 root@setX-cp:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
+net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
 
+net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 ```
@@ -156,6 +158,7 @@ root@setX-cp:~# sysctl --system
 * Applying /etc/sysctl.d/10-console-messages.conf ...
 kernel.printk = 4 4 1 7
 * Applying /etc/sysctl.d/10-ipv6-privacy.conf ...
+...
 net.ipv6.conf.all.use_tempaddr = 2
 net.ipv6.conf.default.use_tempaddr = 2
 * Applying /etc/sysctl.d/10-kernel-hardening.conf ...
@@ -193,15 +196,15 @@ The following packages were automatically installed and are no longer required:
 
 **14. Kubernetes 用に新しいリポジトリを追加します。**
 
-tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。私たちはUbuntu 20.04 を使っていますが、kubernetes-xenial をキーワードmain と共に追加します。  
+tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。※このリポジトリはkubernetes 1.27のみがふ含まれます。  
 ```
-root@setX-cp:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+root@setX-cp:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
 **15. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
 ```
-root@setX-cp:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+root@setX-cp:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.27/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 OK
 ```  
@@ -218,7 +221,7 @@ root@setX-cp:~# apt-get update
 頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。   
 
 ```
-root@setX-cp:~# apt install -y kubeadm=1.28.1-1.1 kubelet=1.28.1-1.1 kubectl=1.28.1-1.1
+root@setX-cp:~# apt install -y kubeadm kubelet kubectl
 
 < 省略>
 ```
