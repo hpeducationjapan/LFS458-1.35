@@ -12,9 +12,9 @@ set0-worker   Ready    <none>          72s   v1.27.11
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
 ```
-student@setX-master:~$ kubectl describe node k8scp
+student@setX-master:~$ kubectl describe node setX-cp
 
-Name:              k8scp
+Name:              setX-cp
 Roles:             control-plane,master
 Labels:            beta.kubernetes.io/arch=amd64
                    beta.kubernetes.io/os=linux
