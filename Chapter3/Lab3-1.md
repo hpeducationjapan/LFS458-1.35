@@ -37,7 +37,7 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 $ wget https://training.linuxfoundation.org/cm/LFS458/LFS458_V1.28.1u2_SOLUTIONS.tar.xz \
 --user=LFtraining --password=Penguin2014
 
-$ tar -xvf tar -xvf LFS458_V1.28.1u2_SOLUTIONS.tar.xz
+$ tar -xvf LFS458_V1.28.1u2_SOLUTIONS.tar.xz
  
 ```
 (注意: 使用しているPDF ビューアによっては前述のコマンドをカット＆ペーストすると、アンダーライン（「_」）の記号がスペースに変換されてしまう場合があります。その場合は手動でコマンドラインを修正します)  
