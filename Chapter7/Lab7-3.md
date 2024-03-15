@@ -177,7 +177,7 @@ name: ds-two
 type: RollingUpdate 
 ```
 
-[ds2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter7/labfiles/ds2.yaml)
+[ds2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/labfiles/ds2.yaml)
 
 
 **15. 新しいDaemonSet を作成し、新しいPod のnginx のバージョンを確認します。**
