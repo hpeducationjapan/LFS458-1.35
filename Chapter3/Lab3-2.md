@@ -64,7 +64,7 @@ root@setX-worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.27/deb/Relea
 root@setX-worker:~# apt-get update
 ```
 
-**8. **
+**8.**  
 ```
 root@setX-worker:~# apt-get install -y kubeadm kubelet kubectl
 ```
