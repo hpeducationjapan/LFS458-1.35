@@ -202,11 +202,10 @@ root@setX-cp:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gp
 
 ```
 
-**15. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。なお、OK は期待される出力で、コマンドの一部ではありません。**
+**15. パッケージ用にGPG キーを追加します。このコマンドは3 行になっています。ただし、1 行で入力する場合はバックスラッシュ（「\」）を省略できます。**
 ```
 root@setX-cp:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.27/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
-OK
 ```  
 
 **16. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
