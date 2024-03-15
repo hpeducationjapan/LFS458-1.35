@@ -344,13 +344,20 @@ student@setX-worker:~$ sudo apt-mark unhold kubeadm
 Canceled hold on kubeadm. 
 ```
 
-**19. kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。**
+**19. リポジトリを更新して、kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。**
 ```
-student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.26.1-00
+ student@setX-cp:~$ sudo vim /etc/apt/sources.list.d/kubernetes.list
+
+1.27を1.28に書き換え
+
+deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /
+
+
+student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.28.1-1.1
 
 < 省略>
 
-Setting up kubeadm (1.26.1-00) ...
+Setting up kubeadm (1.28.1-1.1) ...
 ```
   
 **20. パッケージを再度固定します。**
@@ -385,6 +392,7 @@ student@setX-worker:~$ sudo kubeadm upgrade node
 [preflight] Running pre-flight checks
 [preflight] Skipping prepull. Not a control plane node.
 [upgrade] Skipping phase. Not a control plane node.
+[upgrade] Backing up kubelet config file to /etc/kubernetes/tmp/kubeadm-kubelet-config1674290445/config.yaml
 [kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
 [upgrade] The configuration for this node was successfully updated!
 [upgrade] Now you should go ahead and upgrade the kubelet package using your package manager.
@@ -398,15 +406,15 @@ Canceled hold on kubelet.
 Canceled hold on kubectl. 
 ```
 ```
-student@setX-worker:~$ sudo apt-get install -y kubelet=1.26.1-00 kubectl=1.26.1-00
+student@setX-worker:~$ sudo apt-get install -y kubelet=1.28.1-1.1 kubectl=1.28.1-1.1
 
 Reading package lists... Done
 Building dependency tree
 
 < 省略>
 
-Setting up kubelet (1.26.1-00) ...
-Setting up kubectl (1.26.1-00) ...
+Setting up kubectl (1.28.1-1.1) ...
+Setting up kubelet (1.28.1-1.1) ...
 ```
   
 **24. 通常のアップデートにてパッケージが更新されないようにします。**
@@ -427,9 +435,9 @@ student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 student@setX-cp:~$ kubectl get node
 
-NAME           STATUS                     ROLES           AGE   VERSION
-setX-cp   Ready                      control-plane   18h   v1.26.1
-setX-worker   Ready,SchedulingDisabled   <none>          18h   v1.26.1
+NAME          STATUS                     ROLES           AGE    VERSION
+set0-cp       Ready                      control-plane   114m   v1.28.1
+set0-worker   Ready,SchedulingDisabled   <none>          113m   v1.28.1
 ```
   
 **27. Pod をWorker ノード上に配置可能にします。**
@@ -443,9 +451,9 @@ node/setX-worker uncordoned
 ```
 student@setX-cp:~$ kubectl get nodes
 
-NAME           STATUS   ROLES           AGE   VERSION
-setX-cp   Ready    control-plane   19h   v1.26.1
-setX-worker   Ready    <none>          18h   v1.26.1
+NAME          STATUS   ROLES           AGE    VERSION
+set0-cp       Ready    control-plane   115m   v1.28.1
+set0-worker   Ready    <none>          114m   v1.28.1
 ```
 
 以上
