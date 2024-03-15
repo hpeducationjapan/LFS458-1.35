@@ -168,13 +168,14 @@ Hit:4 https://download.docker.com/linux/ubuntu focal InRelease
 ```
 student@setX-cp:~$ sudo apt-cache madison kubeadm
 
-   kubeadm |  1.26.1-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.26.0-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.25.9-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.25.8-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.25.7-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.25.6-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
-   kubeadm |  1.25.5-00 | http://apt.kubernetes.io kubernetes-xenial/main amd64 Packages
+   kubeadm | 1.28.7-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.6-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.5-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.4-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.3-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.2-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
+   kubeadm | 1.28.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
 < 省略 >
 
 ```  
@@ -187,7 +188,7 @@ student@setX-cp:~$ sudo apt-mark unhold kubeadm
 Canceled hold on kubeadm.
 ```
 ```
-student@setX-cp:~$  sudo apt-get install -y kubeadm=1.26.1-00
+student@setX-cp:~$ sudo apt-get install -y kubeadm=1.28.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -206,7 +207,7 @@ student@setX-cp:~$ sudo apt-mark hold kubeadm
 ```
 student@setX-cp:~$ sudo kubeadm version
 
-kubeadm version: &version.Info{Major:"1", Minor:"26", GitVersion:"v1.26.1", GitCommit:"8f94681cd294aa8cfd3407b8191f6c70214973a4", GitTreeState:"clean", BuildDate:"2023-01-18T15:56:50Z", GoVersion:"go1.19.5", Compiler:"gc", Platform:"linux/amd64"}
+kubeadm version: &version.Info{Major:"1", Minor:"28", GitVersion:"v1.28.1", GitCommit:"8dc49c4b984b897d423aab4971090e1879eb4f23", GitTreeState:"clean", BuildDate:"2023-08-24T11:21:51Z", GoVersion:"go1.20.7", Compiler:"gc", Platform:"linux/amd64"}
 
 ``` 
   
