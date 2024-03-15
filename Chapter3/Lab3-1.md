@@ -334,10 +334,11 @@ clusters:
 
 Cilium は通常、「cilium install」または「helm install」コマンドを使用してインストールされます。 今回は、以下のコマンドを使用して作成した cilium-cni.yaml ファイルを使います。以下のコマンドを実行する必要はありません。参照用です。  
 
-$ helm repo add cilium https://helm.cilium.io/
-$ helm repo update
-$ helm template cilium cilium/cilium --version 1.14.1 \
---namespace kube-system > cilium.yaml
+$ helm repo add cilium https://helm.cilium.io/  
+$ helm repo update  
+$ helm template cilium cilium/cilium --version 1.14.1 \  
+--namespace kube-system > cilium.yaml  
+<br>
 
 以下のようにcilium-cni.yaml使ってインストールします。
 
@@ -365,7 +366,7 @@ student@setX-cp:~$ source <(kubectl completion bash)
 student@setX-cp:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
-**27. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
+**25. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
 
 サブコマンドの最初の3 文字を入力してからTab キーを押します。自動補完はdefault namespace を想定します。別のnamespace で自動補完を使用するためには、最初にnamespace を入力しましょう。Tab を何度も押すと、可能な値のリストが表示されます。必要な名前が使用できるまで入力を続けます。まず現在のノードを確認し(あなたのノード名はcpで始まっていないかもしれません)、次にkube-system 内のPod を確認しましょう。  
 もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
@@ -374,14 +375,14 @@ student@setX-cp:~$ kubectl des<Tab> n<Tab><Tab> cp<Tab>
 student@setX-cp:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
-**28. kubeadm help コマンドを調べます。コマンドからの出力は省略しています。ヘルプトピックを確認しましょう。**
+**26. kubeadm help コマンドを調べます。コマンドからの出力は省略しています。ヘルプトピックを確認しましょう。**
 ```
 student@setX-cp:~$ kubectl help
 
 student@setX-cp:~$ kubectl help create
 ```
 
-**29. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
+**27. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
 student@setX-cp:~$ sudo kubeadm config print init-defaults
 
