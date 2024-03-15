@@ -196,7 +196,8 @@ The following packages were automatically installed and are no longer required:
 
 **14. Kubernetes 用に新しいリポジトリを追加します。**
 
-tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。※このリポジトリはkubernetes 1.27のみがふ含まれます。  
+tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。  
+※このリポジトリにはkubernetes 1.27のみが含まれます。  
 ```
 root@setX-cp:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
