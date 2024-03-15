@@ -90,4 +90,4 @@ pod "busybox" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.26/-/blob/main/Chapter6/Lab6-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter6/Lab6-2.md)
