@@ -15,10 +15,10 @@ student@setX-cp:~$ kubectl get deploy webserver -o yaml | grep -A 4 strategy
 
 
   strategy:
-rollingUpdate:
-maxSurge: 25%
-maxUnavailable: 25%
-type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
 
 ```
 
