@@ -104,4 +104,4 @@ curlpod   1/1     Running   0          45s
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter5/Lab5-2.md)
 
-[Top](https://gitlab.com/-/ide/project/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
