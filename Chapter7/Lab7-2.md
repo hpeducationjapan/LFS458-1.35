@@ -5,44 +5,51 @@ Deployment が作成されると、Kubernetes は自動的に必要な ReplicaSe
  Kubernetes にてDeployment を使うことで、コンテナ化されたアプリケーションを簡単に管理・スケールしながら高い可用性や信頼性を実現できます。   
 <br>
 
-**1. まず、YAML ファイルを作成しましょう。この場合は、kind をDaemonSet に設定します。作業を簡略化するために、事前に作成してあったrs.yamlファイルをコピーして、いくつかの修正を加えましょう。Replicas: 2 の行を削除します。**
+**1. はじめに yaml ファイルを作成します。ここでは、kind を deployment に設定します。yaml ファイルは Imperative メソッドを使って生成できます。**
 ```
-student@setX-master:~$ cp rs.yaml ds.yaml
-student@setX-master:~$ vim ds.yaml
-```
+student@setX-cp:~$  kubectl create deploy webserver --image nginx:1.22.1 --replicas=2 \
+--dry-run=client -o yaml | tee dep.yaml
 
-![chap7-2](/uploads/64cb53689fa1b623f8737e19e53e9a46/chap7-2.png)
-
-[ds.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/labfiles/ds.yaml)
-
-
-**2. DaemonSet を作成し、状態を確認します。クラスタ内のノード1 つにつきPod が1 つあるはずです。**
-```
-student@setX-master:~$ kubectl create -f ds.yaml
-
-daemonset.apps/ds-one created
-```
-```
-student@setX-master:~$ kubectl get ds
-
-NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
-ds-one   2         2         2       2            2           <none>          1m
-```
-```
-student@setX-master:~$ kubectl get pod 
-
-NAME           READY   STATUS    RESTARTS   AGE
-ds-one-b1dcv   1/1     Running   0          2m  
-ds-one-z31r4   1/1     Running   0          2m  
+student@setX-cp:~$ cat dep.yaml
 ```
 
-**3. Pod 内で実行しているイメージを確認しましょう。この情報は次のセクションで利用します。**
-```
-student@setX-master:~$ kubectl describe po ds-one-b1dcv | grep Image:
+![chap7-3](/uploads/306b382d3dd1ec0654dbce0b52668e3d/chap7-3.png)
 
-Image: nginx:1.15.1
+
+**2. 新しい Deployment を作成し、検証します。クラスタ内に Pod の Replica が 2 つ作成されるはずです。**
+```
+student@setX-cp:~$ kubectl create -f dep.yaml
+
+
+deployment.apps/webserver created
+```
+```
+student@setX-cp:~$ kubectl get deploy
+
+
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+webserver   2/2     2            2           10s
+```
+```
+student@setX-cp:~$ kubectl get pod 
+
+
+NAME                         READY   STATUS    RESTARTS   AGE
+webserver-6cbc654ddc-lssbm   1/1     Running   0          42s
+webserver-6cbc654ddc-xpmtl   1/1     Running   0          42s  
+```
+
+**3. Pod 内で動作するイメージを検証します。この情報は次のセクションで利用します。**
+```
+student@setX-cp:~$ kubectl describe pod webserver-6cbc654ddc-lssbm | grep Image:
+
+
+Image: nginx:1.22.1
 ```
 
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-3.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+
