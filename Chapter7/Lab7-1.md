@@ -147,7 +147,7 @@ student@setX-master:~$ kubectl delete rs rs-one
 replicaset.apps "rs-one" deleted
 ```
 ```
-student@setX-master:~$ kubectl get pod 
+student@setX-master:~$ kubectl get po 
 
 NAME           READY   STATUS        RESTARTS   AGE
 rs-one-3c6pb   1/1     Running       0          14m  
