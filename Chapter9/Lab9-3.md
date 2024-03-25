@@ -199,8 +199,8 @@ coredns                              1      43h
 extension-apiserver-authentication   6      43h
 kube-proxy                           2      43h
 kubeadm-config                       2      43h
-kubelet-config-1.20                  1      43h
-kubelet-config-1.24                  1      41h
+kubelet-config-1.21                  1      43h
+kubelet-config-1.22                  1      41h
 ```
 
 **7. coredns ConfigMap の詳細を見てみましょう。cluster.local ドメインが表示されることに注意してください。**
