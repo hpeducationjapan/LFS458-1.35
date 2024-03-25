@@ -168,7 +168,7 @@ student@setX-master:~$ kubectl get ds ds-one -o yaml > ds2.yaml
 ```
 (テキストでは  --export  をつけていてこのバージョンではエラーになります。)　　
 
-**14. ファイルを修正します。名前を ds-two に、 69 行目あたりのアップデートストラテジをデフォルトのRollingUpdate に変更します。**
+**14. ファイルを修正します。名前を ds-two に、 42 行目あたりのアップデートストラテジをデフォルトのRollingUpdate に変更します。**
 ```
 student@setX-master:~$ vim ds2.yaml
 
