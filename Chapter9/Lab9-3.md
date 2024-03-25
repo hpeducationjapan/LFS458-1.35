@@ -4,7 +4,7 @@
 Accounting namespace に作成しました。Ubuntu を使ってテスト用の新しいPod を作成します。作成するPod はnettool とい
 う名前にします。**
 ```
-student@setX-master:~$ vim nettool.yaml
+student@setX-cp:~$ vim nettool.yaml
 ```
 
 ![chap9-6](/uploads/040ba2683cbff57446601823b3cb20a8/chap9-6.png)
@@ -14,12 +14,12 @@ student@setX-master:~$ vim nettool.yaml
 
 **2. Pod を作成し、コンテナにログインします。**
 ```
-student@setX-master:~$ kubectl create -f nettool.yaml
+student@setX-cp:~$ kubectl create -f nettool.yaml
 
 pod/ubuntu created
 ```
 ```
-student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
+student@setX-cp:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
 
 **コンテナ内**
@@ -125,7 +125,7 @@ root@ubuntu:/# exit
 **コンテナ内ここまで**
 
 ```
-student@setX-master:~$ kubectl -n kube-system get svc
+student@setX-cp:~$ kubectl -n kube-system get svc
 
 NAME       TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
 kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   42h
@@ -133,7 +133,7 @@ kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   42h
 
 **3. Service を詳しく調査します。中でも、Service が通信するPod を定義するために利用されている、Selector に注目しましょう。**
 ```
-student@setX-master:~$ kubectl -n kube-system get svc kube-dns -o yaml
+student@setX-cp:~$ kubectl -n kube-system get svc kube-dns -o yaml
 
 ...
   labels:
@@ -150,7 +150,7 @@ student@setX-master:~$ kubectl -n kube-system get svc kube-dns -o yaml
 
 **4. 全てのnamespace の中から、同じラベルを持つPod を探します。coredns を含むKubernetes システムに必要なPod 全てが、このラベルを持っていることがわかります。**
 ```
-student@setX-master:~$ kubectl get pod -l k8s-app --all-namespaces
+student@setX-cp:~$ kubectl get pod -l k8s-app --all-namespaces
 
 NAMESPACE     NAME                                       READY   STATUS    RESTARTS   AGE
 kube-system   calico-kube-controllers-5447dc9cbf-275fs   1/1     Running   0          41h
@@ -164,7 +164,7 @@ kube-system   kube-proxy-pdxwd                           1/1     Running   0    
 
 **5. coredns Pod のうち一つを選んで詳細を見てみましょう。Pod のspec に目を通してみると、利用されているイメージなどの全ての設定情報が確認できます。ConfigMap に由来する設定が見つかるはずです。**
 ```
-student@setX-master:~$ kubectl -n kube-system get pod coredns-f9fd979d6-4dxpl -o yaml
+student@setX-cp:~$ kubectl -n kube-system get pod coredns-f9fd979d6-4dxpl -o yaml
 
 spec:
   containers:
@@ -191,7 +191,7 @@ spec:
 
 **6. kube-system namespace にあるConfigMap を確認します。**
 ```
-student@setX-master:~$ kubectl -n kube-system get configmaps
+student@setX-cp:~$ kubectl -n kube-system get configmaps
 
 NAME                                 DATA   AGE
 calico-config                        4      43h
@@ -205,7 +205,7 @@ kubelet-config-1.22                  1      41h
 
 **7. coredns ConfigMap の詳細を見てみましょう。cluster.local ドメインが表示されることに注意してください。**
 ```
-student@setX-master:~$ kubectl -n kube-system get configmaps coredns -o yaml
+student@setX-cp:~$ kubectl -n kube-system get configmaps coredns -o yaml
 
 apiVersion: v1
 data:
@@ -237,7 +237,7 @@ kind: ConfigMap
 **8. 多くのオプションやゾーンファイルを設定することが可能ですが、まずは簡単な設定変更を行いましょう。test.ioがcluster.local にリダイレクトされるように、rewrite の定義を追加してください。各行の詳細は、coredns.ioにて確認す
 ることができます。**
 ```
-student@setX-master:~$ kubectl -n kube-system edit configmaps coredns
+student@setX-cp:~$ kubectl -n kube-system edit configmaps coredns
 
 apiVersion: v1
 data:
@@ -266,7 +266,7 @@ data:
 ```
 **9. coredns Pod を削除して、更新されたConfigMap を再読込みさせます。**
 ```
-student@setX-master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-s4j98 coredns-f9fd979d6-xlpzf
+student@setX-cp:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-s4j98 coredns-f9fd979d6-xlpzf
 
 pod "coredns-f9fd979d6-s4j98" deleted
 pod "coredns-f9fd979d6-xlpzf" deleted
@@ -274,17 +274,17 @@ pod "coredns-f9fd979d6-xlpzf" deleted
 
 **10. 新しいWeb サーバと、アドレスの動作を検証するためのClusterIP Service を作成します。逆引きができるよう、新しいServiceのIP を記録してください。**
 ```
-student@setX-master:~$ kubectl create deployment nginx --image=nginx
+student@setX-cp:~$ kubectl create deployment nginx --image=nginx
 
 deployment.apps/nginx created
 ```
 ```
-student@setX-master:~$ kubectl expose deployment nginx --type=ClusterIP --port=80
+student@setX-cp:~$ kubectl expose deployment nginx --type=ClusterIP --port=80
 
 service/nginx expose
 ```
 ```
-student@setX-master:~$ kubectl get svc
+student@setX-cp:~$ kubectl get svc
 
 NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
 kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   3d15h
@@ -293,7 +293,7 @@ nginx        ClusterIP   10.104.248.141 <none>        80/TCP    7s
 
 **11. ubuntu コンテナにログインし、IP 名前解決をした後、URL の書き換え動作をテストします。**
 ```
-student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
+student@setX-cp:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
 
 **コンテナ内**
@@ -345,7 +345,7 @@ root@ubuntu:/# exit
 **コンテナ内ここまで**
 
 ```
-student@setX-master:~$ kubectl -n kube-system edit configmaps coredns
+student@setX-cp:~$ kubectl -n kube-system edit configmaps coredns
 
 ....
 data:
@@ -362,7 +362,7 @@ data:
 
 **13. coredns Pod を削除し、更新したConfigMap が確実に読み込まれるようにします。**
 ```
-student@setX-master:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-fv9qn coredns-f9fd979d6-lnxn5
+student@setX-cp:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-fv9qn coredns-f9fd979d6-lnxn5
 
 pod "coredns-f9fd979d6-fv9qn" deleted  
 pod "coredns-f9fd979d6-lnxn5" deleted 
@@ -370,7 +370,7 @@ pod "coredns-f9fd979d6-lnxn5" deleted
 
 **14. ubuntu コンテナに再度ログインします。今回は、レスポンスにはリクエスト先として指定されたFQDN が表示されるはずです。**
 ```
-student@setX-master:~$ kubectl exec -it ubuntu -- /bin/bash
+student@setX-cp:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
 
 **コンテナ内**
@@ -390,9 +390,11 @@ nginx.test.io. 30 IN A 10.104.248.141
 ```
 root@ubuntu:/# exit
 
-student@setX-master:~$ kubectl delete -f nettool.yaml
+student@setX-cp:~$ kubectl delete -f nettool.yaml
 ```
 
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter9/Lab9-4.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
