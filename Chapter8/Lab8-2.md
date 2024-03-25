@@ -4,21 +4,21 @@
 
 **1. コントロールプレーンノードにNFS サーバをインストールしましょう。**
 ```
-student@setX-master:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
+student@setX-cp:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
 
 < 省略>
 ```
 
 **2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
 ```
-student@setX-master:~$ sudo mkdir /opt/sfw
-student@setX-master:~$ sudo chmod 1777 /opt/sfw/
-student@setX-master:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
+student@setX-cp:~$ sudo mkdir /opt/sfw
+student@setX-cp:~$ sudo chmod 1777 /opt/sfw/
+student@setX-cp:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
 ```
 
 **3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクトリを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへのアクセスを限定するこもが可能です。**
 ```
-student@setX-master:~$ sudo vim /etc/exports
+student@setX-cp:~$ sudo vim /etc/exports
 
 以下を追加
 
@@ -27,7 +27,7 @@ student@setX-master:~$ sudo vim /etc/exports
 
 **4. /etc/exportsの設定の変更を反映します。**
 ```
-student@setX-master:~$ sudo exportfs -ra
+student@setX-cp:~$ sudo exportfs -ra
 ```
 
 **5. ワーカノードから共有ディレクトリをマウントできることを確認します。**
@@ -57,7 +57,7 @@ total 4
 **マスターノードで実施**
 
 ```
-student@setX-master:~$ vim PVol.yaml
+student@setX-cp:~$ vim PVol.yaml
 ```
 ![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
 
@@ -66,12 +66,12 @@ student@setX-master:~$ vim PVol.yaml
 
 **7. PersistentVolume を作成し、作成できたことを確認しましょう。**
 ```
-student@setX-master:~$ kubectl create -f PVol.yaml
+student@setX-cp:~$ kubectl create -f PVol.yaml
 
 persistentvolume/pvvol-1 created
 ```
 ```
-student@setX-master:~$ kubectl get pv
+student@setX-cp:~$ kubectl get pv
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
 pvvol-1   1Gi        RWX            Retain           Available                                   4s
