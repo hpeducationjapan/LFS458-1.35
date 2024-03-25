@@ -152,14 +152,13 @@ student@setX-cp:~$ kubectl -n kube-system get svc kube-dns -o yaml
 ```
 student@setX-cp:~$ kubectl get pod -l k8s-app --all-namespaces
 
-NAMESPACE     NAME                                       READY   STATUS    RESTARTS   AGE
-kube-system   calico-kube-controllers-5447dc9cbf-275fs   1/1     Running   0          41h
-kube-system   calico-node-6q74j                          1/1     Running   0          43h
-kube-system   calico-node-vgzg2                          1/1     Running   0          42h
-kube-system   coredns-f9fd979d6-4dxpl                    1/1     Running   0          41h
-kube-system   coredns-f9fd979d6-nxfrz                    1/1     Running   0          41h
-kube-system   kube-proxy-f4vxx                           1/1     Running   0          41h
-kube-system   kube-proxy-pdxwd                           1/1     Running   0          41h
+NAMESPACE     NAME                       READY   STATUS    RESTARTS       AGE
+kube-system   cilium-8c9fk               1/1     Running   3 (3h9m ago)   9d
+kube-system   cilium-kkns9               1/1     Running   3 (3h9m ago)   9d
+kube-system   coredns-5d78c9869d-gblwc   1/1     Running   3 (3h9m ago)   9d
+kube-system   coredns-5d78c9869d-rwh6c   1/1     Running   3 (3h9m ago)   9d
+kube-system   kube-proxy-87v9t           1/1     Running   3 (3h9m ago)   9d
+kube-system   kube-proxy-9dn66           1/1     Running   3 (3h9m ago)   9d
 ```
 
 **5. coredns Pod のうち一つを選んで詳細を見てみましょう。Pod のspec に目を通してみると、利用されているイメージなどの全ての設定情報が確認できます。ConfigMap に由来する設定が見つかるはずです。**
