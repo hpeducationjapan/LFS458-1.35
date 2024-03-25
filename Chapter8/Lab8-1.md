@@ -17,31 +17,31 @@ ConfigMap にデータを取り込む方法は3 つあります: リテラル値
 **1. データに色を含むConfigMap を作成しましょう。ConfigMap に取り込むためのファイルを作成します。まず、primary というディレクトリを作成し、4 つのファイルを作成します。次に、ホームディレクトリ内にあなたが好きな色を含むファイルを作成します。例では"blue" です。**
 
 ```
-student@setX-master:~$ mkdir primary
-student@setX-master:~$ echo c > primary/cyan
-student@setX-master:~$ echo m > primary/magenta
-student@setX-master:~$ echo y > primary/yellow
-student@setX-master:~$ echo k > primary/black
-student@setX-master:~$ echo "known as key" >> primary/black
-student@setX-master:~$ echo blue > favorite
+student@setX-cp:~$ mkdir primary
+student@setX-cp:~$ echo c > primary/cyan
+student@setX-cp:~$ echo m > primary/magenta
+student@setX-cp:~$ echo y > primary/yellow
+student@setX-cp:~$ echo k > primary/black
+student@setX-cp:~$ echo "known as key" >> primary/black
+student@setX-cp:~$ echo blue > favorite
 ```
 
 **2. 作成したファイルとリテラル値を含むConfigMap を作成します。**
 ```
-student@setX-master:~$ kubectl create configmap colors --from-literal=text=black --from-file=./favorite --from-file=./primary/
+student@setX-cp:~$ kubectl create configmap colors --from-literal=text=black --from-file=./favorite --from-file=./primary/
 
 configmap/colors created
 ```
 
 **3. ConfigMap が保存されていることを確認します。まずyaml フォーマットで出力し、内容を確認します。-o json オプションを使ってjson フォーマットで出力することも可能です。**
 ```
-student@setX-master:~$ kubectl get configmap colors
+student@setX-cp:~$ kubectl get configmap colors
 
 NAME     DATA   AGE
 colors   6      30s
 ```
 ```
-student@setX-master:~$ kubectl get configmap colors -o yaml
+student@setX-cp:~$ kubectl get configmap colors -o yaml
 
 apiVersion: v1
 data:
@@ -63,7 +63,7 @@ kind: ConfigMap
 
 **4. 次に、ConfigMap を利用するPod を作成しましょう。ここでは環境変数ilike にConfigMap のデータを設定しています。**
 ```
-student@setX-master:~$ vim simpleshell.yaml
+student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap8-1](/uploads/636b15c471c45cc0dce6eefcc42f19f9/chap8-1.png)
 
@@ -72,36 +72,36 @@ student@setX-master:~$ vim simpleshell.yaml
 
 **5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
 ```
-student@setX-master:~$ kubectl create -f simpleshell.yaml
+student@setX-cp:~$ kubectl create -f simpleshell.yaml
 
 pod/shell-demo created
 ```
 ```
-student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'echo $ilike'
+student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'echo $ilike'
 
 blue
 ```
 ```
-student@setX-master:~$ kubectl delete pod shell-demo
+student@setX-cp:~$ kubectl delete pod shell-demo
 
 pod "shell-demo" deleted
 ```
 
 **6. ConfigMap のすべてのデータを環境変数として含むことも可能です。env: の段落をコメントアウトし、envFrom を追加します。前の設定と新しい設定を比較してみましょう。違いを理解するのに役立ちます。Pod を再作成し、すべての変数を確認してから、Pod を削除します。環境変数の出力にConfigMap に設定したすべてのデータが含まれているはずです。**
 ```
-student@setX-master:~$ vim simpleshell.yaml
+student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap8-2](/uploads/f52a350dd4f7b5a5af409bd1e3e0b3b7/chap8-2.png)
 
 [simpleshell.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/simpleshell-1.yaml)
 
 ```
-student@setX-master:~$ kubectl create -f simpleshell.yaml
+student@setX-cp:~$ kubectl create -f simpleshell.yaml
 
 pod/shell-demo created
 ```
 ```
-student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'env'
+student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'env'
 
 black=k
 known as key
@@ -111,14 +111,14 @@ cyan=c
 < 省略>
 ```
 ```
-student@setX-master:~$ kubectl delete pod shell-demo
+student@setX-cp:~$ kubectl delete pod shell-demo
 
 pod "shell-demo" deleted
 ```
 
 **7. ConfigMap をYAML ファイルから作成することも可能です。車を定義するパラメータを含むYAML ファイルを作成しましょう。**
 ```
-student@setX-master:~$ vim car-map.yaml
+student@setX-cp:~$ vim car-map.yaml
 ```
 ![chap8-3](/uploads/1fcfb61e58e507d693941346e3f793a0/chap8-3.png)
 
@@ -127,12 +127,12 @@ student@setX-master:~$ vim car-map.yaml
 
 **8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
 ```
-student@setX-master:~$ kubectl create -f car-map.yaml
+student@setX-cp:~$ kubectl create -f car-map.yaml
 
 configmap/fast-car created
 ```
 ```
-student@setX-master:~$ kubectl get configmap fast-car -o yaml
+student@setX-cp:~$ kubectl get configmap fast-car -o yaml
 ```
 
 ![chap8-4](/uploads/fb715df00ac6280dd1d9a84513083041/chap8-4.png)
@@ -140,7 +140,7 @@ student@setX-master:~$ kubectl get configmap fast-car -o yaml
 
 **9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
 ```
-student@setX-master:~$ vim simpleshell.yaml
+student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap8-5](/uploads/8dc3699ae18ed83fc0568d3cf372de86/chap8-5.png)
 
@@ -149,29 +149,29 @@ student@setX-master:~$ vim simpleshell.yaml
 
 **10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
 ```
-student@setX-master:~$ kubectl create -f simpleshell.yaml
+student@setX-cp:~$ kubectl create -f simpleshell.yaml
 
 pod "shell-demo" created
 ```
 ```
-student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
+student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
 
 /dev/xvda1      9.6G  3.2G  6.4G  34%   /etc/cars
 ```
 ```
-student@setX-master:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
+student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
 
 Shelby　# に続いてあなたのプロンプトが表示されます。
 ```
 
 **11. 利用していたPod とConfigMap を削除しましょう。**
 ```
-student@setX-master:~$ kubectl delete pods shell-demo
+student@setX-cp:~$ kubectl delete pods shell-demo
 
 pod "shell-demo" deleted
 ```
 ```
-student@setX-master:~$ kubectl delete configmap fast-car colors
+student@setX-cp:~$ kubectl delete configmap fast-car colors
 
 configmap "fast-car" deleted  
 configmap "colors" deleted
@@ -181,3 +181,6 @@ configmap "colors" deleted
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/Lab8-2.md)
+
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+
