@@ -74,7 +74,7 @@ student@setX-master:~$ kubectl describe pod ds-one-z31r4 |grep Image:
 Image: nginx:1.15.1
 ```
 
-**7. DaemonSet の変更履歴を確認します。2 件の履歴があるはずです。--record オプションを使っていなかったので、なぜこのオブジェクトを更新したのかわからなくなっています。**
+**7. DaemonSet の変更履歴を確認します。2 件の履歴があるはずです。change-cause アノテーションを使っていなかったので、なぜこのオブジェクトを更新したのかわからなくなっています。**
 ```
 student@setX-master:~$ kubectl rollout history ds ds-one
 
