@@ -117,7 +117,7 @@ service/nginx-one exposed
 
 **11. 公開したエンドポイントを確認しましょう。各Pod の8080 番ポートが公開されたことを確認します。**
 ```
-student@lfs458-node-9q6r:~$ kubectl -n accounting get ep nginx-one
+student@setX-cp:~$ kubectl -n accounting get ep nginx-one
 
 NAME        ENDPOINTS                             AGE
 nginx-one   192.168.1.72:8080,192.168.1.73:8080   47s
