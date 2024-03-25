@@ -46,7 +46,7 @@ Image: nginx:1.15.1
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-5.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
 
