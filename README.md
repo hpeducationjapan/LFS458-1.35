@@ -23,7 +23,9 @@
 ## Chapter7 Deployment による状態管理  
 [・Chapter7-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-1.md)  
 [・Chapter7-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-2.md)  
-[・Chapter7-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-3.md)  
+[・Chapter7-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-3.md)
+[・Chapter7-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-4.md) 
+[・Chapter7-Lab5](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-5.md)   
 ## Chapter8 Volume と Data  
 [・Chapter8-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/Lab8-1.md)  
 [・Chapter8-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/Lab8-2.md)  
