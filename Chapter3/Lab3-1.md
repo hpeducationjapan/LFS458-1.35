@@ -34,7 +34,7 @@ https://training.linuxfoundation.org/cm/LFS458-JP
 <br>
 現在のファイルの名前とリンク（講座が新しくなると変わります）を見つけたら、次のようにコマンドラインでwget を実行してノードにファイルをダウンロードし、展開します:  
 ```
-$ wget https://training.linuxfoundation.org/cm/LFS458/LFS458_V1.28.1u2_SOLUTIONS.tar.xz \
+$ wget  https://cm.lf.training/LFS458/LFS458_V1.31.1_SOLUTIONS.tar.xz \
 --user=LFtraining --password=Penguin2014
 
 $ tar -xvf LFS458_V1.28.1u2_SOLUTIONS.tar.xz
@@ -195,17 +195,22 @@ The following packages were automatically installed and are no longer required:
 ```
 
 **14. Kubernetes 用に新しいリポジトリを追加します。**
-
-tar ファイルをダウンロードするか、GitHub にあるコードする利用することもできます。ファイルを作成して、利用するディストリビューション用のメインリポジトリを入力します。  
-※このリポジトリにはkubernetes 1.27のみが含まれます。  
 ```
-root@setX-cp:~# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+root@setX-cp:˜# mkdir -p -m 755 /etc/apt/keyrings
+root@setX-cp:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key \
+| sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 
 **15. パッケージ用にGPG キーを追加します。**
 ```
-root@setX-cp:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.27/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+root@setX-cp:˜# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" \
+| sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+
+deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg]
+ https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /
 
 ```  
 
@@ -221,7 +226,7 @@ root@setX-cp:~# apt-get update
 頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。   
 
 ```
-root@setX-cp:~# apt install -y kubeadm kubelet kubectl
+root@setX-cp:~# apt-get install -y kubeadm=1.30.1-1.1 kubelet=1.30.1-1.1 kubectl=1.30.1-1.1
 
 < 省略>
 ```
@@ -269,12 +274,14 @@ root@setX-cp:~# vim /etc/hosts
 多くのオプションが含まれていますが、containerd、Docer、cri-oで異なります。講座のアーカイブに含まれているファイルを利用して下さい。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなく/etc/hostsに追加したノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。ファイルは口座のアーカイブ内にもあります。  
 
 ```
-root@setX-cp:~# vim kubeadm-config.yaml
+root@setX-cp:˜# cp /home/student/LFS458/SOLUTIONS/s_03/kubeadm-config.yaml /root/
+
+root@setX-cp:˜# vim kubeadm-config.yaml
 
 ```
-![chap3-10](/uploads/a18123c0a930bdae1a5b0f871d34b53e/chap3-10.png)
+![chap3-12](/uploads/15933540e553755557bd706ba136608a/chap3-12.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
  
 
 **21. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
