@@ -68,7 +68,7 @@ https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.94
 **4. クラスタに属するetcd データベースの数を確認します。50% より多くのクォラムを確保するため、3 台や5 台がProduction 環
 境ではよく利用されます。今回の演習では 1 台のみの構成を利用します。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
 ```
-student@setX-cp:~$ kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
+student@setX-cp:~$ kubectl -n kube-system exec -it etcd-cp -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
@@ -81,7 +81,7 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list"
 
 **5. -w オプションを追加で指定することで、クラスタの状態を、表形式で確認することもできます。ここでも、上矢印キーを押すことで、前のコマンドの末尾のみを簡単に修正することができます。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-cp -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
@@ -97,7 +97,7 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
 
 **6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-cp -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
@@ -145,50 +145,44 @@ https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#rest
 
 **[クラスタをアップグレード]**
 
-**1. まず、レポジトリを1.28用に変更して、APT のパッケージメタデータを更新します。**
+**1. APTパッケージをアップデートします。**
 ```
- student@setX-cp:~$ sudo vim /etc/apt/sources.list.d/kubernetes.list
+ student@setX-cp:~$ sudo apt update
 
-1.27を1.28に書き換え
 
-deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /
+ Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic InRelease
+Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic-updates InRelease [88.7 kB]
+Get:3 http://us-central1.gce.archive.ubuntu.com/ubuntu bionic-backports InRelease [74.6 kB]
+Get:5 http://security.ubuntu.com/ubuntu bionic-security InRelease [88.7 kB]
+<省略>
+
 ```
+
+**2. apt リポジトリ定義を置き換えて、apt が Google がホストするリポジトリではなく新しいリポジトリを指すようにします。以下のコマンドの Kubernetes マイナー バージョンを、アップグレードするマイナー バージョンに置き換えてください。**
 ```
-student@setX-cp:~$ sudo apt update
+student@setX-cp:˜$ sudo sed -i 's/30/31/g' /etc/apt/sources.list.d/kubernetes.list
+student@setX-cp:˜$ sudo apt-get update
 
-Hit:1 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal InRelease
-Hit:2 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-updates InRelease
-Hit:3 http://ap-northeast-1.ec2.archive.ubuntu.com/ubuntu focal-backports InRelease
-Hit:4 https://download.docker.com/linux/ubuntu focal InRelease
+```
 
+**3. 利用可能なパッケージを確認します。**
+```
+student@setX-cp:˜$ sudo apt-cache madison kubeadm
+
+
+kubeadm | 1.31.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.31/deb Packages
+kubeadm | 1.31.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.31/deb Packages
 <省略>
 ```
 
-**2. 利用可能なパッケージを確認します。一覧が長くなるため、上下にスクロールして最近のバージョンを探します。現在インストールされているバージョンの次のフルバージョンを選択してください。例えば、前の演習で1.24.1 を使ってクラスタを構築した場合は、1.25.1 を選択します。1.27.1 を使った場合は、1.28.1 を選択します。1.29.1 を使った場合は、1.30.1 を選択することになります。"madison" という用語が使われているのは、madison と呼ばれる Debian のツールが基となっています。**
-```
-student@setX-cp:~$ sudo apt-cache madison kubeadm
-
-   kubeadm | 1.28.7-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.6-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.5-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.4-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.3-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.2-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-   kubeadm | 1.28.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
-< 省略 >
-
-```  
-
-**3. kubeadm のバージョン固定を解除し、パッケージを更新します。。次のバージョンの 1 つめのアップデートに更新するように注意
-して下さい。**
+**4. kubeadm のバージョン固定を解除し、パッケージを更新します。次のバージョンの 1 つめのアップデートに更新するように注意して下さい。**
 ```
 student@setX-cp:~$ sudo apt-mark unhold kubeadm
 
 Canceled hold on kubeadm.
 ```
 ```
-student@setX-cp:~$ sudo apt-get install -y kubeadm=1.28.1-1.1
+student@setX-cp:~$ sudo apt-get install -y kubeadm=1.31.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -196,38 +190,39 @@ Reading state information... Done
 < 省略>
 ```
 
-**4. 他のソフトウェアと一緒に更新されることを防ぐため、再びバージョンを固定します。**
+**5. 他のソフトウェアと一緒に更新されることを防ぐため、再びバージョンを固定します。**
 ```
 student@setX-cp:~$ sudo apt-mark hold kubeadm
 
  kubeadm set on hold. 
 ```
 
-**5. インストールされたKubeadm のバージョンを確認します。先ほどインストールした新しいバージョンが表示されるはずです。**
+**6. インストールされたKubeadm のバージョンを確認します。先ほどインストールした新しいバージョンが表示されるはずです。**
 ```
 student@setX-cp:~$ sudo kubeadm version
 
-kubeadm version: &version.Info{Major:"1", Minor:"28", GitVersion:"v1.28.1", GitCommit:"8dc49c4b984b897d423aab4971090e1879eb4f23", GitTreeState:"clean", BuildDate:"2023-08-24T11:21:51Z", GoVersion:"go1.20.7", Compiler:"gc", Platform:"linux/amd64"}
+
+kubeadm version: &version.Info{Major:"1", Minor:"31", GitVersion:"v1.31.1",GitCommit:"948afe5ca072329a73c8e79ed5938717a5cb3d21", GitTreeState:"clean",BuildDate:"2024-09-11T21:26:49Z", GoVersion:"go1.22.6", Compiler:"gc", Platform:"linux/amd64"}
 
 ``` 
   
-**6. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
+**7. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
 ```
-student@setX-cp:~$ kubectl drain setX-cp --ignore-daemonsets
+student@setX-cp:~$ kubectl drain cp --ignore-daemonsets
 
-node/setX-cp cordoned
-WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-r6rkh, kube-system/kube-proxy-kngq6
-evicting pod kube-system/calico-kube-controllers-5447dc9cbf-6d7nw
-evicting pod kube-system/coredns-66bff467f8-brl45
-evicting pod kube-system/coredns-66bff467f8-q5ms8
-pod/calico-kube-controllers-5447dc9cbf-6d7nw evicted
-pod/coredns-66bff467f8-brl45 evicted
-pod/coredns-66bff467f8-q5ms8 evicted
-node/setX-cp drained
+node/cp cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/cilium-5tv9d, kube-system/kube-proxy-8x9c5
+evicting pod kube-system/coredns-5d78c9869d-z5ngb
+evicting pod kube-system/cilium-operator-788c7d7585-wnb5b
+evicting pod kube-system/coredns-5d78c9869d-4h2bs
+pod/cilium-operator-788c7d7585-wnb5b evicted
+pod/coredns-5d78c9869d-z5ngb evicted
+pod/coredns-5d78c9869d-4h2bs evicted
+node/cp drained
 ```
 
-**7. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。利用している.1 アップデートよりも新しいバージョンが利用か可能かもしれませんが。前の演習でクラスタを 1.25.1 を使って構築した場合は1.26.1 を利用します。1.26.1 を使って構築した場合は 1.27.1 に更新します。出力を確認し、アップデートによる変更を確認しましょう。**
+**8. upgrade plan パラメータを指定し、既存のクラスタをチェックした上で、ソフトウェアをアップデートします。利用している.1 アップデートよりも新しいバージョンが利用か可能かもしれませんが。前の演習でクラスタを 1.25.1 を使って構築した場合は1.26.1 を利用します。1.26.1 を使って構築した場合は 1.27.1 に更新します。出力を確認し、アップデートによる変更を確認しましょう。**
 ```
 student@setX-cp:~$ sudo kubeadm upgrade plan
 
@@ -237,46 +232,47 @@ student@setX-cp:~$ sudo kubeadm upgrade plan
 [preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
 [upgrade] Fetching available versions to upgrade to
-[upgrade/versions] Cluster version: v1.27.1
-[upgrade/versions] kubeadm version: v1.28.1
-I0315 16:53:18.385743    6381 version.go:256] remote version is much newer: v1.29.2; falling back to: stable-1.28
-[upgrade/versions] Target version: v1.28.7
+[upgrade/versions] Cluster version: 1.30.1
+[upgrade/versions] kubeadm version: v1.31.1
+[upgrade/versions] Target version: v1.31.1
+[upgrade/versions] Latest version in the v1.30 series: v1.30.5
 
 < 省略 >
 
 ```
   
-**8. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、、yes に相当する y を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
+**9. アップグレードを実際に実行する準備ができました。非常に多くの内容が出力されます。アップグレードを継続するかを尋ねられることに注意し、、yes に相当する y を入力します。しばらく経った後、エラーやetcd やその他パッケージのバージョンの更新といった提示された内容を確認しましょう。**
 ```
-student@setX-cp:~$ sudo kubeadm upgrade apply v1.28.1
+student@setX-cp:~$ sudo kubeadm upgrade apply v1.31.1
 
-[upgrade/config] Making sure the configuration is correct:
+[preflight] Running pre-flight checks.
 [upgrade/config] Reading configuration from the cluster...
 [upgrade/config] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
-[preflight] Running pre-flight checks.
 [upgrade] Running cluster health checks
-[upgrade/version] You have chosen to change the cluster version to "v1.28.1"
-[upgrade/versions] Cluster version: v1.27.1
-[upgrade/versions] kubeadm version: v1.28.1
+[upgrade/version] You have chosen to change the cluster version to "v1.31.1"
+[upgrade/versions] Cluster version: v1.30.1
+[upgrade/versions] kubeadm version: v1.31.1
 [upgrade] Are you sure you want to proceed? [y/N]: y
+[upgrade/prepull] Pulling images required for setting up a Kubernetes cluster
+[upgrade/prepull] This might take a minute or two, depending on the speed of your internet connection
+[upgrade/prepull] You can also perform this action beforehand using 'kubeadm config images pull'
+[upgrade/apply] Upgrading your Static Pod-hosted control plane to version "v1.31.1" (timeout:5m0s)...
 
 < 省略 >
 
-[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.28.1". Enjoy!
+[upgrade/successful] SUCCESS! Your cluster was upgraded to "v1.31.1". Enjoy!
 
 [upgrade/kubelet] Now that your control plane is upgraded, please proceed with upgrading your kubelets if you haven't already done so.
 
 ```
    
-**9. projectcalico.org やその他のCNI について、更新に対応するバージョンを確認します。apply コマンドが何かしらの情報を表示する場合がありますが、Kubernetes に直接関連しないプロジェクトについても、新しいバージョンに対応するよう、アップデートする必要があります。**
-
 **10. ノードの状態を確認します。コントロールプレーンノードはスケジューリングが無効化されているべきです。加えて、一部のソフトウェアが更新されておらず、またデーモンが再起動されていないため、古いバージョンが表示されます。**
 ```
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-set0-cp       Ready,SchedulingDisabled   control-plane   103m   v1.27.11
-set0-worker   Ready                      <none>          102m   v1.27.11
+cp            Ready,SchedulingDisabled   control-plane   103m   v1.30.1
+set0-worker   Ready                      <none>          102m   v1.30.1
 ```
 
 **11. kubelet とkubectl の固定を解除します。**
@@ -289,7 +285,7 @@ student@setX-cp:~$ sudo apt-mark unhold kubelet kubectl
 
 **12. 両方のパッケージを、kubeadm と同じバージョンに更新します。**
 ```
-student@setX-cp:~$ sudo apt-get install -y kubelet=1.28.1-1.1 kubectl=1.28.1-1.1
+student@setX-cp:~$ sudo apt-get install -y kubelet=1.31.1-1.1 kubectl=1.31.1-1.1
 
 Reading package lists... Done
 Building dependency tree
@@ -317,15 +313,15 @@ student@setX-cp:~$ sudo systemctl restart kubelet
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-set0-cp       Ready,SchedulingDisabled   control-plane   107m   v1.28.1
-set0-worker   Ready                      <none>          105m   v1.27.11
+cp            Ready,SchedulingDisabled   control-plane   107m   v1.31.1
+set0-worker   Ready                      <none>          105m   v1.30.1
 ```
 
 **16. コントロールプレーンノードをスケジュール可能にします。ノード名は実際の環境のノード名に一致するように変更して下さい。**
 ```
-student@setX-cp:~$ kubectl uncordon setX-cp
+student@setX-cp:~$ kubectl uncordon cp
 
-node/setX-cp uncordoned
+node/cp uncordoned
 ```
 
 **17. コントロールプレーンノードのステータスがReady と表示されることを確認します。**
@@ -333,8 +329,8 @@ node/setX-cp uncordoned
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS   ROLES           AGE    VERSION
-set0-cp       Ready    control-plane   108m   v1.28.1
-set0-worker   Ready    <none>          106m   v1.27.11
+cp            Ready    control-plane   108m   v1.31.1
+set0-worker   Ready    <none>          106m   v1.30.1
 ```
 
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをコントロールプレーンノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
@@ -346,36 +342,56 @@ Canceled hold on kubeadm.
 
 **19. リポジトリを更新して、kubeadm パッケージをコントロールプレーンノードと同じバージョンに更新します。**
 ```
- student@setX-cp:~$ sudo vim /etc/apt/sources.list.d/kubernetes.list
+student@setX-worker:˜$ sudo sed -i 's/30/31/g' /etc/apt/sources.list.d/kubernetes.list
 
-1.27を1.28に書き換え
+student@setX-worker:˜$ sudo apt-get update
 
-deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /
-
-
-student@setX-worker:~$ sudo apt-get update && sudo apt-get install -y kubeadm=1.28.1-1.1
-
-< 省略>
-
-Setting up kubeadm (1.28.1-1.1) ...
 ```
-  
-**20. パッケージを再度固定します。**
+
+**20. 利用可能なパッケージを確認します。**
+```
+student@setX-worker:˜$ sudo apt-cache madison kubeadm
+
+
+kubeadm | 1.31.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.31/deb Packages
+kubeadm | 1.31.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.31/deb Packages
+<省略>
+
+```
+
+**21. kubeadm パッケージを コントロールプレーンノードと同じバージョンに更新します。**
+```
+student@setX-worker:˜$ sudo apt-mark unhold kubeadm
+
+student@setX-worker:˜$ sudo apt-get update && sudo apt-get install -y kubeadm=1.31.1-1.1
+
+
+<省略>
+Setting up kubeadm (1.31.1-1.1) ...
+
+```
+
+**22. パッケージを再度固定します。**
 ```
 student@setX-worker:~$ sudo apt-mark hold kubeadm
 
 kubeadm set on hold. 
 ```
 
-**21. コントロールプレーンノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
+**23. コントロールプレーンノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
 ```
 student@setX-cp:~$ kubectl drain setX-worker --ignore-daemonsets
 
 node/setX-worker cordoned
 WARNING: ignoring DaemonSet-managed Pods: kube-system/calico-node-nwm8w, kube-system/kube-proxy-66sh2
-evicting pod default/before-688b465898-2sdx7
-evicting pod default/after-6967f9db5-ws852
-evicting pod kube-system/calico-kube-controllers-5447dc9cbf-5j947
+Warning: ignoring DaemonSet-managed Pods: kube-system/cilium-gzdk6, kube-system/kube-proxy-lpsmq
+evicting pod kube-system/cilium-operator-788c7d7585-hc9wf
+evicting pod kube-system/coredns-5d78c9869d-h4p7v
+evicting pod kube-system/coredns-5d78c9869d-d4nv8
+pod/cilium-operator-788c7d7585-hc9wf evicted
+pod/coredns-5d78c9869d-h4p7v evicted
+pod/coredns-5d78c9869d-d4nv8 evicted
+node/worker drained
 < 省略>
 
 pod/coredns-66bff467f8-nxclf evicted
@@ -383,7 +399,7 @@ pod/calico-kube-controllers-5447dc9cbf-5j947 evicted
 node/setX-worker drained
 ```
 
-**22. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
+**24. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
 ```
 student@setX-worker:~$ sudo kubeadm upgrade node
 
@@ -398,7 +414,7 @@ student@setX-worker:~$ sudo kubeadm upgrade node
 [upgrade] Now you should go ahead and upgrade the kubelet package using your package manager.
 ```
   
-**23. ソフトウェアの固定を解除し、コントロールプレーンノードと同じバージョンに更新します。**
+**25. ソフトウェアの固定を解除し、コントロールプレーンノードと同じバージョンに更新します。**
 ```
 student@setX-worker:~$ sudo apt-mark unhold kubelet kubectl
 
@@ -406,18 +422,18 @@ Canceled hold on kubelet.
 Canceled hold on kubectl. 
 ```
 ```
-student@setX-worker:~$ sudo apt-get install -y kubelet=1.28.1-1.1 kubectl=1.28.1-1.1
+student@setX-worker:~$ sudo apt-get install -y kubelet=1.31.1-1.1 kubectl=1.31.1-1.1
 
 Reading package lists... Done
 Building dependency tree
 
 < 省略>
 
-Setting up kubectl (1.28.1-1.1) ...
-Setting up kubelet (1.28.1-1.1) ...
+Setting up kubectl (1.30.1-1.1) ...
+Setting up kubelet (1.30.1-1.1) ...
 ```
   
-**24. 通常のアップデートにてパッケージが更新されないようにします。**
+**26. 通常のアップデートにてパッケージが更新されないようにします。**
 ```
 student@setX-worker:~$ sudo apt-mark hold kubelet kubectl
 
@@ -425,39 +441,40 @@ kubelet set on hold.
 kubectl set on hold.
 ```
 
-**25. デーモンプロセスを再起動し、更新されたソフトウェアを反映します。**
+**27. デーモンプロセスを再起動し、更新されたソフトウェアを反映します。**
 ```
 student@setX-worker:~$ sudo systemctl daemon-reload
+
 student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 
-**26. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
+**27. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
 ```
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-set0-cp       Ready                      control-plane   114m   v1.28.1
-set0-worker   Ready,SchedulingDisabled   <none>          113m   v1.28.1
+cp            Ready                      control-plane   114m   v1.31.1
+set0-worker   Ready,SchedulingDisabled   <none>          113m   v1.31.1
 ```
   
-**27. Pod をWorker ノード上に配置可能にします。**
+**28. Pod をWorker ノード上に配置可能にします。**
 ```
 student@setX-cp:~$ kubectl uncordon setX-worker
 
 node/setX-worker uncordoned
 ```
   
-**28. 両方のノードがReady ステータスと表示されることを確認します。**
+**29. 両方のノードがReady ステータスと表示されることを確認します。**
 ```
 student@setX-cp:~$ kubectl get nodes
 
 NAME          STATUS   ROLES           AGE    VERSION
-set0-cp       Ready    control-plane   115m   v1.28.1
-set0-worker   Ready    <none>          114m   v1.28.1
+cp            Ready    control-plane   115m   v1.31.1
+set0-worker   Ready    <none>          114m   v1.31.1
 ```
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter4/Lab4-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter4/Lab4-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/tree/main?ref_type=heads)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/tree/main?ref_type=heads)
