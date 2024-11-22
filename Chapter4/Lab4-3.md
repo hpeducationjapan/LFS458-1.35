@@ -25,7 +25,7 @@ student@setX-cp:~$ vim low-resource-range.yaml
 ```
 ![chap4-3](/uploads/cf9437091a75452e0df5e23c186b5030/chap4-3.png)
 
-[low-resource-range.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter4/labfiles/low-resource-range.yaml)
+[low-resource-range.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter4/labfiles/low-resource-range.yaml)
 
 
 **3. LimitRange オブジェクトを作成し、先ほど作成したNamespace、low-usage-limit に割り当てます。namespace の指定には、--namespace もしくは-n を使用します。**
@@ -102,7 +102,7 @@ student@setX-cp:~$ vim hog2.yaml
 ```
 ![chap4-4](/uploads/e176c95e325440bf7d57b290dfa1ef5a/chap4-4.png)
 
-[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter4/labfiles/hog2.yaml)
+[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter4/labfiles/hog2.yaml)
 
 
 **10. すべてのノードで追加のターミナルセッションを開き、top を実行します。新しくDeployment を作成したとき、まだ負荷の少ないノードにスケジュールされているでしょう。**
@@ -147,4 +147,4 @@ deployment.apps "hog" deleted
 
 以上  
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
