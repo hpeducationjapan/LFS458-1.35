@@ -132,7 +132,7 @@ deployment.apps "webserver" deleted
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter7/Lab7-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter7/Lab7-4.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
 
