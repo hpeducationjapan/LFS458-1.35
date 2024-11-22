@@ -50,7 +50,7 @@ student@setX-cp:~$ curl ifconfig.io
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter9/Lab9-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter9/Lab9-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
 
