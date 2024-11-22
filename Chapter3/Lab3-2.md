@@ -51,12 +51,17 @@ root@set-Xworker:˜# systemctl restart containerd
 ```
 **5. Kubernetes リポジトリを追加します**
 ```
-root@set-Xworker:˜# echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+root@set-Xworker:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key \
+| sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
 ```
 
 **6. ソフトウェアのための GPG 鍵を取得します**
 ```
-root@setX-worker:~# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.27/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+root@setX-worker:~#  echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" \
+| sudo tee /etc/apt/sources.list.d/kubernetes.list
+
 ```
 
 **7. リポジトリを更新し、Kubernetes ソフトウェアをインストールします。コントロールプレーンのバージョンと必ず一致させて下さい。**
@@ -66,7 +71,7 @@ root@setX-worker:~# apt-get update
 
 **8.**  
 ```
-root@setX-worker:~# apt-get install -y kubeadm kubelet kubectl
+root@setX-worker:~# apt-get install -y kubeadm=1.30.1-1.1 kubelet=1.30.1-1.1 kubectl=1.30.1-1.1
 ```
 
 **9. システム更新時にバージョンが維持されるようにします**
@@ -78,12 +83,12 @@ root@setX-worker:~# apt-mark hold kubeadm kubelet kubectl
 
 インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。 
 ```
-student@setX-master:~$ hostname -i
+student@setX-cp:~$ hostname -i
 
 10.128.0.3
 ``` 
 ```
-student@setX-master:~$ ip addr show ens4 | grep inet
+student@setX-cp:~$ ip addr show ens4 | grep inet
 
   inet 10.128.0.3/32 brd 10.128.0.3 scope global ens4  
   inet6 fe80::4001:aff:fe8e:2/64 scope link  
@@ -94,31 +99,11 @@ student@setX-master:~$ ip addr show ens4 | grep inet
 このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。  
 
 ```
-studentsetX-master:~$ sudo kubeadm token list
-
-TOKEN                   TTL EXPIRES              USAGES                 DESCRIPTION  EXTRA GROUPS
-bml44w.3owxl50rrtymamt7 2h  2023-05-27T18:49:41Z authentication,signing <none>       system:bootstrappers:kubeadm:default-node-token  
-```
-
-**12. 2 時間以上後にノードを追加することになり、join コマンドの一部として使用するため新しくトークンを作成することになったと想定しましょう。**
-```
-studentsetX-master:~$ sudo kubeadm token create
-
-27eee4.6e66ff60318da929
-```
-
-**13. ノードを安全にクラスタに追加することを保証するために、マスタノードでDiscovery Token CA Cert Hash を作成し、利用しましょう。これはマスタノード、あるいはCA ファイルのコピーがある場所で実行します。長い出力内容を表示するはずです。**
-
-PDF からコピーペーストした場合、コマンド末尾の CA 証明書 (^) とシングルクォート (') が問題になる場合があります。  
+studentsetX-master:~$ sudo kubeadm token create --print-join-command
 
 ```
-studentsetX-mster:~$ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'
 
-
-6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
-```
-
-**14. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8scp という名前を割り当てます。**
+**12. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8scp という名前を割り当てます。**
 ```
 root@setX-worker:~# vim /etc/hosts
 
@@ -127,9 +112,12 @@ root@setX-worker:~# vim /etc/hosts
 ...
 ```
 
-**15. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。コントロールプレーンサーバのプライベートなIP アドレスと6443 番ポートを利用します。コントロールプレーンノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
+**13. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。コントロールプレーンサーバのプライベートなIP アドレスと6443 番ポートを利用します。コントロールプレーンノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
 ```
-root@setX-worker:~# kubeadm join --token 27eee4.6e66ff60318da929 k8scp:6443 --discovery-token-ca-cert-hash sha256:6d541678b05652e1fa5d43908e75e67376e994c3483d6683f2a18673e5d2a1b0
+root@setX-worker:~#  kubeadm join \
+k8scp:6443 --token wcal99.hxv9v0gtnz42g6dr \
+--discovery-token-ca-cert-hash \
+sha256:0fb62b3c47bfd3af3c15d21f2ab6082fad1f913b244d5980816f8147ce9936ef --node-name=worker
 
 
 [preflight] Running pre-flight checks
@@ -148,7 +136,7 @@ Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
   
 ```
 
-**16. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
+**14. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
 ```
 root@setX-worker:~# exit
 student@setX-worker:~$ kubectl get nodes
@@ -167,6 +155,6 @@ ls: cannot access '.kube': No such file or directory
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/Lab3-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/Lab3-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
