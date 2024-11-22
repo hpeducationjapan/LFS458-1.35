@@ -289,11 +289,11 @@ root@setX-cp:˜# vim kubeadm-config.yaml
 Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
 注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。    
 ```
-root@setX-cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs | tee kubeadm-init.out 
+root@setX-cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs --node-name=cp | tee kubeadm-init.out 
 
 (teeを使い、のちの確認のために出力を保存します。)
 
-[init] Using Kubernetes version: v1.27.1
+[init] Using Kubernetes version: v1.30.1
 [preflight] Running pre-flight checks
 
 < 省略 >
@@ -408,6 +408,6 @@ kind: InitConfiguration
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter3/Lab3-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/Lab3-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
