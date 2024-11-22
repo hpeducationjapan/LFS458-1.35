@@ -6,8 +6,8 @@
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS   ROLES           AGE   VERSION
-set0-cp       Ready    control-plane   13m   v1.27.11
-set0-worker   Ready    <none>          72s   v1.27.11
+cp            Ready    control-plane   28m   v1.30.1
+set0-worker   Ready    <none>          50s   v1.30.1
 ```
 
 **2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
@@ -42,7 +42,7 @@ Taints:         <none>
 ```
 student@setX-cp:~$ kubectl taint nodes --all node-role.kubernetes.io/control-plane-
 
-node/master untainted  
+node/cp untainted  
 error: taint "node-role.kubernetes.io/control-plane" not found 
 ```
 
@@ -50,12 +50,11 @@ error: taint "node-role.kubernetes.io/control-plane" not found
 ```
 student@setX-cp:~$ kubectl get pods --all-namespaces
 
-NAMESPACE   NAME                                     READY STATUS  RESTARTS AGE
-kube-system calico-node-jlgwr                        1/1   Running 0        6m
-kube-system calico-kube-controllers-74b888b647-wlqf5 1/1   Running 0        6m
-kube-system calico-node-tpvnr                        2/2   Running 0        6m
-kube-system coredns-78fcdf6894-nc5cn                 1/1   Running 0        17m
-kube-system coredns-78fcdf6894-xs96m                 1/1   Running 0        17m
+NAMESPACE   NAME                             READY STATUS RESTARTS AGE
+kube-system cilium-operator-788c7d7585-tnsph 1/1 Running  0        95m
+kube-system cilium-swjsj                     1/1 Running  0        95m
+kube-system coredns-5d78c9869d-dwds8         1/1 Running  0        100m
+kube-system coredns-5d78c9869d-t24p5         1/1 Running  0        100m
 < 省略>
 ```
 
@@ -64,14 +63,14 @@ kube-system coredns-78fcdf6894-xs96m                 1/1   Running 0        17m
 student@setX-cp:~$ kubectl get pods --all-namespaces
 
 NAMESPACE   NAME                     READY STATUS            RESTARTS AGE
-kube-system calico-node-qkvzh        2/2   Running           0        59m
-kube-system calico-node-vndn7        2/2   Running           0        12m
-kube-system coredns-576cbf47c7-rn6v4 0/1   ContainerCreating 0        3s
-kube-system coredns-576cbf47c7-vq5dz 0/1   ContainerCreating 0        94m
+kube-system cilium-swjsj             2/2 Running             0        12m
+kube-system coredns-576cbf47c7-rn6v4 0/1 ContainerCreating   0        3s
+kube-system coredns-576cbf47c7-vq5dz 0/1 ContainerCreating   0        94m
 < 省略>
 ```
 ```
-student@setX-cp:~$ kubectl -n kube-system delete pod coredns-576cbf47c7-vq5dz coredns-576cbf47c7-rn6v4
+student@setX-cp:~$ kubectl -n kube-system delete \
+pod coredns-576cbf47c7-vq5dz coredns-576cbf47c7-rn6v4
 
 pod "coredns-576cbf47c7-vq5dz" deleted  
 pod "coredns-576cbf47c7-rn6v4" deleted
@@ -82,24 +81,31 @@ pod "coredns-576cbf47c7-rn6v4" deleted
 student@setX-cp:~$ ip a
 
 < 省略>
-4: tunl0@NONE: <NOARP,UP,LOWER_UP> mtu 1440 qdisc noqueue state
-UNKNOWN group default qlen 1000
-    link/ipip 0.0.0.0 brd 0.0.0.0
-    inet 192.168.0.1/32 brd 192.168.0.1 scope global tunl0
-      valid_lft forever preferred_lft forever
-6: calib0b93ed4661@if4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu
-1440 qdisc noqueue state UP group default
-    link/ether ee:ee:ee:ee:ee:ee brd ff:ff:ff:ff:ff:ff link-netnsid 1
-    inet6 fe80::ecee:eeff:feee:eeee/64 scope link
-      valid_lft forever preferred_lft forever
+3: cilium_net@cilium_host: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1460 qdisc noqueue state UP
+   group default qlen 1000
+   link/ether be:19:22:da:62:ac brd ff:ff:ff:ff:ff:ff
+   inet6 fe80::bc19:22ff:feda:62ac/64 scope link
+   valid_lft forever preferred_lft forever
+5: cilium_vxlan: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc noqueue state UNKNOWN group
+   default qlen 1000
+   link/ether ca:22:e7:23:42:89 brd ff:ff:ff:ff:ff:ff
+   inet6 fe80::c822:e7ff:fe23:4289/64 scope link
+    valid_lft forever preferred_lft forever
 < 省略>
 ```
 
 **7. Containerd はruntime-endpoint の古い記法を未だ利用している場合があります。unix//: のような宣言されていないリソースタイプに関するエラーが見られるかもしれません。crictl 設定を更新します。設定可能な内容が多数あります。一つを設定し、作成された設定ファイルを確認します。**
 ```
-student@setX-cp:~$ sudo crictl config --set runtime-endpoint=unix:///run/containerd/containerd.sock --set image-endpoint=unix:///run/containerd/containerd.sock
+student@setX-cp:~$ sudo crictl config --set \
+runtime-endpoint=unix:///run/containerd/containerd.sock \
+--set image-endpoint=unix:///run/containerd/containerd.sock
+
+student@setX-worker:˜$ sudo crictl config --set \
+runtime-endpoint=unix:///run/containerd/containerd.sock \
+--set image-endpoint=unix:///run/containerd/containerd.sock
 
 student@setX-cp:~$ sudo cat /etc/crictl.yaml
+
 
 runtime-endpoint: "unix:///run/containerd/containerd.sock"
 image-endpoint: "unix:///run/containerd/containerd.sock"
