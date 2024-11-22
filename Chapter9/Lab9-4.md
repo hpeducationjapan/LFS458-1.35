@@ -42,4 +42,4 @@ node/setX-worker labeled
 
 以上
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
