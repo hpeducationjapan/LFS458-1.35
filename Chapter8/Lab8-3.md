@@ -15,7 +15,7 @@ student@setX-cp:~$ vim pvc.yaml
 ```
 ![chap8-7](/uploads/61a1833e2ea088693971499eb6f77836/chap8-7.png)
 
-[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/pvc.yaml)
+[pvc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pvc.yaml)
 
 
 **3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
@@ -49,7 +49,7 @@ student@setX-cp:~$ vim nfs-pod.yaml
 ```
 ![chap8-14](/uploads/6a985c7b37c7e7bd8009f4cbf3266da4/chap8-14.png)
 
-[nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/labfiles/nfs-pod.yaml)
+[nfs-pod.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/nfs-pod.yaml)
 
 
 **6. 修正したファイルを利用してPod を作成しましょう。**
@@ -97,6 +97,6 @@ pvc-one   Bound    pvvol-1   1Gi        RWX                           2m
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter8/Lab8-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/Lab8-4.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
