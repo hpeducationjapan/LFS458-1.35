@@ -18,6 +18,8 @@ No resources found in default namespace.
 
 **2. 簡単なReplicaSet 用のYAML ファイルを作成しましょう。Kubernetes のバージョンによって、apiVersion の設定は異なります。このオブジェクトはapps/v1 apiVersion を使っている安定版です。nginx に関しては、まずは古いバージョンを使い、後ほど新しいバージョンに更新します。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_07/rs.yaml .
+
 student@setX-cp:~$ vim rs.yaml
 ```
 ![chap7-1](/uploads/7cb0f050d40e3582792729a93c0d6ad8/chap7-1.png)
