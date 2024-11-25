@@ -56,7 +56,7 @@ student@cp:˜$ vim pvc-sc.yaml
 
 ![chap8-15](/uploads/233140d3f0db1f442bba918ba6c7da44/chap8-15.png)
 
-[pcv-sc.yaml]()
+[pcv-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pvc-sc.yaml)
 
 **6. コントロールプレーンノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
 
