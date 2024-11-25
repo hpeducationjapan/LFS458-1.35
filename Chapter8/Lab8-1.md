@@ -61,8 +61,10 @@ kind: ConfigMap
 < 省略>
 ```
 
-**4. 次に、ConfigMap を利用するPod を作成しましょう。ここでは環境変数ilike にConfigMap のデータを設定しています。**
+**4. 次に、ConfigMap を利用するPod を作成しましょう。サンプルをコピーします。ここでは環境変数ilike にConfigMap のデータを設定しています。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/simpleshell.yaml .
+
 student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap8-1](/uploads/636b15c471c45cc0dce6eefcc42f19f9/chap8-1.png)
@@ -118,6 +120,8 @@ pod "shell-demo" deleted
 
 **7. ConfigMap をYAML ファイルから作成することも可能です。車を定義するパラメータを含むYAML ファイルを作成しましょう。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/car-map.yaml .
+
 student@setX-cp:~$ vim car-map.yaml
 ```
 ![chap8-3](/uploads/1fcfb61e58e507d693941346e3f793a0/chap8-3.png)
