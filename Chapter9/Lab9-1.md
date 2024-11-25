@@ -19,6 +19,8 @@ Service を利用してアクセス先と実際の処理を行うPod を切り�
 kind はDeployment とし、nginx というLabel を付けましょう。レプリカを2 つ作成し、8080 番ポートを公開します。次の例には多くの解説コメントを含めています。ファイルを作成する際にはこのコメントを含む必要はありません。このファイルもtar ファイル内にあるはずです。  
 
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_10/nginx-one.yaml .
+
 student@setX-cp:~$ vim nginx-one.yaml
 ```
 ![chap9-4](/uploads/2cc1cde8f5ee709e95dd1813f0bf8da2/chap9-4.png)
