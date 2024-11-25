@@ -21,6 +21,7 @@ Examples:
 ```
 student@setX-cp:~$ kubectl proxy --api-prefix=/ &
 
+
 [1] 22500  
 Starting to serve on 127.0.0.1:8001 
 ```
@@ -35,6 +36,7 @@ student@setX-cp:~$ curl http://127.0.0.1:8001/api/
 **4. namespace の一覧を表示させるためのAPI 呼び出しを行います。先ほどはパーミッションの関係でコマンドが失敗しましたが、今回はプロキシが代わりにリクエストをしているため成功するはずです。**
 ```
 student@setX-cp:~$ curl http://127.0.0.1:8001/api/v1/namespaces
+
 
 {
   "kind": "NamespaceList",
