@@ -32,6 +32,7 @@ student@setX-cp:~$ export token=$(kubectl create token default)
 ```
 student@setX-cp:~$ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
 
+
 {
   "kind": "APIGroupList",
   "apiVersion": "v1",
@@ -62,31 +63,6 @@ student@setX-cp:~$ curl https://k8scp:6443/api/v1/namespaces --header "Authoriza
 < 省略>
 ```
 
-**6. Pod に含まれている証明書を活用してAPI を利用することができます。**
-
-証明書は/var/run/secrets/kubernetes.io/serviceaccount/ というディレクトリ以下に自動的に配置されていて、Podから利用できるようになっています。シンプルなPod をデプロイしてリソースを見ていきます。tokenファイルを開くと、$token 変数に設定した値と同じであることが確認できます。busybox コンテナに対して-i で標準入力を開き、-t でターミナルを割り当てます。ターミナルを終了してもコンテナは再起動せず、Pod は「Completed」状態となります。  
-```
-student@setX-cp:~$ kubectl run -i -t busybox --image=busybox --restart=Never
-```
-
-**コンテナ内**
-```
-# ls /var/run/secrets/kubernetes.io/serviceaccount/
-
-ca.crt namespace token
-```
-```
-# exit
-```
-
-**コンテナ内ここまで**
-
-**7. 最後にbusybox Pod を削除します。**
-```
-student@setX-cp:~$ kubectl delete pod busybox
-
-pod "busybox" deleted
-```
 
 以上
 
