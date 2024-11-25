@@ -57,6 +57,8 @@ total 4
 **コントロールプレーンノードで実施**
 
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/PVol.yaml .
+
 student@setX-cp:~$ vim PVol.yaml
 ```
 ![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
