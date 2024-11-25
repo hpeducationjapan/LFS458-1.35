@@ -58,26 +58,36 @@ student@cp:˜$ vim pvc-sc.yaml
 
 [pcv-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pvc-sc.yaml)
 
-**6. コントロールプレーンノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
-
-**コントロールプレーンノードで実施**
-
+**6. 新しい PVC が作成されると、動的ボリュームがプロビジョニングされることを作成して確認します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/PVol.yaml .
+student@cp:˜$ kubectl create -f pvc-sc.yaml
 
-student@setX-cp:~$ vim PVol.yaml
+persistentvolumeclaim/pvc-one created
 ```
-![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
-
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/PVol-0.yaml)
-
-
-**7. PersistentVolume を作成し、作成できたことを確認しましょう。**
 ```
-student@setX-cp:~$ kubectl create -f PVol.yaml
+student@cp:˜$ kubectl get pv,pvc
 
-persistentvolume/pvvol-1 created
+
+NAME                                                      CAPACITY ACCESS MODES  RECLAIM POLICY STATUS CLAIM           STORAGECLASS REASON AGE
+persistentvolume/pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi    RWX           Delete         Bound  default/pvc-one nfs-client    
+       28s
+
+NAME                          STATUS VOLUME                                   CAPACITYACCESS MODES STORAGECLASS AGE
+persistentvolumeclaim/pvc-one Bound  pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi          RWX   nfs-client   28s
 ```
+
+**7. Create a new pod to use the pvc.**
+```
+student@cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pod-sc.yaml .
+
+student@cp:˜$ vim pod-sc.yaml
+```
+
+![chap8-16](/uploads/2fdf87235694a3b37e0b3476e541114d/chap8-16.png)
+
+[pod-sc.yaml]()
+
+
 ```
 student@setX-cp:~$ kubectl get pv
 
