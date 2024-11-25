@@ -30,7 +30,6 @@ sleepy   0/1           3s         3s
 ```
 student@setX-cp:~$ kubectl describe jobs.batch sleepy
 
-
 Name:           sleepy
 Namespace:      default
 Selector:       controller-uid=24c91245-d0fb-11e8-947a-42010a800002
@@ -48,7 +47,6 @@ Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
 ```
 ```
 student@setX-cp:~$ kubectl get job
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/1           5s         17s
