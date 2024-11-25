@@ -21,6 +21,8 @@ persistentvolume "pvvol-1" deleted
 
 **2. ResourceQuota 用のYAML ファイルを作成しましょう。ストレージの制限はPVC を10 個まで、全体の使用量を500Mi に設定します。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/storage-quota.yaml .
+
 student@setX-cp:~$ vim storage-quota.yaml
 ```
 ![chap8-9](/uploads/800a33441990e0ed802a4d779a72f6c0/chap8-9.png)
