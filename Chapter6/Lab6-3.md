@@ -58,7 +58,6 @@ sleepy   1/1           5s         17s
 ```
 student@setX-cp:~$ kubectl get jobs.batch sleepy -o yaml
 
-
 < 省略>
   uid: c2c3a80d-d0fc-11e8-947a-42010a800002
 spec:
@@ -73,7 +72,6 @@ spec:
 **4. Job はCompleted の状態でAGE が増え続けているでしょう。Job を削除します。**
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
-
 
 job.batch "sleepy" deleted
 ```
@@ -92,12 +90,10 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
-
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get jobs.batch
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/5           5s         5s
@@ -106,7 +102,6 @@ sleepy   0/5           5s         5s
 **7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。**
 ```
 student@setX-cp:~$ kubectl get pods
-
 
 NAME           READY   STATUS      RESTARTS   AGE
 sleepy-z5tnh   0/1     Completed   0          8s  
@@ -118,13 +113,11 @@ sleepy-zd692   1/1     Running     0          3s
 ```
 student@setX-cp:~$ kubectl get jobs
 
-
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   5/5           26s        10m
 ```
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
-
 
 job.batch "sleepy" deleted
 ```
@@ -142,12 +135,10 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
-
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get pods
-
 
 NAME           READY   STATUS              RESTARTS   AGE
 sleepy-8xwpc   1/1     Running             0          5s  
@@ -156,7 +147,6 @@ sleepy-xjqnf   1/1     Running             0          5s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           11s        11s
@@ -175,25 +165,21 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
-
 job.batch "sleepy" deleted
 ```
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
-
 
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
 
-
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/5           6s        6s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
-
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           16s        16s
@@ -202,7 +188,6 @@ sleepy   3/5           16s        16s
 **13. オブジェクトのYAML 出力のStatus 部分のmessage: の行を確認しましょう。**
 ```
 student@setX-cp:~$ kubectl get job sleepy -o yaml
-
 
 < 省略>
 status:
