@@ -3,10 +3,10 @@ kind: Ingress
 metadata:
   name: ingress-test
   annotations:
-    kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/service-upstream: "true"
   namespace: default
 spec:
+  ingressClassName: nginx
   rules:
   - host: www.external.com
     http:
@@ -18,5 +18,3 @@ spec:
               number: 80
         path: /
         pathType: ImplementationSpecific
-status:
-  loadBalancer: {}
