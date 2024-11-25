@@ -76,7 +76,7 @@ NAME                          STATUS VOLUME                                   CA
 persistentvolumeclaim/pvc-one Bound  pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi          RWX   nfs-client   28s
 ```
 
-**7. Create a new pod to use the pvc.**
+**7. PVC を使用するための新しいポッドを作成します。**
 ```
 student@cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pod-sc.yaml .
 
@@ -88,15 +88,37 @@ student@cp:˜$ vim pod-sc.yaml
 [pod-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pod-sc.yaml)
 
 
+**8. ファイルを使用してポッドを作成します。**
 ```
-student@setX-cp:~$ kubectl get pv
+student@cp:˜$ kubectl create -f pod-sc.yaml
 
-NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
-pvvol-1   1Gi        RWX            Retain           Available                                   4s
+pod/web-server created
 ```
+
+**9. 新しいファイルを作成し、ポッド内にコピーします。**
+```
+student@cp:˜$ echo "Welcome to the demo of storage class" > index.html
+
+student@cp:˜$ kubectl cp index.html web-server:/usr/share/nginx/html
+```
+
+**10. ファイルはnginxサーバーのデフォルトの場所にコピーされました。コンテナの一時的な読み取り/書き込みレイヤーの代わりに、PVを使用しているため、ファイルはNFSサーバーに保存されます。**
+```
+student@cp:˜$ ls -l /opt/sfw/default-pvc-one-pvc-<Hit the Tab key>
+
+-rw-rw-r-- 1 student student 37 Jan 8 13:08 index.html
+```
+
+**11. ポッド、ボリューム要求を削除してクリーンアップします。**
+```
+student@cp:˜$ kubectl delete pod/web-server pvc/pvc-one
+
+pod "web-server" deleted
+persistentvolumeclaim "pvc-one" deleted
+```
+
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/Lab8-3.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
