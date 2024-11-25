@@ -70,8 +70,10 @@ student@setX-cp:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca
 < 省略>
 ```
 
-**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。find を使用して、tarball の出力でこのファイルを検索することを忘れないでください。なお、このファイルはLFS458-JP 内に含まれています。**
+**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。find を使用して、tarball の出力でこのファイルを検索することを忘れないでください。なお、このファイルはLFS458-JP 内に含まれているのでコピーして使います。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_05/curlpod.json .
+
 student@setX-cp:~$ vim curlpod.json
 ```
 
