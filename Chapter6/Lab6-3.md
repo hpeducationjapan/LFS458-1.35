@@ -4,8 +4,10 @@
 
 **[Job の作成]**
 
-**1. 3 秒sleep してから停止するコンテナを起動するJob を作成します。**
+**1. 3 秒sleep してから停止するコンテナを起動するJob を作成します。サンプルをコピーして使います。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_06/job.yaml .
+
 student@setX-cp:~$ vim job.yaml
 ```
 ![chap6-1](/uploads/cad7db1566ace19631b1205579d1e7e8/chap6-1.png)
@@ -28,22 +30,25 @@ sleepy   0/1           3s         3s
 ```
 student@setX-cp:~$ kubectl describe jobs.batch sleepy
 
+
 Name:           sleepy
 Namespace:      default
 Selector:       controller-uid=24c91245-d0fb-11e8-947a-42010a800002
 Labels:         controller-uid=24c91245-d0fb-11e8-947a-42010a800002
-                job-name=sleepy
+job-name=sleepy
 Annotations:    <none>
 Parallelism:    1
 Completions:    1
-Start Time:     Tue, 16 Oct 2018 04:22:50 +0000
-Completed At:   Tue, 16 Oct 2018 04:22:55 +0000
+Start Time:     Thu, 23 Aug 2024 10:47:53 +0000
+Completed At:   Thu, 23 Aug 2024 10:48:00 +0000
 Duration:       5s
 Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
+
 < 省略>
 ```
 ```
 student@setX-cp:~$ kubectl get job
+
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/1           5s         17s
@@ -52,6 +57,7 @@ sleepy   1/1           5s         17s
 **3. Job の設定情報を確認しましょう。Job の実行方法を変更する3 つのパラメータがあり、これらは-o yaml オプションをつけると確認できます。backoffLimit、completions、parallelism の3 つです。次はこれらのパラメータを追加していきます。**
 ```
 student@setX-cp:~$ kubectl get jobs.batch sleepy -o yaml
+
 
 < 省略>
   uid: c2c3a80d-d0fc-11e8-947a-42010a800002
@@ -67,6 +73,7 @@ spec:
 **4. Job はCompleted の状態でAGE が増え続けているでしょう。Job を削除します。**
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
+
 
 job.batch "sleepy" deleted
 ```
@@ -85,10 +92,12 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
+
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get jobs.batch
+
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   0/5           5s         5s
@@ -97,6 +106,7 @@ sleepy   0/5           5s         5s
 **7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。**
 ```
 student@setX-cp:~$ kubectl get pods
+
 
 NAME           READY   STATUS      RESTARTS   AGE
 sleepy-z5tnh   0/1     Completed   0          8s  
@@ -108,11 +118,13 @@ sleepy-zd692   1/1     Running     0          3s
 ```
 student@setX-cp:~$ kubectl get jobs
 
+
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   5/5           26s        10m
 ```
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
+
 
 job.batch "sleepy" deleted
 ```
@@ -130,10 +142,12 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
+
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get pods
+
 
 NAME           READY   STATUS              RESTARTS   AGE
 sleepy-8xwpc   1/1     Running             0          5s  
@@ -142,6 +156,7 @@ sleepy-xjqnf   1/1     Running             0          5s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
+
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           11s        11s
@@ -160,21 +175,25 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
+
 job.batch "sleepy" deleted
 ```
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
+
 
 job.batch/sleepy created
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
 
+
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   1/5           6s        6s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
+
 
 NAME     COMPLETIONS   DURATION   AGE
 sleepy   3/5           16s        16s
@@ -184,17 +203,18 @@ sleepy   3/5           16s        16s
 ```
 student@setX-cp:~$ kubectl get job sleepy -o yaml
 
+
 < 省略>
 status:
   conditions:
-  - lastProbeTime: 2018-10-16T05:45:14Z
-    lastTransitionTime: 2018-10-16T05:45:14Z
+  - lastProbeTime: 2024-08-23T10:48:00Z
+    lastTransitionTime: 2024-08-23T10:48:00Z
     message: Job was active longer than specified deadline
     reason: DeadlineExceeded
     status: "True"
     type: Failed
   failed: 2
-  startTime: 2018-10-16T05:44:59Z
+  startTime: 2024-08-23T10:48:00Z
   succeeded: 3
 
 ```
@@ -212,9 +232,9 @@ job.batch "sleepy" deleted
 
 CronJob は、指定した時間にバッチJob を実行するための監視ループを作成します。先ほど作成したJob ファイルを利用します。  
 
-**1. Job ファイルを新しいファイルにコピーしましょう。**
+**1. サンプルの yaml ファイルをコピーしましょう。**
 ```
-student@setX-cp:~$ cp job.yaml cronjob.yaml
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_06/cronjob.yaml .
 ```
 
 **2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。
@@ -222,7 +242,7 @@ student@setX-cp:~$ cp job.yaml cronjob.yaml
 ```
 student@setX-cp:~$ vim cronjob.yaml
 ```
-![chap6-5](/uploads/e949afd7c3808558ffc4e18c4f4857fd/chap6-5.png)
+![chap6-8](/uploads/78aabf1a3960cab7c66d6c4fb3dd7434/chap6-8.png)
 
 [cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/cronjob.yaml)
 
