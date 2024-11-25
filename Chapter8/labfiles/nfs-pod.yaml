@@ -6,9 +6,8 @@ metadata:
   generation: 1
   labels:
     run: nginx
-  name: nginx-nfs
+  name: nginx-nfs                  #<-- Edit name
   namespace: default
-  resourceVersion: "1411"
 spec:
   replicas: 1
   selector:
@@ -29,7 +28,7 @@ spec:
       - image: nginx
         imagePullPolicy: Always
         name: nginx
-        volumeMounts:
+        volumeMounts:               #<--  Add these three lines
         - name: nfs-vol
           mountPath: /opt
         ports:
@@ -38,7 +37,7 @@ spec:
         resources: {}
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
-      volumes:                           #<<-- These four lines
+      volumes:                           #<-- Add these four lines
       - name: nfs-vol
         persistentVolumeClaim:
           claimName: pvc-one
