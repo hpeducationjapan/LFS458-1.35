@@ -3,7 +3,9 @@
 **1. コマンドが何を行っているのかを調べるにはstrace を利用できます。今回は、現在のエンドポイント、つまりAPI 呼び出しの対象について調べます。strace がインストールされていなければ、インストールしましょう。(本環境ではインストール済みです)**
 ```
 student@setX-cp:~$ sudo apt-get install -y strace
+
 student@setX-cp:~$ kubectl get endpoints
+
 
 NAME         ENDPOINTS        AGE
 kubernetes   10.128.0.3:6443  3h
@@ -12,6 +14,7 @@ kubernetes   10.128.0.3:6443  3h
 **2. コマンドをstrace を使って再度実行します。出力結果は多くなるはずです。最後の方に、ローカルディレクトリ（/home/student/.kube/cache/discovery/k8scp_6443）へのopenat 機能が複数表示されているはずです。見つからない場合は、出力をすべてファイルにリダイレクト（strace -o file）し、grep して探しましょう。この情報はキャッシュされているため、コマンドを何度か実行する必要があるかもしれません。同様にIP アドレスも異なる場合があります。**
 ```
 student@setX-cp:~$ strace kubectl get endpoints
+
 
 execve("/usr/bin/kubectl", ["kubectl", "get", "endpoints"], [/*....
 ....
@@ -22,7 +25,9 @@ openat(AT_FDCWD, "/home/student/.kube/cache/discovery/k8scp_6443..
 **3. 出力されたディレクトリの親ディレクトリに移動し、次のコマンドを実行します。**
 ```
 student@setX-cp:~$ cd /home/student/.kube/cache/discovery/
+
 student@setX-cp:~/.kube/cache/discovery$ ls
+
 
 k8scp_6443
 ```
@@ -33,6 +38,7 @@ student@setX-cp:~/.kube/cache/discovery$ cd k8scp_6443/
 **4. 内容を確認しましょう。Kubernetes のさまざまな設定情報を含むディレクトリが確認できるはずです。**
 ```
 student@setX-cp:~/.kube/cache/discovery/k8scp_6443$ ls
+
 
 admissionregistration.k8s.io certificates.k8s.io          node.k8s.io
 apiextensions.k8s.io         coordination.k8s.io          policy
@@ -47,6 +53,7 @@ batch                        networking.k8s.io
 **5. find コマンドでディレクトリ内のすべてのファイルを表示します。このページではわかりやすくするためにプロンプトを修正しています。**
 ```
 student@setX-cp:./k8scp_6443$ find .
+
 
 ./batch  
 ./batch/v1  
@@ -82,6 +89,7 @@ student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | less
 ```
 student@setX-cp:.$ kubectl get ep
 
+
 NAME         ENDPOINTS        AGE
 kubernetes   10.128.0.3:6443  3h
 ```
@@ -89,6 +97,7 @@ kubernetes   10.128.0.3:6443  3h
 **9. バージョン1 のファイルには、37 のオブジェクトがあることがわかります。**
 ```
 student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | grep kind
+
 
     "kind": "APIResourceList",
             "kind": "Binding",
@@ -103,6 +112,7 @@ student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | grep kind
 ```
 student@setX-cp:$ python3 -m json.tool apps/v1/serverresources.json | grep kind
 
+
     "kind": "APIResourceList",
             "kind": "ControllerRevision",
             "kind": "DaemonSet",
@@ -114,6 +124,7 @@ student@setX-cp:$ python3 -m json.tool apps/v1/serverresources.json | grep kind
 **11. システムリソースを解放するため、curlpod を削除します。$HOMEに戻ります。**
 ```
 student@setX-cp:$ kubectl delete po curlpod
+
 
 pod "curlpod" deleted
 
