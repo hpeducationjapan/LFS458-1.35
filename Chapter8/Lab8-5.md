@@ -85,7 +85,7 @@ student@cp:˜$ vim pod-sc.yaml
 
 ![chap8-16](/uploads/2fdf87235694a3b37e0b3476e541114d/chap8-16.png)
 
-[pod-sc.yaml]()
+[pod-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pod-sc.yaml)
 
 
 ```
