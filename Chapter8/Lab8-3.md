@@ -11,6 +11,8 @@ No resources found in default namespace.
 
 **2. PVC を作成するためのYAML ファイルを作成しましょう。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pvc.yaml .
+
 student@setX-cp:~$ vim pvc.yaml
 ```
 ![chap8-7](/uploads/61a1833e2ea088693971499eb6f77836/chap8-7.png)
@@ -39,11 +41,9 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             
 pvvol-1   1Gi        RWX            Retain           Bound    default/pvc-one                           5m
 ```
 
-**5. PVC を利用する新しいDeployment を作成しましょう。以前の課題で作成したDeployment のYAML ファイルをコピーし、修正します。次のようにDeployment 名を変更し、一般的なspec に加え、containers: セクションの後半部分にvolumeMountsの設定を追加します。volume 名は任意ですが、spec.template.spec.containers.< コンテナ>.volumeMounts.name とspec.template.spec.volumes.< ボリューム>.name で一致させる必要があります。また、claimName に設定する値と同じ名前のPVC が存在しなければなりません。volumes 行は、containers 行とdnsPolicy 行と同じインデントです。**
+**5. PVC を利用する新しいDeployment を作成しましょう。サンプルをコピーして確認します。spec.template.spec.containers.< コンテナ>.volumeMounts.name とspec.template.spec.volumes.< ボリューム>.name で一致させる必要があります。また、claimName に設定する値と同じ名前のPVC が存在しなければなりません。volumes 行は、containers 行とdnsPolicy 行と同じインデントです。**
 ```
-student@setX-cp:~$ cp first.yaml nfs-pod.yaml
-
-first.yamlが存在しない場合はそのまま以下を実行して、ファイルを作成してください。
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/nfs-pod.yaml .
 
 student@setX-cp:~$ vim nfs-pod.yaml
 ```
