@@ -4,6 +4,8 @@
 Accounting namespace に作成しました。Ubuntu を使ってテスト用の新しいPod を作成します。作成するPod はnettool とい
 う名前にします。**
 ```
+student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_10/nettool.yaml .
+
 student@setX-cp:~$ vim nettool.yaml
 ```
 
@@ -233,8 +235,13 @@ kind: ConfigMap
 ...
 ```
 
-**8. 多くのオプションやゾーンファイルを設定することが可能ですが、まずは簡単な設定変更を行いましょう。test.ioがcluster.local にリダイレクトされるように、rewrite の定義を追加してください。各行の詳細は、coredns.ioにて確認す
-ることができます。**
+**8. リソースに変更を加える前にバックアップすることが非常に重要です。**
+```
+student@setX-cp:˜$ kubectl -n kube-system get configmaps coredns -o yaml > coredns-backup.yaml
+
+```
+
+**9. 多くのオプションやゾーンファイルを設定することが可能ですが、まずは簡単な設定変更を行いましょう。test.ioがcluster.local にリダイレクトされるように、rewrite の定義を追加してください。各行の詳細は、coredns.ioにて確認することができます。**
 ```
 student@setX-cp:~$ kubectl -n kube-system edit configmaps coredns
 
@@ -263,7 +270,7 @@ data:
         loadbalance
   }      
 ```
-**9. coredns Pod を削除して、更新されたConfigMap を再読込みさせます。**
+**10. coredns Pod を削除して、更新されたConfigMap を再読込みさせます。**
 ```
 student@setX-cp:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-s4j98 coredns-f9fd979d6-xlpzf
 
@@ -271,7 +278,7 @@ pod "coredns-f9fd979d6-s4j98" deleted
 pod "coredns-f9fd979d6-xlpzf" deleted
 ```
 
-**10. 新しいWeb サーバと、アドレスの動作を検証するためのClusterIP Service を作成します。逆引きができるよう、新しいServiceのIP を記録してください。**
+**11. 新しいWeb サーバと、アドレスの動作を検証するためのClusterIP Service を作成します。逆引きができるよう、新しいServiceのIP を記録してください。**
 ```
 student@setX-cp:~$ kubectl create deployment nginx --image=nginx
 
@@ -290,7 +297,7 @@ kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP   3d15h
 nginx        ClusterIP   10.104.248.141 <none>        80/TCP    7s
 ```
 
-**11. ubuntu コンテナにログインし、IP 名前解決をした後、URL の書き換え動作をテストします。**
+**12. ubuntu コンテナにログインし、IP 名前解決をした後、URL の書き換え動作をテストします。**
 ```
 student@setX-cp:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
@@ -336,7 +343,7 @@ nginx.default.svc.cluster.local. 30 IN A 10.104.248.141
 ....
 ```
 
-**12. コンテナから抜けてConfigMap を編集し、answer セクションを追加します。**
+**13. コンテナから抜けてConfigMap を編集し、answer セクションを追加します。**
 ```
 root@ubuntu:/# exit
 ```
@@ -359,7 +366,7 @@ data:
 ....
 ```
 
-**13. coredns Pod を削除し、更新したConfigMap が確実に読み込まれるようにします。**
+**14. coredns Pod を削除し、更新したConfigMap が確実に読み込まれるようにします。**
 ```
 student@setX-cp:~$ kubectl -n kube-system delete pod coredns-f9fd979d6-fv9qn coredns-f9fd979d6-lnxn5
 
@@ -367,7 +374,7 @@ pod "coredns-f9fd979d6-fv9qn" deleted
 pod "coredns-f9fd979d6-lnxn5" deleted 
 ```
 
-**14. ubuntu コンテナに再度ログインします。今回は、レスポンスにはリクエスト先として指定されたFQDN が表示されるはずです。**
+**15. ubuntu コンテナに再度ログインします。今回は、レスポンスにはリクエスト先として指定されたFQDN が表示されるはずです。**
 ```
 student@setX-cp:~$ kubectl exec -it ubuntu -- /bin/bash
 ```
@@ -385,7 +392,7 @@ nginx.test.io. 30 IN A 10.104.248.141
 ....
 ```
 
-**15. コンテナから抜け、DNS テスト用のツールを含んだコンテナを削除し、リソースを復元します。**
+**16. コンテナから抜け、DNS テスト用のツールを含んだコンテナを削除し、リソースを復元します。**
 ```
 root@ubuntu:/# exit
 
