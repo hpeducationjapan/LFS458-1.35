@@ -87,23 +87,27 @@ all necessary restarts will be done for you automatically
 so you can avoid being asked questions on each library upgrade. 
 ```
 ```
-Restart services during package upgrades without asking? [yes/no] yes
+Configuration file '/etc/cloud/cloud.cfg'
+ ==> Modified (by you or by a script) since installation.
+ ==> Package distributor has shipped an updated version.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** cloud.cfg (Y/I/N/O/D/Z) [default=N] ?  デフォルトでリターン
 
 < 省略>  
-A new version (/tmp/fileEbke6q) of configuration file /etc/ssh/sshd_config is  
-available, but the version installed currently has been locally modified.  
-  
-1. install the package maintainer's version  
-2. keep the local version currently installed  
-3. show the differences between the versions  
-4. show a side-by-side difference between the versions  
-5. show a 3-way difference between available versions  
-6. do a 3-way merge between available versions  
-7. start a new shell to examine the situation  
+No containers need to be restarted.
 
-What do you want to do about modified configuration file sshd_config? 2
+User sessions running outdated binaries:
+ student @ session #1: sshd[950,1048]
+ student @ user manager service: systemd[955]
 
-< 省略>
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+N: Some packages may have been kept back due to phasing.
+
 ```
 
 **5. nano(使い勝手の良いエディタ)、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習で
