@@ -190,11 +190,6 @@ root@setX-cp:~# containerd config default | tee /etc/containerd/config.toml
 root@setX-cp:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
 root@setX-cp:~# systemctl restart containerd
 
-
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following packages were automatically installed and are no longer required:
 < 省略 >
 ```
 
