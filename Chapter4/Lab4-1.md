@@ -461,7 +461,7 @@ student@setX-worker:~$ sudo systemctl daemon-reload
 student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 
-**27. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
+**28. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
 <br>
 
 **コントロールプレーンノードで実施**
@@ -474,14 +474,14 @@ set0-cp       Ready                      control-plane   114m   v1.31.1
 set0-worker   Ready,SchedulingDisabled   <none>          113m   v1.31.1
 ```
   
-**28. Pod をWorker ノード上に配置可能にします。**
+**29. Pod をWorker ノード上に配置可能にします。**
 ```
 student@setX-cp:~$ kubectl uncordon setX-worker
 
 node/setX-worker uncordoned
 ```
   
-**29. 両方のノードがReady ステータスと表示されることを確認します。**
+**30. 両方のノードがReady ステータスと表示されることを確認します。**
 ```
 student@setX-cp:~$ kubectl get nodes
 
