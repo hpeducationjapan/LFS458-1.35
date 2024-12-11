@@ -410,6 +410,9 @@ node/setX-worker drained
 ```
 
 **24. Worker ノードに戻り、更新されたノードの設定をダウンロードします。**
+<br>
+
+**Woker ノードで実施**
 ```
 student@setX-worker:~$ sudo kubeadm upgrade node
 
