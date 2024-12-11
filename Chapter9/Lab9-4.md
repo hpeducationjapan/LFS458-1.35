@@ -1,5 +1,12 @@
 # 課題9.4: Label を利用したリソース管理
 
+**0. この前の演習でubuntu Podを作成している場合は削除しておきましょう。**
+```
+student@setX-cp:~$ kubectl delete pod ubuntu
+
+pod "ubuntu" deleted
+```
+
 **1. system=secondary のLabel が設定されたPod を、すべてのnamespace から削除しましょう。**
 ```
 student@setX-cp:~$ kubectl delete pods -l system=secondary --all-namespaces
