@@ -45,7 +45,7 @@ student@setX-cp:~$ kubectl set image deploy webserver nginx=nginx:1.23.1-alpine
 deployment.apps/webserver image updated
 ```
 
-**4. 前のセクションで確認した Pod の Image: パラメタが変更されていないことを確認します。**
+**4. 前のセクションで確認した Pod の Image: パラメタを確認します。**
 ```
 student@setX-cp:~$ kubectl get pod
 
