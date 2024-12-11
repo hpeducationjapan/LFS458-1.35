@@ -209,7 +209,7 @@ kubeadm version: &version.Info{Major:"1", Minor:"31", GitVersion:"v1.31.1",GitCo
 **7. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
 ```
-student@setX-cp:~$ kubectl drain setXX-cp --ignore-daemonsets
+student@setX-cp:~$ kubectl drain setX-cp --ignore-daemonsets
 
 node/cp cordoned
 Warning: ignoring DaemonSet-managed Pods: kube-system/cilium-5tv9d, kube-system/kube-proxy-8x9c5
@@ -319,7 +319,7 @@ set0-worker   Ready                      <none>          105m   v1.30.1
 
 **16. コントロールプレーンノードをスケジュール可能にします。ノード名は実際の環境のノード名に一致するように変更して下さい。**
 ```
-student@setX-cp:~$ kubectl uncordon setXX-cp
+student@setX-cp:~$ kubectl uncordon setX-cp
 
 node/cp uncordoned
 ```
