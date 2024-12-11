@@ -209,7 +209,7 @@ kubeadm version: &version.Info{Major:"1", Minor:"31", GitVersion:"v1.31.1",GitCo
 **7. コントロールプレーンノードをアップデートする準備のため、まずはじめに可能な限りPod を追い出す必要があります。Daemonset はその性質上全てのノードで稼働し、またCalico などは稼働し続ける必要があります。Daemonset はここでは無視します。**
 
 ```
-student@setX-cp:~$ kubectl drain cp --ignore-daemonsets
+student@setX-cp:~$ kubectl drain setXX-cp --ignore-daemonsets
 
 node/cp cordoned
 Warning: ignoring DaemonSet-managed Pods: kube-system/cilium-5tv9d, kube-system/kube-proxy-8x9c5
@@ -271,7 +271,7 @@ student@setX-cp:~$ sudo kubeadm upgrade apply v1.31.1
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-cp            Ready,SchedulingDisabled   control-plane   103m   v1.30.1
+set0-cp       Ready,SchedulingDisabled   control-plane   103m   v1.30.1
 set0-worker   Ready                      <none>          102m   v1.30.1
 ```
 
@@ -313,13 +313,13 @@ student@setX-cp:~$ sudo systemctl restart kubelet
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-cp            Ready,SchedulingDisabled   control-plane   107m   v1.31.1
+set0-cp       Ready,SchedulingDisabled   control-plane   107m   v1.31.1
 set0-worker   Ready                      <none>          105m   v1.30.1
 ```
 
 **16. コントロールプレーンノードをスケジュール可能にします。ノード名は実際の環境のノード名に一致するように変更して下さい。**
 ```
-student@setX-cp:~$ kubectl uncordon cp
+student@setX-cp:~$ kubectl uncordon setXX-cp
 
 node/cp uncordoned
 ```
@@ -329,7 +329,7 @@ node/cp uncordoned
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS   ROLES           AGE    VERSION
-cp            Ready    control-plane   108m   v1.31.1
+set0-cp       Ready    control-plane   108m   v1.31.1
 set0-worker   Ready    <none>          106m   v1.30.1
 ```
 
@@ -453,7 +453,7 @@ student@setX-worker:~$ sudo systemctl restart kubelet
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS                     ROLES           AGE    VERSION
-cp            Ready                      control-plane   114m   v1.31.1
+set0-cp       Ready                      control-plane   114m   v1.31.1
 set0-worker   Ready,SchedulingDisabled   <none>          113m   v1.31.1
 ```
   
@@ -469,7 +469,7 @@ node/setX-worker uncordoned
 student@setX-cp:~$ kubectl get nodes
 
 NAME          STATUS   ROLES           AGE    VERSION
-cp            Ready    control-plane   115m   v1.31.1
+set0-cp       Ready    control-plane   115m   v1.31.1
 set0-worker   Ready    <none>          114m   v1.31.1
 ```
 
