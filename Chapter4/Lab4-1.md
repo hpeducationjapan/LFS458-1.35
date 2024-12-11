@@ -385,6 +385,10 @@ kubeadm set on hold.
 ```
 
 **23. コントロールプレーンノードのターミナルセッションに戻り、Worker ノードをdrain します。ただし、Daemonset はそのまま残します。**
+<br>
+
+**コントロールプレーンノードで実施**
+
 ```
 student@setX-cp:~$ kubectl drain setX-worker --ignore-daemonsets
 
