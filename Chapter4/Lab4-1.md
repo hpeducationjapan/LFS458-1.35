@@ -81,7 +81,7 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list"
 
 **5. -w オプションを追加で指定することで、クラスタの状態を、表形式で確認することもできます。ここでも、上矢印キーを押すことで、前のコマンドの末尾のみを簡単に修正することができます。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-cp -- sh \
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
@@ -97,7 +97,7 @@ etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
 
 **6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-cp -- sh \
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
 -c "ETCDCTL_API=3 \
 ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
 ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
