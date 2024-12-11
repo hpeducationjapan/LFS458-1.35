@@ -95,6 +95,23 @@ NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 pvc-one   Bound    pvvol-1   1Gi        RWX                           2m
 ```
 
+**9. 作成したDeployment と、PV とPVC を削除しましょう。**
+```
+student@setX-cp:~$ kubectl delete deploy nginx-nfs
+
+deployment.apps "nginx-nfs" deleted
+```
+```
+student@setX-cp:~$ kubectl delete pvc pvc-one
+
+persistentvolumeclaim "pvc-one" deleted
+```
+```
+student@setX-cp:~$ kubectl delete pv pvvol-1
+
+persistentvolume "pvvol-1" deleted
+```
+
 以上
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/Lab8-4.md)
