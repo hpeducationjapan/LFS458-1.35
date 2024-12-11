@@ -252,7 +252,9 @@ student@setX-cp:~$ sudo kubeadm upgrade apply v1.31.1
 [upgrade/version] You have chosen to change the cluster version to "v1.31.1"
 [upgrade/versions] Cluster version: v1.30.1
 [upgrade/versions] kubeadm version: v1.31.1
-[upgrade] Are you sure you want to proceed? [y/N]: y
+[upgrade] Are you sure you want to proceed? [y/N]: y  <-yを入力
+
+
 [upgrade/prepull] Pulling images required for setting up a Kubernetes cluster
 [upgrade/prepull] This might take a minute or two, depending on the speed of your internet connection
 [upgrade/prepull] You can also perform this action beforehand using 'kubeadm config images pull'
