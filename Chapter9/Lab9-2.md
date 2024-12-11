@@ -42,7 +42,7 @@ student@setX-cp:~$ curl http://k8scp:32103
 
 nginx のデフォルトページが表示されるはずです。curl を使ってパブリック IP を検出することもできます。  
 ```
-student@setX-cp:~$ curl ifconfig.io
+student@setX-cp:~$ curl -4 ifconfig.io
 
 104.198.192.84
 ```
