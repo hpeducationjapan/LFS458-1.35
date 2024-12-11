@@ -87,6 +87,8 @@ Resource Quotas
  requests.storage        200Mi  500Mi
 
 No resource limits.
+
+※pvc.yamlでpvcの容量は200MiにしているのでUsed=200Mi
 ```
 
 **7. nfs-pod.yamlファイルからnamespace の行を削除しましょう。11 行目辺りにあるはずです。これにより、コマンドラインで他のnamespace を指定することが可能になります。**
