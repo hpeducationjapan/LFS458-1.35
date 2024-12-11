@@ -402,6 +402,8 @@ Resource Limits
 ```
 student@setX-cp:~$ kubectl -n small create -f PVol.yaml
 
+※Worningが出ますが作成されます。
+Warning: spec.persistentVolumeReclaimPolicy: The Recycle reclaim policy is deprecated. Instead, the recommended approach is to use dynamic provisioning.
 persistentvolume/pvvol-1 created
 ```
 ```
