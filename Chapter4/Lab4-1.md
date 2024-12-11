@@ -462,6 +462,10 @@ student@setX-worker:~$ sudo systemctl restart kubelet
 ```
 
 **27. コントロールプレーンノードに戻り、ノードの状態を確認します。Worker ノードのステータスに注目してください。**
+<br>
+
+**コントロールプレーンノードで実施**
+
 ```
 student@setX-cp:~$ kubectl get node
 
