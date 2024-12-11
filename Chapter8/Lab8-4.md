@@ -2,7 +2,7 @@
 
 柔軟なクラウドベースのストレージを利用する際には、ストレージ使用量の制限が必要となるでしょう。ResourceQuota オブジェクトを利用して、全体のストレージ使用量とPVC の数を制限しましょう。
 
-**1. まずは、先ほどNFS を利用するために作成したDeployment と、PV とPVC を削除しましょう。**
+**1. まずは、先ほどNFS を利用するために作成したDeployment と、PV とPVC を削除しましょう。削除している場合この手順は不要です。**
 ```
 student@setX-cp:~$ kubectl delete deploy nginx-nfs
 
