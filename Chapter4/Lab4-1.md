@@ -338,7 +338,7 @@ set0-worker   Ready    <none>          106m   v1.30.1
 **18. クラスタのWorker ノードをアップデートします。Worker ノードに対する2 つめのターミナルセッションを用意してください。いくつかのコマンドをコントロールプレーンノードでも実行する必要があるため、2 つセッションを用意すると便利です。まずはじめにWorker ノードでのソフトウェア更新を許可します。**
 <br>
 
-**Woker ノードで実施**
+**Worker ノードで実施**
 
 ```
 student@setX-worker:~$ sudo apt-mark unhold kubeadm
