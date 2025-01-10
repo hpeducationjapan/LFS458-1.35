@@ -37,18 +37,18 @@ root@ubuntu:/# apt-get update ; apt-get install curl dnsutils -y
 ```
 root@ubuntu:/# dig
 
-; <<>> DiG 9.16.1-Ubuntu <<>>
+; <<>> DiG 9.18.30-0ubuntu0.24.04.1-Ubuntu <<>>
 ;; global options: +cmd
 ;; Got answer:
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54028
-;; flags: qr rd ra; QUERY: 1, ANSWER: 13, AUTHORITY: 0, ADDITIONAL: 1
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 24840
+;; flags: qr rd ra; QUERY: 1, ANSWER: 13, AUTHORITY: 0, ADDITIONAL: 27
 
-< 省略>
+<省略>
 
-;; Query time: 15 msec
-;; SERVER: 10.96.0.10#53(10.96.0.10)
-;; WHEN: Mon Dec 14 16:23:01 JST 2020
-;; MSG SIZE  rcvd: 431
+;; Query time: 1 msec
+;; SERVER: 10.96.0.10#53(10.96.0.10) (UDP)
+;; WHEN: Thu Jan 09 02:13:19 UTC 2025
+;; MSG SIZE  rcvd: 823
 ```
 
 **(c) また、/etc/resolv.confも見てみましょう。ネームサーバや、完全修飾ドメイン名(FQDN) でない場合に検索するデフ
@@ -56,9 +56,8 @@ root@ubuntu:/# dig
 ```
 root@ubuntu:/# cat /etc/resolv.conf
 
-nameserver 10.96.0.10
 search default.svc.cluster.local svc.cluster.local cluster.local
-c.endless-station-188822.internal google.internal
+nameserver 10.96.0.10
 options ndots:5
 ```
 
