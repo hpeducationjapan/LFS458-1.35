@@ -160,7 +160,7 @@ pod "shell-demo" created
 ```
 student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
 
-/dev/xvda1      9.6G  3.2G  6.4G  34%   /etc/cars
+/dev/vda2        99G  8.0G   87G   9% /etc/cars
 ```
 ```
 student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
