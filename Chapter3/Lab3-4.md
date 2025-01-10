@@ -164,18 +164,17 @@ NAME    ENDPOINTS        AGE
 nginx   192.168.1.5:80   26s  
 ```
 
-**19. コンテナがどのノードで起動しているかを確認します。そのノードにログインし、tcpdump を利用してtunl0 すなわち0 番目のトンネルのインターフェイスでトラフィックを確認しましょう。tcpdump は apt-get install を使用してインストールする必要があ
-るかもしれません。この例では2 つめのノードです。cali で始まるインターフェイスでのトラフィックが見えるかもしれません。次のステップでcurl を実行している間は、このコマンドを実行したまままにしておきます。HTTP: HTTP/1.1 200 OK と、それと同じシーケンスに対するack レスポンスが表示されるはずです。**  
+**19. コンテナがどのノードで実行されているかを確認します。そのノードにログインし、 tcpdump を使用して、tunl0 (トンネル ゼロ) インターフェイスのトラフィックを表示します。tcpdumpはapt-get install を使用してインストールする必要があるかもしれません。この例では 2 番目のノードです。ciliで始まる文字列のインターフェイスのトラフィックも表示されることがあります。次の手順で curl を実行する間、そのコマンドを実行したままにしておきます。HTTP HTTP/1.1 200 OK: や同じシーケンスに対する ack 応答など、いくつかのメッセージがやり取りされるのがわかるはずです。**  
 ```
 student@setX-cp:~$ kubectl describe pod nginx-7cbc4b4d9c-d27xw | grep Node:
 
 Node: master/10.128.0.5
 ```
 ```
-student@setX-cp:~$ sudo tcpdump -i tunl0
+student@setX-worker:~$ sudo tcpdump -i cilium_vxlan
 
-tcpdump: verbose output suppressed, use -v or -vv for full protocol...
-listening on tunl0, link-type EN10MB (Ethernet), capture size...
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on cilium_vxlan, link-type EN10MB (Ethernet), capture size 262144 bytes
 < 省略>
 ```
 
