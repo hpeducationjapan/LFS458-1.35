@@ -56,7 +56,7 @@ nginx        LoadBalancer   10.104.249.102 <pending>     80:32753/TCP   6s
 
 **6. 演習用ノードではなくローカルシステムでブラウザを開き、ノードのパブリックIP アドレスと先の出力にある32753 番ポートを利用しましょう。AWS やGCE のようなリモートシステムで演習を実施しているなら、PuTTY やSSH でのアクセス先のパブリックIP アドレスを使います。curl によって IP アドレスが検出できるかもしれません。**
 ```
-student@setX-cp:~$ curl ifconfig.io
+student@setX-cp:~$ curl -4 ifconfig.io
 54.214.214.156
 
 ```
