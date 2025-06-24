@@ -1,6 +1,40 @@
 # Kubernates Administration Lab
 <br>
 
+[キーファイル](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/key1.zip)
+
+
+<TeraTermの場合>  
+TeraTermを実行  
+ホスト:各受講者ごとのグローバルIPアドレス  
+サービス  
+●SSH  
+[OK]  
+セキュリティ警告 [続行]  
+指定されたユーザー名と取得した秘密鍵ファイルを用いてログイン  
+ユーザ名：student  
+●RSA/DSA/ECDSA/ED25519鍵を使う  
+[秘密鍵] 入手した「key1.pem」を指定  
+[OK]  
+
+
+<PuTTYの場合>  
+PuTTYを実行  
+左側Category:  
+Session  
+Host Name:各受講者ごとのグローバルIPアドレス  
+Port:22  
+
+左側Category:  
+Connection  
+SSH  
+　Auth  
+  Private key file for authentication:  
+  [Browse] 入手した「key1.ppk」を指定  
+　[Open]  
+  login as: student  
+
+
 ## Chapter2 Kubernetes の基本
 [・Chapter2-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter2/Lab2.md)  
 ## Chapter3 インストールと設定
