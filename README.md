@@ -34,6 +34,11 @@ SSH
 　[Open]  
   login as: student  
 
+＜補足＞  
+SSH接続時、studentユーザーで、鍵を使用した認証を行いますが、  
+studentユーザーのパスワードは「password」です。  
+sudo -i でrootユーザーになりかわるときにも、「password」を入力します。  
+
 
 ## Chapter2 Kubernetes の基本
 [・Chapter2-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.27/-/blob/main/Chapter2/Lab2.md)  
