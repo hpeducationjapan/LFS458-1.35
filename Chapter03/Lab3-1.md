@@ -109,10 +109,10 @@ root@setX-cp:~# apt-get install -y vim
 
 コンテナエンジンは 1 つだけインストールしてください。複数のエンジンがインストールされている場合、kubeadm の初期化プロセス検索パターンは現在 Docker を使用します。また、containerd 以外のエンジンは一部のコマンドで異なる出力を表示する可能性があることに注意してください。    
 
-**7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は省略可能です。**
+**7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は削除できることに注意してください。**
 ```
-root@setX-cp:~# apt install curl apt-transport-https vim git wget \
-software-properties-common lsb-release ca-certificates -y
+root@setX-cp:~# apt install apt-transport-https tree \
+software-properties-common ca-certificates socat-y
 
 < 省略 >
 ```
