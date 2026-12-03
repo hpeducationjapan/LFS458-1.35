@@ -122,14 +122,14 @@ software-properties-common ca-certificates socat-y
 root@setX-cp:~# swapoff -a
 ```
 
-**9. 下記の手順により、モジュールが利用可能になるよう、ロードします。**
+**9. 今後のステップで使用できるようにモジュールをロードします。**
 ```
 root@setX-cp:~# modprobe overlay
 
 root@setX-cp:~# modprobe br_netfilter
 ```
 
-**10. Kernel のネットワークを、必要なトラフィックを許可するように更新します。復帰文字の後もコマンドが続くことを示すため、シェルが大なり記号 (>) を付加することに注意して下さい。**
+**10. 必要なトラフィックを許可するようにカーネルネットワークを更新します。シェルが大なり記号 (>) を追加して、キャリッジリターン後にコマンドが続くことを示すことに注意してください。**
 ```
 root@setX-cp:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
 net.bridge.bridge-nf-call-ip6tables = 1
@@ -142,7 +142,7 @@ net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 ```
 
-**11. 変更が現在のカーネルでも利用されるようにします**
+**11. 変更が現在のカーネルでも使用されていることを確認します。**
 ```
 root@setX-cp:~# sysctl --system
 
@@ -157,50 +157,53 @@ kernel.kptr_restrict = 1
 < 省略 >
 ```
 
-**12. ソフトウェアのインストールに必要な鍵をインストールします**
+**12. ソフトウェアをインストールするために必要なキーをインストールします。**
 ```
 root@setX-cp:~# sudo mkdir -p /etc/apt/keyrings
-root@setX-cp:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-| sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+root@setX-cp:~# curl-fsSL https://download.docker.com/linux/ubuntu/gpg \
+| gpg--dearmor-o /etc/apt/keyrings/docker.gpg
 
 root@setX-cp:~# echo \
-"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+"deb [arch=$(dpkg--print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
 https://download.docker.com/linux/ubuntu \
-$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+$(lsb_release-cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
 ```
 
-**13. containerd をインストールします**
+**13. containerd ソフトウェアをインストールします**
 ```
-root@setX-cp:~# apt-get update && apt-get install containerd.io -y
+root@setX-cp:~# apt-get update && apt-get install containerd.io-y
 root@setX-cp:~# containerd config default | tee /etc/containerd/config.toml
-root@setX-cp:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
+root@setX-cp:~# sed-e 's/SystemdCgroup = false/SystemdCgroup = true/g'-i /etc/containerd/config.toml
 root@setX-cp:~# systemctl restart containerd
 
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following packages were automatically installed and are no longer required:
 < 省略 >
 ```
 
-**14. Kubernetes 用に新しいリポジトリを追加します。**
+**14. Kubernetes パッケージリポジトリの公開署名キーをダウンロードします。**
 ```
-root@setX-cp:˜# mkdir -p -m 755 /etc/apt/keyrings
-root@setX-cp:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.29/deb/Release.key \
-| sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+root@setX-cp:˜# curl-fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key \
+| sudo gpg--dearmor-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 
-**15. パッケージ用にGPG キーを追加します。**
+**15.  適切なKubernetes apt リポジトリを追加します。このリポジトリは Kubernetes 1.34 のみのパッケージを持っていることに注意してください。他の Kubernetes マイナーバージョンの場合は、URL の Kubernetes マイナーバージョンを希望のマイナーバージョンに変更する必要があります。**
 ```
 root@setX-cp:˜# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
-https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" \
+https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" \
 | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 
 deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg]
- https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /
+https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 
 ```  
 
-**16. 記述したリポジトリを更新します。これにより、新しく追加したリポジトリ情報をダウンロードするようになります。**
+**16. 新しいリポジトリで更新します。これにより、更新されたリポジトリ情報がダウンロードされます。**
 ```
 root@setX-cp:~# apt-get update
 
