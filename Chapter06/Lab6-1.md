@@ -66,6 +66,6 @@ student@setX-cp:~$ curl https://k8scp:6443/api/v1/namespaces --header "Authoriza
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/Lab6-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)

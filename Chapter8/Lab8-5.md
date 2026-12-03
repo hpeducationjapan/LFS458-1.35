@@ -123,4 +123,4 @@ persistentvolumeclaim "pvc-one" deleted
 以上  
 
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)

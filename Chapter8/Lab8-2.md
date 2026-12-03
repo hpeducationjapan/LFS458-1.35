@@ -83,4 +83,4 @@ pvvol-1   1Gi        RWX            Retain           Available                  
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/Lab8-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)

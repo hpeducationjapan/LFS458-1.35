@@ -490,4 +490,4 @@ persistentvolume "pvvol-1" deleted
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/Lab8-5.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)

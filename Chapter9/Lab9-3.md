@@ -402,4 +402,4 @@ student@setX-cp:~$ kubectl delete -f nettool.yaml
 
 [Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter9/Lab9-4.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
