@@ -24,7 +24,7 @@ student@setX-cp:~$ vim rs.yaml
 ```
 ![chap7-1](/uploads/7cb0f050d40e3582792729a93c0d6ad8/chap7-1.png)
 
-[rs.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/labfiles/rs.yaml)
+[rs.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/labfiles/rs.yaml)
 
 
 **3. ReplicaSet を作成します。**
@@ -179,7 +179,7 @@ pod "rs-one-3c6pb" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/Lab7-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
 
