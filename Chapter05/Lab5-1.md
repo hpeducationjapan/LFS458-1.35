@@ -79,7 +79,7 @@ student@setX-cp:~$ vim curlpod.json
 
 ![chap5-2](/uploads/6b28416942620d0b29b97f4b53c3ba30/chap5-2.png)
 
-[curlpod.json](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter5/labfiles/curlpod.json)
+[curlpod.json](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/labfiles/curlpod.json)
 
 
 **9. 保存したJSON ファイルをXPOST してAPI 呼び出しを行うcurl コマンドを実行します。利用するスケジューラやTaint など、多くの内容を出力されます。出力内容を確認してみましょう。Pod が作成中なので、最後の数行はPending 状態になっているはずです。**
@@ -104,6 +104,6 @@ curlpod   1/1     Running   0          45s
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter5/Lab5-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/Lab5-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
