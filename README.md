@@ -40,41 +40,41 @@ studentユーザーのパスワードは「password」です。
 sudo -i でrootユーザーになりかわるときにも、「password」を入力します。  
 
 
-## Chapter2 Kubernetes の基本
+## Chapter02 Kubernetes の基本
 [・Chapter02-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter2/Lab2.md)  
-## Chapter3 インストールと設定
-[・Chapter3-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-1.md)  
-[・Chapter3-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-1.md)  
-[・Chapter3-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-3.md)  
-[・Chapter3-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-4.md)  
-[・Chapter3-Lab5](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-5.md)  
-## Chapter4 Kubernetes アーキテクチャ  
-[・Chapter4-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-1.md)  
-[・Chapter4-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-2.md)  
-[・Chapter4-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-3.md)  
-## Chapter5 API とアクセス  
-[・Chapter5-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/Lab5-1.md)  
-[・Chapter5-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/Lab5-2.md)  
-## Chapter6 API オブジェクト  
-[・Chapter6-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-1.md)  
-[・Chapter6-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-2.md)  
-[・Chapter6-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-3.md)  
-## Chapter7 Deployment による状態管理  
-[・Chapter7-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-1.md)  
-[・Chapter7-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/Lab7-2.md)  
-[・Chapter7-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-3.md)  
-[・Chapter7-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/Lab7-4.md)  
-[・Chapter7-Lab5](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-5.md)   
-## Chapter8 Volume と Data  
-[・Chapter8-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-1.md)  
-[・Chapter8-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-2.md)  
-[・Chapter8-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-3.md)  
-[・Chapter8-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-4.md)  
-## Chapter9 Service  
-[・Chapter9-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-1.md)  
-[・Chapter9-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-2.md)  
-[・Chapter9-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-3.md)  
-[・Chapter9-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-4.md)  
+## Chapter03 インストールと設定
+[・Chapter03-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-1.md)  
+[・Chapter03-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-1.md)  
+[・Chapter03-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-3.md)  
+[・Chapter03-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-4.md)  
+[・Chapter03-Lab5](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-5.md)  
+## Chapter04 Kubernetes アーキテクチャ  
+[・Chapter04-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-1.md)  
+[・Chapter04-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-2.md)  
+[・Chapter04-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/Lab4-3.md)  
+## Chapter05 API とアクセス  
+[・Chapter05-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/Lab5-1.md)  
+[・Chapter05-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter05/Lab5-2.md)  
+## Chapter06 API オブジェクト  
+[・Chapter06-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-1.md)  
+[・Chapter06-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-2.md)  
+[・Chapter06-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter06/Lab6-3.md)  
+## Chapter07 Deployment による状態管理  
+[・Chapter07-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-1.md)  
+[・Chapter07-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/Lab7-2.md)  
+[・Chapter07-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-3.md)  
+[・Chapter07-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter7/Lab7-4.md)  
+[・Chapter07-Lab5](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter07/Lab7-5.md)   
+## Chapter08 Volume と Data  
+[・Chapter08-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-1.md)  
+[・Chapter08-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-2.md)  
+[・Chapter08-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-3.md)  
+[・Chapter08-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-4.md)  
+## Chapter09 Service  
+[・Chapter09-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-1.md)  
+[・Chapter09-Lab2](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-2.md)  
+[・Chapter09-Lab3](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-3.md)  
+[・Chapter09-Lab4](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter09/Lab9-4.md)  
 ## Chapter10 Helm  
 [・Chapter10-Lab1](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter10/Lab10-1.md)    
 ## Chapter11 Ingress  
