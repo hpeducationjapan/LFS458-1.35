@@ -210,12 +210,10 @@ root@setX-cp:~# apt-get update
 < 省略>
 ```
 
-**17. Kubernetesソフトウェアをインストールします。**
-
-頻繁にリリースされているので、コマンドラインでイコールサイン (=) とバージョン情報を省けば、最新のリリースをインストールできます。最新のバージョンは通常、変更が多く、複数のバグが潜在する可能性があります。そのため、最近リリースされた安定版で固定します。後の演習で、クラスタをより新しいバージョンにアップグレードします。   
+**17. Kubernetes ソフトウェアをインストールします。定期的なリリースがあり、最新のものはコマンドラインで等号とバージョン情報を省略することで使用できます。歴史的に、新しいバージョンには多くの変更があり、バグが発生する可能性が高いです。その結果、インストールするソフトウェアを最近ですが安定したバージョンに保持します。後のラボではクラスタを新しいバージョンに更新します。**
 
 ```
-root@setX-cp:~# apt-get install -y kubeadm=1.30.1-1.1 kubelet=1.30.1-1.1 kubectl=1.30.1-1.1
+root@setX-cp:~# apt-get install-y kubeadm=1.34.2-1.1 kubelet=1.34.2-1.1 kubectl=1.34.2-1.1
 
 < 省略>
 ```
@@ -229,7 +227,7 @@ kubectl set on hold.
 
 **18. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
-次の例では、ens4 インターフェイスで、IP アドレスは10.128.0.3 です。あなたの場合は異なっている可能性があります。IP アドレスを探す方法は 2 つあります。  
+以下の例ではens4インターフェースと IPは10.128.0.3です。お客様の IP アドレスは異なる可能性があります。IP アドレスを確認する 2 つの方法があります。  
     
 ```
 root@setX-cp:~# hostname -i
@@ -249,47 +247,47 @@ valid_lft forever preferred_lft forever
 ....  
 ```
 
-**19. コントロールプレーンサーバー用のローカルDNS エイリアスを追加します。/etc/hostsファイルを編集し、先のIP アドレスを追加してk8scp という名前を割り当てます。**
+**19. コントロールプレーン(cp) サーバーのローカル DNS エイリアスを追加します。/etc/hostsファイルを編集し、上記の IP アドレスを追加してk8scpという名前を割り当てます。**
 ```
 root@setX-cp:~# vim /etc/hosts
 
 10.128.0.3 k8scp       #<-- この行を追加
+10.128.0.3 cp          #<-- この行を追加
 127.0.0.1 localhost
 ....
 ```
 
-**20. クラスタ用の設定ファイルを作成しましょう。***
+**20.  クラスタの設定ファイルを作成します。**
 
-多くのオプションが含まれていますが、containerd、Docer、cri-oで異なります。講座のアーカイブに含まれているファイルを利用して下さい。クラスタの初期化後、他に使われているデフォルトの値を見てみましょう。IP アドレスではなく/etc/hostsに追加したノードのエイリアス名を使ってください。そうすると、今後の演習でロードバランサをデプロイしたときもネットワーク証明書が効果を持ち続けます。ファイルは口座のアーカイブ内にもあります。  
+いくつかのオプションを含めることができますが、それらは containerd、Docker、cri-o で異なります。コースの tarball に含まれているファイルを使用してください。クラスタが初期化された後、使用される他のデフォルト値を確認します。将来のラボでロードバランサーをデプロイするときにネットワーク証明書が機能し続けるため、IP ではなく/etc/hostsに追加したノードエイリアスを使用してください。ファイルはすでにコースの tarball に含まれており、変更は必要ありません。    
 
 ```
-root@setX-cp:˜# cp /home/student/LFS458/SOLUTIONS/s_03/kubeadm-config.yaml /root/
+root@setX-cp:˜#  cp /home/student/LFS458-JP/SOLUTIONS/s_03/kubeadm-config.yaml /root/
 
 root@setX-cp:˜# vim kubeadm-config.yaml
 
 ```
-![chap3-12](/uploads/15933540e553755557bd706ba136608a/chap3-12.png)
+![chap3-13](/uploads/7efb310bcd620702d72c87d488af3b83/chap3-13.png){width=900 height=203}
 
 [kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/labfiles/kubeadm-config.yaml)
  
 
 **21. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
 
-Kubernetes のバージョンによっては出力が異なっているかもしれません。最後の方に、root 以外のユーザでKubernetes を操作するための手順を記載しています。トークンも記載しています。この情報は、後からでもkubeadm token list コマンドで参照できます。この出力内容では、次の手順であるクラスタ用のPod ネットワークを作成することも指示しています。先の手順で閲覧した設定ファイル内のCalico のネットワーク設定をコマンドの引数に渡します。  
-注意: このコマンドは、後の演習で実施しなければいけないコマンドをいくつか出力します。    
+。ソフトウェアが成熟するにつれて出力が変わることを期待してください。最後に、非root ユーザーとして実行する設定の指示があります。トークンも記載されています。この情報は後でkubeadm token list コマンドで見つけることができます。出力はまた、クラスタへのPodネットワークを作成するように指示します。これが次のステップになります。ネットワークの設定を渡します。Cilium は設定ファイルに持っています。注意してください: 出力は、以下の演習ステップで完了する複数のコマンドをリストします。   
 ```
-root@setX-cp:~# kubeadm init --config=kubeadm-config.yaml --upload-certs --node-name=cp | tee kubeadm-init.out 
+root@setX-cp:~# kubeadm init--config=kubeadm-config.yaml--upload-certs--node-name=cp tee kubeadm-init.out 
 
-(teeを使い、のちの確認のために出力を保存します。)
+(teeを使い、のちの確認のために出力を保存します。)  
 
-[init] Using Kubernetes version: v1.30.1
-[preflight] Running pre-flight checks
+[init] Using Kubernetes version: v1.34.2  
+[preflight] Running pre-flight checks  
 
 < 省略 >
 
-You can now join any number of the control-plane node
-running the following command on each as root:
-kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
+You can now join any number of the control-plane node  
+running the following command on each as root:  
+kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \  
 --discovery-token-ca-cert-hash
 ,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd \
 --control-plane --certificate-key
@@ -306,7 +304,7 @@ kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
 ,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd
 ```
 
-**22. 先の出力の最後で提案があった方法で、root 以外のユーザにクラスタへの管理者レベルでのアクセスを許可します。設定ファイルを複製し、パーミッションを修正したら、設定ファイルを確認します。**
+**22. 前の出力の最後の指示で示唆されているように、非ルートユーザーにクラスタへの管理者レベルのアクセスを許可します。コピーされた後の設定ファイルを簡単に見て、権限を修正します。**
 ```
 root@setX-cp:~# exit
 logout
@@ -323,16 +321,20 @@ clusters:
 < 省略>
 ```
 
-**23. Container Networking Interface (CNI) にどのポッド ネットワークを使用するかを決定するには、クラスターで予想される需要を考慮する必要があります。 CNI-Genie プロジェクトはこれを変更しようとしていますが、クラスタごとに存在できるポッド ネットワークは 1 つだけです。**
+**23. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を
+考慮する必要があります。クラスタごとに1つのPodネットワークのみを使用できます。ただし、Multus CNI プロジェクトはこ
+れを変更しようとしています。**
 
-ネットワークでは、コンテナー間、ポッド間、ポッドからサービス、および外部からサービス間の通信が可能である必要があります。
-今回Cilium をネットワーク プラグインとして使用します。これにより、コースの後半でネットワーク ポリシーを使用できるようになります。 現在、Cilium はデフォルトの CNI ではありません。  
+ネットワークは、コンテナ間、Pod 間、Pod からサービス、および外部からサービスへの通信を許可する必要があります。ネットワ
+ークプラグインとしてCilium を使用します。これにより、コース内の後半でネットワークポリシーを使用できます。    
 
-Cilium は通常、「cilium install」または「helm install」コマンドを使用してインストールされます。 今回は、以下のコマンドを使用して作成した cilium-cni.yaml ファイルを使います。以下のコマンドを実行する必要はありません。参照用です。  
+Cilium は通常、「cilium install」コマンドまたは「helm install」コマンドを使用してインストールされます。便利なため、
+以下のコマンドを使用してcilium-cni.yaml ファイルを生成しました。注: このボックスのコマンドを実行する必要はあり
+ません。参照用のみです。    
 
 $ helm repo add cilium https://helm.cilium.io/  
 $ helm repo update  
-$ helm template cilium cilium/cilium --version 1.14.1 \  
+$ helm template cilium cilium/cilium--version 1.19.1 \
 --namespace kube-system > cilium.yaml  
 <br>
 
@@ -340,7 +342,7 @@ $ helm template cilium cilium/cilium --version 1.14.1 \
 
 ```
 student@setX-cp:~$ find $HOME -name cilium-cni.yaml
-student@setX-cp:~$ kubectl apply -f /home/student/LFS458/SOLUTIONS/s_03/cilium-cni.yaml
+student@setX-cp:~$ kubectl apply -f /home/student/LFS458-JP/SOLUTIONS/s_03/cilium-cni.yaml
 
 
 serviceaccount/cilium created
@@ -350,9 +352,9 @@ configmap/cilium-config created
 < 省略> 
 ```
 
-**24. 多くのオブジェクトは短い名前ですが、kubectl の入力は少し大変かもしれません。bash の自動補完を有効にしましょう。**
+**24. 多くのオブジェクトは短い名前を持っていますが、kubectl コマンドは入力するのに多くの時間を要する可能性があります。bashオートコンプリートを有効にします。**
 
-まず、現在のシェルに設定を追加します。自動補完が永続的になるように˜/.bashrcファイルを更新します。bash-completion パッケージがインストールされていることを確認してください。インストールしたら、シェル補完が有効になるように一旦ログアウトしてからログインし直します。  
+現在のシェルに設定を追加することから始めます。次に、$HOME/.bashrcファイルを更新して永続的にします。bash-completion パッケージがインストールされていることを確認してください。インストールされていない場合、シェル補完が機能するためにログアウトしてからログインします。  
 ```
 student@setX-cp:~$ sudo apt-get install bash-completion -y
 ```
@@ -371,7 +373,7 @@ student@setX-cp:~$ kubectl des<Tab> n<Tab><Tab> cp<Tab>
 student@setX-cp:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
-**26. kubeadm help コマンドを調べます。コマンドからの出力は省略しています。ヘルプトピックを確認しましょう。**
+**26. kubectl ヘルプコマンドを確認してください。出力はコマンドから省略されています。ヘルプトピックを確認する時間を取ってください。**
 ```
 student@setX-cp:~$ kubectl help
 
@@ -382,7 +384,7 @@ student@setX-cp:~$ kubectl help create
 ```
 student@setX-cp:~$ sudo kubeadm config print init-defaults
 
-apiVersion: kubeadm.k8s.io/v1beta3
+apiVersion: kubeadm.k8s.io/v1beta4
 bootstrapTokens:
 - groups:
   - system:bootstrappers:kubeadm:default-node-token
