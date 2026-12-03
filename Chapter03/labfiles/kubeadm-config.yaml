@@ -1,6 +1,6 @@
-apiVersion: kubeadm.k8s.io/v1beta3
+apiVersion: kubeadm.k8s.io/v1beta4
 kind: ClusterConfiguration
-kubernetesVersion: 1.30.1
+kubernetesVersion: 1.34.2
 controlPlaneEndpoint: "k8scp:6443"
 networking:
   podSubnet: 192.168.0.0/16
