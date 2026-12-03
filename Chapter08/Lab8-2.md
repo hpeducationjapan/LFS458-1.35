@@ -63,7 +63,7 @@ student@setX-cp:~$ vim PVol.yaml
 ```
 ![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/PVol-0.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/labfiles/PVol-0.yaml)
 
 
 **7. PersistentVolume を作成し、作成できたことを確認しましょう。**
@@ -81,6 +81,6 @@ pvvol-1   1Gi        RWX            Retain           Available                  
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/Lab8-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-3.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)

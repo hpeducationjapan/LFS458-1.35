@@ -27,7 +27,7 @@ student@setX-cp:~$ vim storage-quota.yaml
 ```
 ![chap8-9](/uploads/800a33441990e0ed802a4d779a72f6c0/chap8-9.png)
 
-[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/storage-quota-0.yaml)
+[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/labfiles/storage-quota-0.yaml)
 
 
 **3. small というnamespace を新規作成しましょう。新しいクォータを適用する前のnamespace の情報を確認しましょう。**
@@ -302,7 +302,7 @@ student@setX-cp:~$ vim storage-quota.yaml
 ```
 ![chap8-11](/uploads/1fb36988ee839b7c9720586a32afabd3/chap8-11.png)
 
-[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/storage-quota-1.yaml)
+[storage-quota.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/labfiles/storage-quota-1.yaml)
 
 
 **24. 新しいストレージクォータを作成し、確認しましょう。ハードリミットを既に超えていることがわかるはずです。**
@@ -376,7 +376,7 @@ student@setX-cp:~$ vim PVol.yaml
 ```
 ![chap8-12](/uploads/0914a5c924aecdc4398b4bfe1a4b1356/chap8-12.png)
 
-[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/PVol-1.yaml)
+[PVol.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/labfiles/PVol-1.yaml)
 
 
 **31. namespace にLimitRange を追加します。以前利用したLimitRange を利用します。**
@@ -488,6 +488,6 @@ persistentvolume "pvvol-1" deleted
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/Lab8-5.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter08/Lab8-5.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
