@@ -1,7 +1,7 @@
 # Kubernates Administration Lab
 <br>
 
-[キーファイル](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/key1.zip)
+[キーファイル](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/key1.zip)
 
 
 <TeraTermの場合>  
