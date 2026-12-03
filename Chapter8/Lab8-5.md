@@ -58,7 +58,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 
 ![chap8-15](/uploads/233140d3f0db1f442bba918ba6c7da44/chap8-15.png)
 
-[pcv-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pvc-sc.yaml)
+[pcv-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/pvc-sc.yaml)
 
 **6. 新しい PVC が作成されると、動的ボリュームがプロビジョニングされることを作成して確認します。**
 ```
@@ -87,7 +87,7 @@ student@setX-cp:˜$ vim pod-sc.yaml
 
 ![chap8-16](/uploads/2fdf87235694a3b37e0b3476e541114d/chap8-16.png)
 
-[pod-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter8/labfiles/pod-sc.yaml)
+[pod-sc.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter8/labfiles/pod-sc.yaml)
 
 
 **8. ファイルを使用してポッドを作成します。**

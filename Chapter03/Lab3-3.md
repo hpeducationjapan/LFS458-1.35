@@ -118,7 +118,7 @@ disable-pull-on-run: false
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/Lab3-4.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-4.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/tree/main)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/tree/main)
 

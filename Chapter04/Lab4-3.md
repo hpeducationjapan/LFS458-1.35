@@ -102,7 +102,7 @@ student@setX-cp:~$ vim hog2.yaml
 ```
 ![chap4-4](/uploads/e176c95e325440bf7d57b290dfa1ef5a/chap4-4.png)
 
-[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter04/labfiles/hog2.yaml)
+[hog2.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/labfiles/hog2.yaml)
 
 
 **10. すべてのノードで追加のターミナルセッションを開き、top を実行します。新しくDeployment を作成したとき、まだ負荷の少ないノードにスケジュールされているでしょう。**

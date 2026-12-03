@@ -113,7 +113,7 @@ student@setX-cp:~$ vim hog.yaml
 
 ![chap4-2](/uploads/9dcb0c5c0a4c6102605f83f2daf5fbe7/chap4-2.png)
 
-[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter04/labfiles/hog-1.yaml)
+[hog.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter04/labfiles/hog-1.yaml)
 
 
 **10. Deployment を再生成します。直ちにCPU の消費量が増加し、stress プログラムに割り当てられるメモリが100M ずつ増加していくことが、実行中のtop コマンドによりわかるはずです。コンテナはどちらのノードにもデプロイされる可能性があるので両方のノードを確認します。メモリや CPU が少ないノードでは、問題が発生する可能性があるので注意が必要です。コントロールプレーンノードのインフラストラクチャ Pod に障害が発生する問題等です。標準 Pod がエラーなく動作するように、使用するリソースの量を調整します。**

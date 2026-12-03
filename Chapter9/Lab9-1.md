@@ -25,7 +25,7 @@ student@setX-cp:~$ vim nginx-one.yaml
 ```
 ![chap9-4](/uploads/2cc1cde8f5ee709e95dd1813f0bf8da2/chap9-4.png)
 
-[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter9/labfiles/nginx-one-0.yaml)
+[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter9/labfiles/nginx-one-0.yaml)
 
  
 **2. クラスタ内のノードのLabel を一覧表示してみましょう。**
@@ -153,7 +153,7 @@ student@setX-cp:~$ vim nginx-one.yaml
 
 ![chap9-2](/uploads/30dce42d9ab9ef7dbb6ef39d61266b47/chap9-2.png)
 
-[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter9/labfiles/nginx-one-1.yaml)
+[nginx-one.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter9/labfiles/nginx-one-1.yaml)
 
 ```
 student@setX-cp:~$ kubectl create -f nginx-one.yaml
@@ -164,6 +164,6 @@ deployment.apps/nginx-one created
 
 以上  
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter9/Lab9-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter9/Lab9-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)

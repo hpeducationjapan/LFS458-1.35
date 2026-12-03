@@ -12,7 +12,7 @@ student@setX-cp:~$ vim job.yaml
 ```
 ![chap6-1](/uploads/cad7db1566ace19631b1205579d1e7e8/chap6-1.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/job-0.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/job-0.yaml)
 
 
 **2. Job を作成し、詳細を確認します。この例では3 秒以内にJob を確認し、完了後にもう一度確認します。入力のスピードによって異なる出力が表示される場合があります。**
@@ -81,7 +81,7 @@ student@setX-cp:~$ vim job.yaml
 
 ![chap6-2](/uploads/a46c6819dd2f4e9b45f53701c6c67eb1/chap6-2.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/job-1.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/job-1.yaml)
 
 
 **6. Job を再作成し、確認しましょう。COMPLETIONS が0/5 から始まることがわかるでしょう。**
@@ -126,7 +126,7 @@ student@setX-cp:~$ vim job.yaml
 ```
 ![chap6-3](/uploads/e948bf0ae7753054d2d633b7940f91ef/chap6-3.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/job-2.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/job-2.yaml)
 
 
 **10. Job を再作成します。Pod が合計5 つになるまで、2 つずつデプロイされるはずです。**
@@ -156,7 +156,7 @@ student@setX-cp:~$ vim job.yaml
 ```
 ![chap6-4](/uploads/ae8a138ce1addf033703943555b0d8ad/chap6-4.png)
 
-[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/job-3.yaml)
+[job.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/job-3.yaml)
 
 
 **12. Job を削除し、再作成しましょう。15 秒経過したら、通常は3/5 以上（環境で変わります 2/5かもしれません）COMPLETIONS が増えないまま、AGE のみが増え続けます。**
@@ -227,7 +227,7 @@ student@setX-cp:~$ vim cronjob.yaml
 ```
 ![chap6-8](/uploads/78aabf1a3960cab7c66d6c4fb3dd7434/chap6-8.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/cronjob.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/cronjob.yaml)
 
 
 **3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2分程かかります。**
@@ -279,7 +279,7 @@ student@setX-cp:~$ vim cronjob.yaml
 
 ![chap6-7](/uploads/0a1b3715255bb178532c9e3ba12bc615/chap6-7.png)
 
-[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter6/labfiles/cron-job-1.yaml)
+[cronjob.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter6/labfiles/cron-job-1.yaml)
 
 
 **6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。**

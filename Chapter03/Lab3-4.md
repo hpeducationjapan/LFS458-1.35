@@ -122,7 +122,7 @@ student@setX-cp:~$ vim first.yaml
 ```
 ![chap3-7](/uploads/dc477790ecf05bdef0f12689d1f96a89/chap3-7.png)
 
-[first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/labfiles/first.yaml)
+[first.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/labfiles/first.yaml)
 
 **15. オブジェクトをどのように作成したかによって、一旦Deployment を終了して新しく作成するreplace を使用しなければいけない場合があります。**
 ```
@@ -268,6 +268,6 @@ student@setX-cp:~$ curl 10.100.61.122:80
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/Lab3-5.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/blob/main/Chapter03/Lab3-5.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/tree/main)
+[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35/-/tree/main)
