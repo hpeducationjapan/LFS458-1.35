@@ -155,6 +155,6 @@ ls: cannot access '.kube': No such file or directory
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/Lab3-3.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/Lab3-3.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)

@@ -280,7 +280,7 @@ root@setX-cp:˜# vim kubeadm-config.yaml
 ```
 ![chap3-12](/uploads/15933540e553755557bd706ba136608a/chap3-12.png)
 
-[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/labfiles/kubeadm-config.yaml)
  
 
 **21. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
@@ -407,6 +407,6 @@ kind: InitConfiguration
 
 以上
 
-[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter3/Lab3-2.md)
+[Next](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31/-/blob/main/Chapter03/Lab3-2.md)
 
 [Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.31)
