@@ -33,7 +33,7 @@ student@setX-cp:~$ kubectl create -f rs.yaml
 replicaset.apps/rs-one created
 ```
 
-**4. 新しく作成したReplicaSet を確認します。**
+**4.  新しく作成されたReplicaSetを表示します。**
 ```
 student@setX-cp:~$ kubectl describe rs rs-one
 
@@ -48,7 +48,7 @@ Pod Template:
   Labels:  system=ReplicaOne
   Containers:
    nginx:
-    Image:        nginx:1.15.1
+    Image:        nginx:1.22.1
     Port:         80/TCP
     Host Port:    0/TCP
     Environment:  <none>
@@ -57,7 +57,7 @@ Pod Template:
 Events:
 ```
 
-**5. ReplicaSet が作成したPod を確認します。先程作成したYAML ファイルでは、2 つのPod を作成しているはずです。Completed 状態のbusybox コンテナがあるかもしれませんが、これはいずれ消えます。**
+**5. ReplicaSetで作成されたPodを表示します。作成したYAMLファイルから2つのPodがあるはずです。削除されるbusyboxの Completed が表示される場合があります。**
 ```
 student@setX-cp:~$ kubectl get pods
 
@@ -66,17 +66,14 @@ rs-one-2p9x4   1/1     Running   0          5m4s
 rs-one-3c6pb   1/1     Running   0          5m4s  
 ```
 
-**6. ReplicaSet を削除しましょう。ReplicaSet が管理していたPod は残しておきます。**
+**6. 次にReplicaSetを削除しますが、制御する Pod は削除しません。**
 ```
-student@setX-cp:~$ kubectl delete rs rs-one --cascade=false
+student@setX-cp:~$ kubectl delete rs rs-one --cascade=orphan
 
-warning: --cascade=false is deprecated (boolean value) and can be replaced with --cascade=orphan.
 replicaset.apps "rs-one" deleted
-
-ワーニングが表示されますが削除はされています。
 ```
 
-**7. もう一度ReplicaSet とPod を確認します。**
+**7. ReplicaSetと Pod を再度表示します。**
 ```
 student@setX-cp:~$ kubectl describe rs rs-one
 
@@ -90,14 +87,14 @@ rs-one-2p9x4   1/1     Running   0          7m
 rs-one-3c6pb   1/1     Running   0          7m  
 ```
 
-**8. 再度ReplicaSet を作成します。selector フィールドを変えない限り、Pod は新しいReplicaSet に紐付けられます。この方法ではPod のバージョンは更新できません。**
+**8. ReplicaSetを再度作成します。selector フィールドを変更しない限り、新しいReplicaSetは所有権を引き継ぐはずです。Podソフトウェアバージョンはこのように更新することはできません。**
 ```
 student@setX-cp:~$ kubectl create -f rs.yaml
 
 replicaset.apps/rs-one created
 ```
 
-**9. ReplicaSet と、それに紐づくPod のAGE（作成時からの経過時間）を確認します。**
+**9.  ReplicaSetのAgeを表示してから、その中の Pod を表示します**
 ```
 student@setX-cp:~$ kubectl get rs
 
@@ -112,7 +109,7 @@ rs-one-2p9x4   1/1     Running   0          8m
 rs-one-3c6pb   1/1     Running   0          8m  
 ```
 
-**10. 次にPod をReplicaSet から分離しましょう。まずPod のLabel を修正し、system: の値をIsolatedPod に変更します。**
+**10. 次に Pod をReplicaSetから分離します。Pod のラベルを編集することから始めます。system: パラメータを IsolatedPodに変更します。**
 ```
 student@setX-cp:~$ kubectl edit pod rs-one-3c6pb
 
@@ -123,7 +120,7 @@ managedFields:
 ....
 ```
 
-**11. ReplicaSet の中のPod 数を確認します。2 つ起動しているはずです。**
+**11. RReplicaSet内の Pod の数を表示します。2 つ実行されていると表示されるはずです。**
 ```
 student@setX-cp:~$ kubectl get rs  
 
@@ -131,7 +128,7 @@ NAME     DESIRED   CURRENT   READY   AGE
 rs-one   2         2         2       4m
 ```
 
-**12. ラベルkey にsystem が設定されているPod を表示します。3 つのPod が表示され、そのうちの1 つは他のPod より新しく作成されているはずです。system ラベルがIsolated のPod の他に、ReplicaSet は常にPod のレプリカが2 つある状態を保ちます。**
+**12. systemというラベルキーを持つ Pod を表示します。3 つの Pod があり、そのうち 1 つが他より新しいことに注意してください。ReplicaSetは分離された Pod を置き換えて、2 つのレプリカを保つようにしました。**
 ```
 student@setX-cp:~$ kubectl get pod -L system
 
@@ -141,7 +138,7 @@ rs-one-2p9x4   1/1     Running   0          10m    ReplicaOne
 rs-one-dq5xd   1/1     Running   0          30s    ReplicaOne  
 ```
 
-**13. ReplicaSet を削除し、残っているPod を確認します。**
+**13.  ReplicaSetを削除してから、残りの Pod を表示します。**
 ```
 student@setX-cp:~$ kubectl delete rs rs-one
 
@@ -155,7 +152,7 @@ rs-one-3c6pb   1/1     Running       0          14m
 rs-one-dq5xd   0/1     Terminating   0          4m  
 ```
 
-**14. この例では、Pod が停止処理をまだ終えていない状態です。少し待ってからもう一度確認します。ReplicaSet が管理していたPod は削除され、Isolated のPod が1 つ残っているはずです。**
+**14. 上記の例では、Pod は終了を完了していません。少し待ってからもう一度確認してください。ReplicaSetがないはずですが、1つのPod があります。**
 ```
 student@setX-cp:~$ kubectl get rs
 
@@ -168,7 +165,7 @@ NAME           READY   STATUS    RESTARTS   AGE
 rs-one-3c6pb   1/1     Running   0          16m  
 ```
 
-**15. Label を指定して、残っているPod を削除します。**
+**15. ラベルを使用して Pod を削除します。**
 ```
 student@setX-cp:~$ kubectl delete pod -l system=IsolatedPod
 
