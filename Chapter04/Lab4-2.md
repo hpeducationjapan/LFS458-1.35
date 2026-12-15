@@ -63,7 +63,7 @@ student@setX-cp:~$ kubectl get deployment hog -o yaml > hog.yaml
 ```
 student@setX-cp:~$ vim hog.yaml
 ```
-![chap4-1](hpeducationjapan/LFS458-1.35/Chapter04/Chap4-1.png)
+![chap4-1](./Chap4-1.png)
 
 [hog.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog-0.yaml)
 
