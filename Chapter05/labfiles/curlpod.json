@@ -12,9 +12,8 @@
         "containers": [{
             "name": "nginx",
             "image": "nginx",
-            "ports": [{"containerPort": 80}]
+            "ports": [{"containerPort": 80}],
+            "imagePullPolicy": "IfNotPresent"
         }]
     }
 }
-
-

@@ -5,9 +5,9 @@
 Kubernetes API を使用すると、kubectl があなたに代わって API 呼び出しを行います。適切な TLS キーを使用すると、curlを実行し、golang クライアントも使用できます。kube-apiserver への呼び出しは、PodSpec または目的の状態を取得または設定します。リクエストが新しい状態を表す場合、Kubernetes Control Plane は、現在の状態が指定された状態と一致するまで、クラスタを更新します。いくつかの終了状態には複数のリクエストが必要な場合があります。たとえば、ReplicaSet を削除するには、最初にレプリカの数をゼロに設定し、その後、ReplicaSet を削除します。  <br>
 API リクエストは JSON として情報を渡す必要があります。kubectl は API リクエストを行う際に .yaml を JSON に変換します。API リクエストには多くの設定がありますが、apiVersion、kind、metadata、および spec 設定を含める必要があり、デプロイするコンテナの種類を宣言します。spec フィールドは、作成されるオブジェクトに依存します。  <br>
 kube-apiserver へのリモートアクセスを設定してから、API のさらに多くを探索します。  <br>
-  
 
-**1. まずホームディレクトリに戻りkubectl 設定ファイルを確認します。3 つの証明書とAPI サーバアドレスを利用します。**
+
+**1. まずホームディレクトリに戻りkubectl コンフィグファイルをレビューすることから始めます。3 つの証明書と API サーバーアドレスを使用します。**
 ```
 student@setX-cp:~$ cd ; pwd
 student@setX-cp:~$ less $HOME/.kube/config
@@ -15,7 +15,7 @@ student@setX-cp:~$ less $HOME/.kube/config
 < 省略>
 ```
 
-**2. 証明書情報を利用して変数を作成します。環境変数を設定後、設定した値を確認しましょう。まず、client-certificate-data キーを設定します。**
+**2. 証明書情報を使用して変数を作成します。各パラメータを設定する際にダブルチェックしてもよいでしょう。client-certificate-data キーを設定することから始めます。**
 ```
 student@setX-cp:~$ export client=$(grep client-cert $HOME/.kube/config |cut -d" " -f 6)
 student@setX-cp:~$ echo $client
@@ -27,7 +27,7 @@ UZ3MHhPREV5TVRNeE56UTJNelJhTURReApGekFWQmdOVkJBb1REbk41YzNS
 < 省略>
 ```
 
-**3. ほぼ同じコマンドですが、今回はclient-key-data をkey 変数に設定します。**
+**3. ほぼ同じコマンドですが、今回はclient-key-data を key 変数として収集します。**
 ```
 student@setX-cp:~$ export key=$(grep client-key-data $HOME/.kube/config |cut -d " " -f 6)
 student@setX-cp:~$ echo $key
@@ -35,7 +35,7 @@ student@setX-cp:~$ echo $key
 < 省略>
 ```
 
-**4. 最後に、certificate-authority-data をauth 変数に設定します。**
+**4. 最後にcertificate-authority-data キーで auth 変数を設定します。**
 ```
 student@setX-cp:~$ export auth=$(grep certificate-authority-data $HOME/.kube/config |cut -d " " -f 6)
 student@setX-cp:~$ echo $auth
@@ -43,21 +43,21 @@ student@setX-cp:~$ echo $auth
 < 省略>
 ```
 
-**5. 次にcurl で利用できるように、環境変数に設定した値をエンコードしファイルに保存します。**
+**5. ここで curl で使用するためにキーをエンコードします。**
 ```
 student@setX-cp:~$ echo $client | base64 -d - > ./client.pem
 student@setX-cp:~$ echo $key | base64 -d - > ./client-key.pem
 student@setX-cp:~$ echo $auth | base64 -d - > ./ca.pem
 ```
 
-**6. 設定ファイルからAPI サーバのURL を確認します。ホスト名やIP アドレスが異なる場合があります。**
+**6. コンフィグファイルから API サーバーURL を取得します。ホスト名またはIPアドレスは異なる場合があります。**
 ```
 student@setX-cp:~$ kubectl config view |grep server
 
 server: https://k8scp:6443
 ```
 
-**7. curl コマンドと保存したファイルを利用して、API サーバに接続します。先のコマンドで出力されたホスト名やIP アドレスを使います。**
+**7. curl コマンドとエンコードされたキーを使用して API サーバーに接続します。前述のコマンドで確認したホスト名またはIPを使用してください。これは、下の例とは異なる場合があります。**
 ```
 student@setX-cp:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.pem https://k8scp:6443/api/v1/pods
 
@@ -71,14 +71,14 @@ student@setX-cp:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca
 < 省略>
 ```
 
-**8. コマンドが成功したら、新しいPod を作成するためにJSON ファイルを作成します。find を使用して、tarball の出力でこのファイルを検索することを忘れないでください。なお、このファイルはLFS458-JP 内に含まれているのでコピーして使います。**
+**8. 前のコマンドが成功した場合、新しい Pod を作成するための JSON ファイルを作成します。find を使用してこのファイルをtarball 出力で検索することをお勧めします。いくつかの入力を節約できます。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_05/curlpod.json .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_05/curlpod.json .
 
 student@setX-cp:~$ vim curlpod.json
 ```
 
-![chap5-2](/uploads/6b28416942620d0b29b97f4b53c3ba30/chap5-2.png)
+![chap5-2](./Chap5-2.png)
 
 [curlpod.json](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/labfiles/curlpod.json)
 
