@@ -30,14 +30,14 @@ student@setX-cp:~$ vim low-resource-range.yaml
 [low-resource-range.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/low-resource-range.yaml)
 
 
-**3. LimitRange オブジェクトを作成し、先ほど作成したNamespace、low-usage-limit に割り当てます。namespace の指定には、--namespace もしくは-n を使用します。**
+**3. LimitRange オブジェクトを作成し、新しく作成された名前空間 low-usage-limit に割り当てます。--namespaceまたは-nを使用して名前空間を宣言することができます。**
 ```
-student@setX-cp:~$ kubectl --namespace=low-usage-limit create -f low-resource-range.yaml
+student@setX-cp:~$ kubectl create -f low-resource-range.yaml -n low-usage-limit
 
 limitrange/low-resource-range created
 ```
 
-**4. 正常に実行できたことを確認します。なお、コマンドの実行にはnamespace の指定が必要であることを覚えておきましょう。特に指定しなければ、default namespace を利用します。**
+**4. それが機能することを確認します。すべてのコマンドは、すべてのコマンドが名前空間とコンテキストが必要であることを覚えておいてください。提供されない場合、デフォルトが使用されます。**
 ```
 student@setX-cp:~$ kubectl get LimitRange
 
@@ -46,18 +46,18 @@ No resources found in default namespace.
 ```
 student@setX-cp:~$ kubectl get LimitRange --all-namespaces  
 
-NAMESPACE         NAME                 CREATED AT
-low-usage-limit   low-resource-range   2023-04-18T01:19:31Z
+NAMESPACE       NAME               CREATED AT
+low-usage-limit low-resource-range 2026-03-19T10:23:57Z
 ```
 
-**5. namespace 内に新しいDeployment を作成します。**
+**5. 名前空間に新しいdeployment を作成します。**
 ```
 student@setX-cp:~$ kubectl -n low-usage-limit create deployment limited-hog --image vish/stress
 
 deployment.apps/limited-hog created
 ```
 
-**6. 現在のDeployment 一覧を表示します。hog は引き続きdefault のnamespace で起動しています。Calico ネットワークポリシーを使っている場合、次の出力より多くのDeployment が表示される可能性があります。**
+**6. 現在の deployment をリスト化します。hogはデフォルト名前空間で実行され続けることに注意してください。Cilium ネットワークポリシーを使用することを選択した場合、下にリストされているもので見られる2つ以上が表示される場合があります。**
 ```
 student@setX-cp:~$ kubectl get deployments --all-namespaces
 
@@ -68,7 +68,7 @@ kube-system       coredns                   2/2     2            2           2d1
 low-usage-limit   limited-hog               0/1     0            0           9s  
 ```
 
-**7. low-usage-limit namespace 内のすべてのPod を表示します。namespace 内のリソースの補完にはtab キーの補完機能が使用できます。default namespace 以外のリソースをtab 補完するには、まず対象のnamespace を入力しましょう。**
+**7. 名前空間内のすべてのPodを表示します。tab キーを使用して名前空間を補完することができることを覚えておいてください。最初に名前空間を入力したい場合があります。そのため、タブ補完は default 名前空間の代わりに、その名前空間に適しています。**
 ```
 student@setX-cp:~$ kubectl -n low-usage-limit get pods
 
@@ -76,7 +76,7 @@ NAME                           READY   STATUS    RESTARTS   AGE
 limited-hog-2556092078-wnpnv   1/1     Running   0          2m11s
 ```
 
-**8. Pod の詳細を確認しましょう。Pod はnamespace 全体の設定を継承しています。先にnamespace を指定すれば、シェルの補完機能が利用できます。**
+**8. Pod の詳細を見てください。Pod が名前空間全体から継承された設定を持っていることに気付きます。シェル補完の使用は、名前空間を最初に宣言する場合、機能するはずです。**
 ```
 student@setX-cp:~$ kubectl -n low-usage-limit get pod limited-hog-2556092078-wnpnv -o yaml
 
@@ -97,12 +97,12 @@ spec:
 < 省略>
 ```
 
-**9. 元のhog ファイルのために設定ファイルをコピーし、修正しましょう。新しいDeployment がlow-usage-limit のnamespaceに置かれるように、「namespace:」から始まる行を追加します。selfLink 行が存在する場合、削除しましょう。**
+**9. 元のhogファイルの設定ファイルをコピーして編集します。low-usage-limit名前空間に新しい deployment が存在するように、namespace: line を追加してください。selflink行が存在する場合は削除してください。**
 ```
 student@setX-cp:~$ cp hog.yaml hog2.yaml
 student@setX-cp:~$ vim hog2.yaml
 ```
-![chap4-4](/uploads/e176c95e325440bf7d57b290dfa1ef5a/chap4-4.png)
+![chap4-4](./Chap4-4.png)
 
 [hog2.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog2.yaml)
 
