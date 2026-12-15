@@ -52,5 +52,5 @@ student@setX-cp:~$ curl -4 ifconfig.io
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-3.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35)
 

@@ -1,6 +1,6 @@
-# 課題5.2: API 呼び出しを試しましょう
+# 課題5.2: API 呼び出しを探索
 
-**1. コマンドが何を行っているのかを調べるにはstrace を利用できます。今回は、現在のエンドポイント、つまりAPI 呼び出しの対象について調べます。strace がインストールされていなければ、インストールしましょう。(本環境ではインストール済みです)**
+**1. コマンドがあなたに代わって何をしているかを確認する一つの方法はstrace を使用することです。この場合、現在のエンドポイント、つまり API 呼び出しのターゲットを確認します。ツールがない場合はインストールします。(本環境ではインストール済みです)**
 ```
 student@setX-cp:~$ sudo apt-get install -y strace
 
@@ -11,7 +11,7 @@ NAME         ENDPOINTS        AGE
 kubernetes   10.128.0.3:6443  3h
 ```
 
-**2. コマンドをstrace を使って再度実行します。出力結果は多くなるはずです。最後の方に、ローカルディレクトリ（/home/student/.kube/cache/discovery/k8scp_6443）へのopenat 機能が複数表示されているはずです。見つからない場合は、出力をすべてファイルにリダイレクト（strace -o file）し、grep して探しましょう。この情報はキャッシュされているため、コマンドを何度か実行する必要があるかもしれません。同様にIP アドレスも異なる場合があります。**
+**2. このコマンドを strace で前置して実行します。多くの出力があります。終わり近くで、ローカルディレクトリ/home/student/.kube/cache/discovery/k8scp_6443 への複数の openat 関数に注意してください。行が見つからない場合は、すべての出力をファイルにリダイレクトして、grep で検索することもできます。この情報はキャッシュされているため、コマンドを複数回実行する場合、いくつかの違いが見えるかもしれません。また、IPアドレスが異なる場合もあります。**
 ```
 student@setX-cp:~$ strace kubectl get endpoints
 
@@ -22,7 +22,7 @@ openat(AT_FDCWD, "/home/student/.kube/cache/discovery/k8scp_6443..
 < 省略>
 ```
 
-**3. 出力されたディレクトリの親ディレクトリに移動し、次のコマンドを実行します。**
+**3. 親ディレクトリに変更して探索します。エンドポイントIP は異なるため、システムに適したものに次のものを置き換えてください。**
 ```
 student@setX-cp:~$ cd /home/student/.kube/cache/discovery/
 
@@ -35,7 +35,7 @@ k8scp_6443
 student@setX-cp:~/.kube/cache/discovery$ cd k8scp_6443/
 ```
 
-**4. 内容を確認しましょう。Kubernetes のさまざまな設定情報を含むディレクトリが確認できるはずです。**
+**4. 内容を表示します。Kubernetes の様々な設定情報を含むディレクトリがあります。**
 ```
 student@setX-cp:~/.kube/cache/discovery/k8scp_6443$ ls
 
@@ -50,7 +50,7 @@ autoscaling                  flowcontrol.apiserver.k8s.io v1
 batch                        networking.k8s.io
 ```
 
-**5. find コマンドでディレクトリ内のすべてのファイルを表示します。このページではわかりやすくするためにプロンプトを修正しています。**
+**5. find コマンドを使用してサブファイルをリストします。プロンプトはこのページで見やすくするために変更されています。**
 ```
 student@setX-cp:./k8scp_6443$ find .
 
@@ -68,24 +68,27 @@ student@setX-cp:./k8scp_6443$ find .
 < 省略> 
 ```
 
-**6. API バージョン1 で利用可能なオブジェクトを見てみましょう。各オブジェクトやkind: キーで利用できるverb(動詞) や動作を確認できるはずです。例えば、次の例では「create」というverb が利用できます。プロンプトは、コマンドが一行に収まるように切り
-詰められていることに注意してください。GET のようにHTTP メソッドと同じようなverb もありますが、標準的なHTTP メソッドではないオブジェクト特有のverb もあります。オブジェクトを表示するコマンドにはpythonが利用できます。**
+**6. API のバージョン 1 で利用可能なオブジェクトを表示します。各オブジェクト、またはkind について、そのオブジェクトのアクション (例えば、次の例で見られる create などの動詞) を確認できます。コマンドを 1 行に収めるため、プロンプトが切り詰められている点に注意してください。一部はHTTP動詞GETなどですが、その他は製品固有のオプション、標準HTTP動詞ではありません。コマンドは、インストールされているバージョンに応じてpython かもしれません。**
 ```
 student@setX-cp:.$ python3 -m json.tool v1/serverresources.json
+
+< 省略>
 ```
 
-![chap5-3](/uploads/4371ffdaa486275ed099a3a670b6cb4e/chap5-3.png)
+![chap5-3](./Chap5-3.png)
 
 
-**7. 多くのオブジェクトにはshortName（略称）があります。これによってコマンドラインでの利用が容易になります。Endpoint を表示するためのshortName を見つけましょう。**
+**7. オブジェクトの一部にはshortName があり、コマンドラインで使用しやすくします。endpoints の shortName を探します。**
 ```
 student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | less
+
+< 省略>
 ```
 
-![chap5-1](/uploads/577de3c354b8d4ceae645645943b0b1a/chap5-1.png)
+![chap5-1](./Chap5-4.png)
 
 
-**8. shortName を利用してエンドポイントを表示させます。先ほどのコマンドの出力内容と一致するはずです。**
+**8. shortName を使用してエンドポイントを表示します。前述のコマンドの出力と一致するはずです。**
 ```
 student@setX-cp:.$ kubectl get ep
 
@@ -94,7 +97,7 @@ NAME         ENDPOINTS        AGE
 kubernetes   10.128.0.3:6443  3h
 ```
 
-**9. バージョン1 のファイルには、37 のオブジェクトがあることがわかります。**
+**9. バージョン1 のファイルには、37個のオブジェクトがあることがわかります。**
 ```
 student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | grep kind
 
@@ -108,7 +111,7 @@ student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | grep kind
 < 省略>
 ```
 
-**10. 他のファイルを見ると、9 個表示されます。**
+**10. 別のファイルを見ると、さらに見つかります。**
 ```
 student@setX-cp:$ python3 -m json.tool apps/v1/serverresources.json | grep kind
 
@@ -131,8 +134,8 @@ pod "curlpod" deleted
 student@setX-cp:$ cd $HOME
 ```  
 
-**12. 時間があるようであれば、このディレクトリ内の他のファイルも確認しましょう。**
+**12. 時間が許す限り、このディレクトリの他のファイルを見てください。**
 
 以上  
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35)

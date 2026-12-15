@@ -181,5 +181,5 @@ pod "rs-one-3c6pb" deleted
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35)
 

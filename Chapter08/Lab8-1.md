@@ -186,5 +186,5 @@ configmap "colors" deleted
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)
 
-[Top](https://gitlab.com/hpe-education-japan/kubernetes-administration-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35)
 
