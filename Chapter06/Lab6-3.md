@@ -74,7 +74,7 @@ spec:
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
-job.batch "sleepy" deleted
+job.batch "sleepy" deleted from default namespace
 ```
 
 **5. YAML を編集し、completions: パラメータを追加し、5 に設定します。**
@@ -120,7 +120,7 @@ sleepy   Complete   5/5           40s        57s
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
-job.batch "sleepy" deleted
+job.batch "sleepy" deleted from default namespace
 ```
 
 **9. YAML を再度編集します。今回はparallelism: パラメータを追加します。2 に設定して、一度に 2 つの Pod がデプロイされるようにします。**
@@ -167,7 +167,7 @@ student@setX-cp:~$ vim job.yaml
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
-job.batch "sleepy" deleted
+job.batch "sleepy" deleted from default namespace
 ```
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
@@ -212,7 +212,7 @@ status:
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
-job.batch "sleepy" deleted
+job.batch "sleepy" deleted from default namespace
 ```
 <br>
 <br>
@@ -290,11 +290,11 @@ student@setX-cp:~$ vim cronjob.yaml
 [cronjob.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/cron-job-1.yaml)
 
 
-**6. CronJob を削除し、再作成します。バッチJob が作成され、タイマーによって停止するまで数分かかる可能性があります。**
+**6. CronJob を削除して再度作成します。バッチ Job が作成され、タイマーのため期限切れになるまで、数分かかります。実際の表示と異なる場合があります。**
 ```
 student@setX-cp:~$ kubectl delete cronjobs.batch sleepy
 
-cronjob.batch "sleepy" deleted
+cronjob.batch "sleepy" deleted from default namespace
 ```
 ```
 student@setX-cp:~$ kubectl create -f cronjob.yaml
@@ -304,8 +304,8 @@ cronjob.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539723240   0/1           61s        61s
+NAME              STATUS   COMPLETIONS   DURATION   AGE
+sleepy-29939548   Failed   0/1           38s        38s
 ```
 COMPLETIONS は 0/1 です。  
 ```
@@ -318,15 +318,15 @@ ACTIVEが1のままであることに注目して下さい。
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539723240   0/1           75s        75s  
+NAME              STATUS   COMPLETIONS   DURATION   AGE
+sleepy-29939548   Failed   0/1           105s       105s  
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539723240   0/1           2m19s      2m19s  
-sleepy-1539723360   0/1           19s        19s  
+NAME              STATUS    COMPLETIONS   DURATION   AGE
+sleepy-29939548   Failed    0/1           2m9s       2m9s
+sleepy-29939550   Running   0/1           9s         9s  
 ```
 ```
 student@setX-cp:~$ kubectl get cronjobs.batch
@@ -336,11 +336,11 @@ sleepy   */2 * * * *   False     2        31s             2m53s
 ```
 ACTIVEが2である事に注目して下さい。  
 
-**7. 最後にCronJob を削除します。**
+**7. CronJob を削除してクリーンアップします。**
 ```
 student@setX-cp:~$ kubectl delete cronjobs.batch sleepy
 
-cronjob.batch "sleepy" deleted
+cronjob.batch "sleepy" deleted from default namespace
 ```
 
 
