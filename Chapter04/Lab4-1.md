@@ -132,6 +132,7 @@ Get:5 http://security.ubuntu.com/ubuntu bionic-security InRelease [88.7 kB]
 Kubernetes コミュニティが所有するパッケージリポジトリの紹介  
 注：レガシーパッケージリポジトリ (apt.kubernetes.io および yum.kubernetes.io) は、2023 年 9 月 13 日から廃止予定となり、凍結されています。pkgs.k8s.io でホストされている新しいパッケージリポジトリの使用を強くお勧めします。また、2023 年 9 月 13 日以降にリリースされた Kubernetes バージョンをインストールするために必要です。廃止予定のレガシーリポジトリとそのコンテンツは、今後いつでも、さらに通知期間なしに削除される可能性があります。新しいパッケージリポジトリは、v1.24.0 から始まる Kubernetes バージョンのダウンロードを提供しています。詳細については、URL を参照してください：https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/  
 <br>
+<br>
 
 **2. apt リポジトリ定義を置き換えて、apt が Google がホストするリポジトリではなく新しいリポジトリを指すようにします。以下のコマンドの Kubernetes マイナー バージョンを、アップグレードするマイナー バージョンに置き換えてください。**
 ```
