@@ -107,9 +107,8 @@ student@setX-cp:~$ vim hog2.yaml
 [hog2.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog2.yaml)
 
 
-**10. すべてのノードで追加のターミナルセッションを開き、top を実行します。新しくDeployment を作成したとき、まだ負荷の少ないノードにスケジュールされているでしょう。**
-
-新たなDeployment を作成します。  
+**10. 各々で top を実行できるように、余分なターミナルセッションを開きます。新しい deployment が作成されたとき、それはおそらく、まだストレス下にないノードにスケジュールされます。
+deployment を作成します。**
 ```
 student@setX-cp:~$ kubectl create -f hog2.yaml
 
