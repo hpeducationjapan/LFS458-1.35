@@ -8,20 +8,20 @@
 ReplicaSet は Replication Controller の次世代版であり、サポートされているセレクタのみが異なります。もう ReplicaSetを使用する唯一の理由は、コンテナソフトウェアを更新する必要がない場合、または通常のプロセスでは機能しない更新オーケストレーションが必要な場合です。  <br>
 <br>
 
-**1. ReplicaSet があるかどうかを確認しましょう。前回の演習の終了時にリソースを削除したのであれば、default namespaceにはReplicaSet は存在しないはずです。**
+**1. 現在のReplicaSetsを表示します。前のラボの終了時にリソースを削除した場合は、default名前空間には報告されるものがないはずです。**
 ```
 student@setX-cp:~$ kubectl get rs
 
 No resources found in default namespace.
 ```
 
-**2. 簡単なReplicaSet 用のYAML ファイルを作成しましょう。Kubernetes のバージョンによって、apiVersion の設定は異なります。このオブジェクトはapps/v1 apiVersion を使っている安定版です。nginx に関しては、まずは古いバージョンを使い、後ほど新しいバージョンに更新します。**
+**2. 単純なReplicaSetの YAML ファイルを作成します。apiVersion 設定は、使用している Kubernetes のバージョンによって異なります。オブジェクトはapps/v1 apiVersion を使用して安定しています。後で演習の中で新しいバージョンに更新する古いnginx バージョンを使用します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_07/rs.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_07/rs.yaml .
 
 student@setX-cp:~$ vim rs.yaml
 ```
-![chap7-1](/uploads/7cb0f050d40e3582792729a93c0d6ad8/chap7-1.png)
+![chap7-1](./Chap7-1.png)
 
 [rs.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/rs.yaml)
 
