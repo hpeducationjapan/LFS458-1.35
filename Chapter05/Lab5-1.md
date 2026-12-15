@@ -83,7 +83,7 @@ student@setX-cp:~$ vim curlpod.json
 [curlpod.json](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/labfiles/curlpod.json)
 
 
-**9. 保存したJSON ファイルをXPOST してAPI 呼び出しを行うcurl コマンドを実行します。利用するスケジューラやTaint など、多くの内容を出力されます。出力内容を確認してみましょう。Pod が作成中なので、最後の数行はPending 状態になっているはずです。**
+**9. 前の curl コマンドを使用して XPOST API 呼び出しを構築できます。スケジューラーとタイントを含む多くの出力があります。出力を読み直してください。最後の数行で、フェーズはおそらくPending を示し、作成プロセスの始まり付近です。**
 ```
 student@setX-cp:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca.pem https://k8scp:6443/api/v1/namespaces/default/pods -XPOST -H'Content-Type: application/json' -d@curlpod.json
 
@@ -95,7 +95,7 @@ student@setX-cp:~$ curl --cert ./client.pem --key ./client-key.pem --cacert ./ca
 < 省略>
 ```
 
-**10. 新しいPod が作成され、ステータスがRunning になっていることを確認します。**
+**10. 新しい Pod が存在することを確認し、Running ステータスを示していることを確認します。**
 ```
 student@setX-cp:~$ kubectl get pods
 
