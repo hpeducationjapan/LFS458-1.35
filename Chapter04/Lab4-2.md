@@ -4,9 +4,10 @@
 
 前のラボで構築したクラスタを引き続き使用します。resource limits、namespacesをもっと使用して、複雑なdeploymentを使用します。これを探索して、アーキテクチャと関係をさらに理解することができます。  <br>
 前の演習でインストールしたノードに接続するために、SSH またはPuTTY を使用します。stress というアプリケーションをコンテナ内に展開してから、resource limitsを使用してアプリケーションがアクセスする可能性のあるリソースを制約します。  <br>
+<br>
+<br>
 
-
-**1. 負荷を生成するstress というコンテナにhog という名前をつけてDeployment を作成します。コンテナが1 つ起動していることを確認します。**
+**1. 負荷を生成するstressというコンテナを使用して、hogという名前の deployment にロードを生成します。コンテナが実行されていることを確認します。**
 ```
 student@setX-cp:~$ kubectl create deployment hog --image vish/stress
 
@@ -20,7 +21,7 @@ hog    1/1     1            1           13s
 
 ```
 
-**2. describe コマンドを利用して詳細を確認してから、YAML フォーマットで出力内容を確認します。リソースの利用を制限する設定が存在していないはずです。代わりに、{} のような空の波括弧があります。**
+**2. describe 引数を使用して詳細を表示し、YAML 形式で出力を表示します。リソース使用を制限する設定がないことに注意してください。代わりに、空の中括弧があります。**
 ```
 student@setX-cp:~$ kubectl describe deployment hog
 
@@ -53,16 +54,16 @@ Metadata:
 < 省略 >
 ```
 
-**3. YAML フォーマットの出力を利用して自分で使用する設定ファイルを作成します。**
+**3. YAML 出力を使用して独自の設定ファイルを作成します。**
 ```
 student@setX-cp:~$ kubectl get deployment hog -o yaml > hog.yaml
 ```
 
-**4. status の出力とcreationTimestamp などを除くのが、おそらくはよいでしょう。さらに、次のようにメモリの制限を追加します。**
+**4. おそらくstatus出力を削除するのは良い考えです、creationTimestampと他の設定。また、以下のmemory制限を追加します。**
 ```
 student@setX-cp:~$ vim hog.yaml
 ```
-![chap4-1](/uploads/29eede3df1e5952ae036ba772636d5aa/chap4-1.png)
+![chap4-1](hpeducationjapan/LFS458-1.35/Chapter04/Chap4-1.png)
 
 [hog.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog-0.yaml)
 
