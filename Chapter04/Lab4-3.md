@@ -1,8 +1,9 @@
-# 課題4.3: namespace のリソースを制限する
+# 課題4.3: 名前空間のリソース制限
 
-先の演習では、特定のDeployment に対して制限を設定しました。namespace 全体に制限を設定することも可能です。
+前のステップは特定のdeploymentに対して制限を設定しました。また、namespace全体に対して制限を設定することもできます。新しいnamespaceを作成し、その中で実行する別の hog deployment を設定します。設定されたとき、hog は前のリソース量を使用することができないはずです。  <br>
+<br>
 
-**1. まずlow-usage-limit という新しいnamespace を作成し、作成されたことを確認します。**
+**1. low-usage-limitという新しい名前空間を作成し、存在することを確認します。**
 ```
 student@setX-cp:~$ kubectl create namespace low-usage-limit
 
@@ -19,11 +20,12 @@ kube-system       Active   1h
 low-usage-limit   Active   42s
 ```
 
-**2. CPU とメモリの使用量を制限するYAML ファイルを作成します。kind にはLimitRange を使用します。このファイルも、設定例を含むtar ファイル内にあるはずです。**
+**2. CPU とメモリ使用を制限する YAML ファイルを作成します。使用する種類はLimitRangeです。ファイルは例の tarball で見つけることができることを覚えておいてください。**
 ```
+student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_04/low-resource-range.yaml .
 student@setX-cp:~$ vim low-resource-range.yaml
 ```
-![chap4-3](/uploads/cf9437091a75452e0df5e23c186b5030/chap4-3.png)
+![chap4-3](./Chap4-3.png)
 
 [low-resource-range.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/low-resource-range.yaml)
 
