@@ -1,133 +1,106 @@
 # 課題4.1: 基本的なノードのメンテナンス
 
-この節では、etcd データベースをバックアップし、コントロールプレーンノードおよびWorker ノードのKubernetes のバージョンを更新します。  
+このセクションでは、etcd データベースをバックアップしてから、コントロールプレーンノードとワーカーノードで使用されている Kubernetes のバージョンを更新します。  
 
-**[etcd データベースをバックアップ]**
+**[etcd データベースのバックアップ]**
 
-アップグレードの手法は安定化してきたものの、引き続きアップグレードの前にクラスタの状態をバックアップしておくのが良いでしょう。マーケットにはetcd のバックアップや管理に利用可能なツールが多く存在し、明確なバックアップおよびリストアの手法を提供しています。ここでは標準のスナップショットコマンドを利用しますが、リストアの方法は使うツールやクラスタのバージョン、復旧のもととなる故障状態に依存することに注意してください。  
+アップグレードプロセスは安定してきていますが、アップグレード前にクラスタの状態をバックアップすることは良い考えです。市場で利用可能なetcd をバックアップおよび管理するための多くのツールがあり、それぞれ異なるバックアップおよび復元プロセスがあります。含まれているスナップショットコマンドを使用していますが、復元する正確なステップは使用されるツール、クラスタのバージョン、および復元される災害の性質に依存することに注意してください。  
 
-**1. etcd デーモンのデータディレクトリを探します。Pod の設定はマニフェストにて確認できます。**
+**1. etcd デーモンのデータディレクトリを見つけます。Pod のすべての設定はマニフェストで確認できます。**
 ```
 student@setX-cp:~$ sudo grep data-dir /etc/kubernetes/manifests/etcd.yaml
 
-  - --data-dir=/var/lib/etcd
+  -- -data-dir=/var/lib/etcd
 ```
 
-**2. etcd コンテナにログインし、etcdctl が提供するオプションを確認します。コンテナ名の補完には、tab キーを利用してください。**
+**2. コンテナから etcdctl コマンドを実行し、etcdctl が提供するオプションを確認します。tab キーを使用してコンテナ名を補完します。コンテナ名にはノード名が付加されます。**
 ```
-student@setX-cp:~$ kubectl -n kube-system exec -it etcd-<Tab> -- sh
+student@setX-cp:~$ kubectl -n kube-system exec -it etcd-<Tab> -- etcdctl -h
+
+NAME:
+  etcdctl - A simple command line client for etcd3.
+
+USAGE:
+  etcdctl [flags]
+<省略>
 ```
 
-**etcd コンテナ内で操作**
-
-**(a) etcdctl コマンドの引数とオプションを確認します。少し時間をかけて利用可能なオプションや引数を確認しましょ
-う。Bourne shell では利用できないかもしれませんが、一度タイプしたあとは、コマンドと引数をコピー・ペーストし
-たほうが簡単かもしれません。**
+**3. ループバック IP とポート2379を使用してデータベースのヘルスをチェックします。ピア証明書とキー、および証明書発行者を環境変数として渡す必要があります。コマンドはコメント付きなので、コメントやバックスラッシュを入力する必要はありません。※一行目のetcd-<setX-cp>は自分の環境に合わせて変更して下さい。**
 ```
-# etcdctl -h
-
-NAME:  
-         etcdctl - A simple command line client for etcd3.  
-  
-USAGE:  
-         etcdctl [flags]  
- < 省略> 
-```
-  
-**(b) TLS を利用するために、etcdctl コマンドに指定すべき3 つのファイルを探しましょう。ディレクトリに移動し、存在
-するファイルを参照してください。新しいバージョンのetcd イメージは最小化されています。その結果、find コマンドがもはや利用できないかもしれません。/etc/kubernetes/pki/etcdというパスを覚えておく必要があります。ls コマンドが存在しないため、代わりにecho を使ってファイルを確認します。**
-```
-# cd /etc/kubernetes/pki/etcd
-# echo *
-
-ca.crt ca.key healthcheck-client.crt healthcheck-client.key
-peer.crt peer.key server.crt server.key
-```
-
-**(c) 利用できるコマンドに制限のあるシェルでは特に、環境変数を利用することで、各鍵ファイルの名前の入力を省略することができます。コンテナのシェルからログアウトし、必要なファイルそれぞれへのパスを指定します。**
-```
-# exit
-```
-**コンテナ内ここまで**  
-<br>
-<br>
-
-
-**3. ループバックIP とポート2379 を利用して、データベースの状態を確認します。サーバ証明書と鍵、およびCA 証明書を指定する必要があります。テキストにはコメントが記載されていますが、以下はそのままコピーして実行可能なように変更してあります。etcdのPod名を変更して実行してください。**
-```
-student@setX-cp:~$ kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
--c "ETCDCTL_API=3 \
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
-ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
-ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
-etcdctl endpoint health"
+student@setX-cp:~$ kubectl -n kube-system exec -it etcd-<setX-cp> -- \
+etcdctl \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/etcd/server.crt \
+--key=/etc/kubernetes/pki/etcd/server.key \
+--endpoints=https://127.0.0.1:2379 \
+endpoint health
 
 https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.942936ms 
 ```
 
-**4. クラスタに属するetcd データベースの数を確認します。50% より多くのクォラムを確保するため、3 台や5 台がProduction 環
-境ではよく利用されます。今回の演習では 1 台のみの構成を利用します。上矢印キーを押して前のコマンドを表示し、編集すれば、コマンド全体を再び入力する必要はありません。**
+**4. クラスタの一部であるデータベースの数を決定します。3つと5つは本番環境で一般的で、クォーラムの50％+1を提供します。現在の演習環境では、1つのデータベースのみが表示されます。up-arrow を使用して前のコマンドに戻り、コマンド全体を入力し直さずにコマンドを編集できることを覚えておいてください。**
 ```
-student@setX-cp:~$ kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
--c "ETCDCTL_API=3 \
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
-ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
-ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
-etcdctl --endpoints=https://127.0.0.1:2379 member list"
+student@setX-cp:~$ kubectl -n kube-system exec -it etcd-<setX-cp> -- \
+etcdctl \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/etcd/server.crt \
+--key=/etc/kubernetes/pki/etcd/server.key \
+--endpoints=https://127.0.0.1:2379 \
+member list
 
 
- fb50b7ddbf4930ba, started, master, https://10.128.0.35:2380, https://10.128.0.35:2379, false 
+ fb50b7ddbf4930ba, started, cp, https://10.128.0.35:2380, https://10.128.0.35:2379, false 
 ```
 
-**5. -w オプションを追加で指定することで、クラスタの状態を、表形式で確認することもできます。ここでも、上矢印キーを押すことで、前のコマンドの末尾のみを簡単に修正することができます。**
+**5. -w オプションで渡されているテーブル形式でクラスタのステータスを表示することもできます。もう一度、up-arrow を使用すると、長い文字列の最後の部分を簡単に編集できます。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
--c "ETCDCTL_API=3 \
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
-ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
-ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
-etcdctl --endpoints=https://127.0.0.1:2379 member list -w table"
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-<setX-cp> -- \
+etcdctl \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \--cert=/etc/kubernetes/pki/etcd/server.crt \--key=/etc/kubernetes/pki/etcd/server.key \
+--endpoints=https://127.0.0.1:2379 \
+member list -w table
+
 
 +------------------+---------+-------+--------------------------+--------------------------+------------+
-| ID               | STATUS  | NAME  | PEER ADDRS               | CLIENT ADDRS             | IS LEARNER |
+|ID                | STATUS  | NAME  |PEER ADDRS                |CLIENT ADDRS              | IS LEARNER |
 +------------------+---------+-------+--------------------------+--------------------------+------------+
-| 802d78549985d5a8 | started | k8scp | https://10.128.0.15:2380 | https://10.128.0.15:2379 | false      |
+| 802d78549985d5a8 | started | cp    | https://10.128.0.15:2380 | https://10.128.0.15:2379 |   false    |
 +------------------+---------+-------+--------------------------+--------------------------+------------+
+
 ```
 
-**6. etcd データベースの台数が確認できたので、その状態を確認し、バックアップを取得します。引数にsnapshot を指定し、スナップショットをコンテナ内のデータディレクトリ/var/lib/etcd/に保存します。**
+**6. クラスタに何個のetcd データベースがあり、そのヘルスが何であるかを知ったので、バックアップできます。snapshot引数を使用してスナップショットをコンテナデータディレクトリ/var/lib/etcd/に保存します。**
 ```
-student@setX-cp:~$  kubectl -n kube-system exec -it etcd-setXX-cp -- sh \
--c "ETCDCTL_API=3 \
-ETCDCTL_CACERT=/etc/kubernetes/pki/etcd/ca.crt \
-ETCDCTL_CERT=/etc/kubernetes/pki/etcd/server.crt \
-ETCDCTL_KEY=/etc/kubernetes/pki/etcd/server.key \
-etcdctl --endpoints=https://127.0.0.1:2379 \
-snapshot save /var/lib/etcd/snapshot.db "
+student@setX-cp:~$  kubectl -n kube-system exec -it etcd-<setX-cp> -- \
+etcdctl \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/etcd/server.crt \
+--key=/etc/kubernetes/pki/etcd/server.key \
+--endpoints=https://127.0.0.1:2379 \
+snapshot save /var/lib/etcd/snapshot.db
 
-{"level":"info","ts":1598380941.6584022,"caller":"snapshot/v3_snapshot.go:110","msg":"created temporary db file","path":"/var/lib/etcd/snapshot.db.part"}  
-{"level":"warn","ts":"2020-08-25T18:42:21.671Z","caller":"clientv3/retry_interceptor.go:116","msg":"retry stream intercept"}  
-{"level":"info","ts":1598380941.6736135,"caller":"snapshot/v3_snapshot.go:121","msg":"fetching snapshot","endpoint":"https://127.0.0.1:2379"}  
-{"level":"info","ts":1598380941.7519674,"caller":"snapshot/v3_snapshot.go:134","msg":"fetched snapshot","endpoint":"https://127.0.0.1:2379","took":0.093466104}  
-{"level":"info","ts":1598380941.7521122,"caller":"snapshot/v3_snapshot.go:143","msg":"saved","path":"/var/lib/etcd/snapshot.db"}  
-Snapshot saved at /var/lib/etcd/snapshot.db 
+
+{"level":"info","ts":"2026-03-30T13:26:33.928034Z","caller":"snapshot/v3_snapshot.go:83","
+^^I^^I msg":"created temporary db file","path":"/var/lib/etcd/snapshot.db.part"}
+{"level":"info","ts":"2026-03-30T13:26:33.936817Z","logger":"client","caller":"v3@v3.6.5/
+^^I^^I maintenance.go:236","msg":"opened snapshot stream; downloading"}
+.
+.
+.
+Snapshot saved at /var/lib/etcd/snapshot.db
+Server version 3.6.0 
 ``` 
 
-**7. ノード上にスナップショットが存在することを確認します。ファイルの更新時刻が少し前の時間になっているべきです。**
+**7. ノードの観点からスナップショットが存在することを確認します。ファイルの日付は数分前であるはずです。**
 ```
 student@setX-cp:~$ sudo ls -l /var/lib/etcd/
 
- total 3888  
- drwx------ 4 root root 4096    Aug 25 11:22 member  
- -rw------- 1 root root 3973152 Aug 25 18:42 snapshot.db 
+total 3888
+drwx------ 4 root root    4096 Aug 25 11:22 member
+-rw------- 1 root root 3973152 Aug 25 18:42 snapshot.db 
 ```
 
-**8. スナップショットとクラスタの構築に利用した情報を、ローカルにバックアップします。またノードが利用できなくなった場合に備えて、他のシステムにもバックアップしましょう。**
-<br>
-<br>
-すぐにリストアできるようにするため、cronjob 等を利用して定期的にスナップショットを取得するように留意してください。snapshot restore を使う際は、データベースが利用されていないことが重要です。
-HA クラスタでは、コントロールプレーンノードは除去・置換されるため、リストアは不要です。リストア方法の詳細は、ここに記載されています: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster 
-
+**8. スナップショットと、ノードが利用できなくなった場合に備えて、ローカルおよび別のシステムでクラスタを作成するために使用される他の情報の両方をバックアップします。定期的にスナップショットを作成することを忘れないでください。おそらくcronjob を使用してタイムリーな復元を確保します。snapshot restoreを使用する場合、データベースが使用されていないことが重要です。HA クラスタはコントロールプレーンノードを削除して置き換え、復元を必要としません。**
 ```
 student@setX-cp:~$ mkdir $HOME/backup
 student@setX-cp:~$ sudo cp /var/lib/etcd/snapshot.db $HOME/backup/snapshot.db-$(date +%m-%d-%y)
@@ -135,8 +108,7 @@ student@setX-cp:~$ sudo cp /root/kubeadm-config.yaml $HOME/backup/
 student@setX-cp:~$ sudo cp -r /etc/kubernetes/pki/etcd $HOME/backup/
 ```
 
-**9. リストア中に誤りがあると、クラスタが利用できなくなる場合があります。問題を起こしてクラスタを再構築することにな
-らないように、演習の最後にデータベースのリストアを試してみて下さい。リストア手順の詳細はここで確認できます。**
+**9. 復元中の誤りはクラスタを使用不可にする可能性があります。問題が発生し、クラスタを再構築する必要がある代わりに、コースの最後のラボ演習の後にデータベースの復元を試みてください。復元プロセスの詳細については、以下を参照してください**
 
 https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster
 
