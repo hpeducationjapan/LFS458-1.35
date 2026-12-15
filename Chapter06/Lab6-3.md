@@ -163,7 +163,7 @@ student@setX-cp:~$ vim job.yaml
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-3.yaml)
 
 
-**12. Job を削除し、再作成しましょう。15 秒経過したら、通常は3/5 以上（環境で変わります 2/5かもしれません）COMPLETIONS が増えないまま、AGE のみが増え続けます。**
+**12. Job を削除して再度作成します。15 秒間実行してから、通常は 3/5 で、それ以上完了することなく経過時間だけが増え続けるはずです。**
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
@@ -177,17 +177,19 @@ job.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   1/5           6s        6s
+NAME     STATUS    COMPLETIONS   DURATION   AGE
+sleepy   Running   1/5           6s         6s
+
 ```
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   3/5           16s        16s
+NAME     STATUS    COMPLETIONS   DURATION   AGE
+sleepy   Running   3/5           6s         6s
+
 ```
 
-**13. オブジェクトのYAML 出力のStatus 部分のmessage: の行を確認しましょう。**
+**13. オブジェクト YAML 出力のStatus セクションで message: エントリを表示します。**
 ```
 student@setX-cp:~$ kubectl get job sleepy -o yaml
 
@@ -215,26 +217,29 @@ job.batch "sleepy" deleted
 <br>
 <br>
 
-**[CronJob の作成]**
+**[CronJob を作成]**
 
-CronJob は、指定した時間にバッチJob を実行するための監視ループを作成します。先ほど作成したJob ファイルを利用します。  
+CronJob はウォッチループを作成します。時刻が true になるとき、あなたの代わりにバッチ Job を作成します。既存の Job ファイルを使用して開始します。  <br>
+<br>
 
-**1. サンプルの yaml ファイルをコピーしましょう。**
+
+**1. tarball から yaml ファイルをコピーします。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_06/cronjob.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_06/cronjob.yaml .
+
 ```
 
-**2. 次のコメントを参考に、ファイルを編集しましょう。先ほど追加した3 つのパラメータの削除や、他の行のインデントを増やす作業が必要です。
-(注意：テキストではCronJobのApiVersionがbatch/v1beta1と記載されていますが、Kubernetes V1.25からbatch/v1に変更になりました。cronjob.yamlリンクを参照して下さい。)**
+**2. ファイルを確認して、以下に示す注釈付きファイルのように見えるようにします。必要に応じて、以下に示す行を編集します。追加した3つのパラメータを削除する必要があります。他の行は、必要に応じてさらに右にインデントする必要があります。<br>
+※この手順は不要です。cronjob.yamlをそのまま使って下さい。**
 ```
 student@setX-cp:~$ vim cronjob.yaml
 ```
-![chap6-8](/uploads/78aabf1a3960cab7c66d6c4fb3dd7434/chap6-8.png)
+![chap6-8](./Chap6-5.png)
 
 [cronjob.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/cronjob.yaml)
 
 
-**3. 新規CronJob を作成してから、Job の一覧を取得してみましょう。CronJob が実行され、新規のバッチJob が生成されるまで2分程かかります。**
+**3. 新しい CronJob を作成します。Job を表示します。CronJob が実行され、新しいバッチ Job を生成するには 2 分かかります。**
 ```
 student@setX-cp:~$ kubectl create -f cronjob.yaml
 
@@ -244,8 +249,8 @@ cronjob.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get cronjobs.batch
 
-NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
-sleepy   */2 * * * *   False     0        <none>          8s
+NAME     SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   <none>     False     0        <none>          9s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs.batch
@@ -253,35 +258,34 @@ student@setX-cp:~$ kubectl get jobs.batch
 No resources found.
 ```
 
-**4. 2 分後には、Job が起動しているはずです。**
+**4. 2 分後、Job の実行が開始されるのが表示されるはずです。**
 ```
 student@setX-cp:~$ kubectl get cronjobs.batch
 
-NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
-sleepy   */2 * * * *   False     0        21s             2m1s  
+NAME     SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+sleepy   */2 * * * *   <none>     False     0        46s             2m1s  
 ```
 ```
 student@setX-cp:~$ kubectl get jobs.batch
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539722040   1/1           5s         18s
+NAME              STATUS     COMPLETIONS   DURATION   AGE
+sleepy-29939542   Complete   1/1           7s         55s
 ```
 ```
 student@setX-cp:~$ kubectl get jobs.batch
 
-NAME                COMPLETIONS   DURATION   AGE
-sleepy-1539722040   1/1           5s         5m17s  
-sleepy-1539722160   1/1           6s         3m17s  
-sleepy-1539722280   1/1           6s         77s  
+NAME              STATUS     COMPLETIONS   DURATION   AGE
+sleepy-29939542   Complete   1/1           7s         2m8s
+sleepy-29939544   Complete   1/1           8s         8s  
 ```
 
-**5. Job が10 秒以上起動したままの場合、停止するようにします。sleep コマンドの引数を30 秒に変更してから、activeDeadlineSeconds:の行をコンテナに追加します。**
+**5. Job が 10 秒以上続く場合は終了することを確認します。まず、sleep コマンドを編集して 30 秒実行してから、activeDeadlineSeconds: エントリをコンテナに追加します。**
 
 ```
 student@setX-cp:~$ vim cronjob.yaml
 ```
 
-![chap6-7](/uploads/0a1b3715255bb178532c9e3ba12bc615/chap6-7.png)
+![chap6-7](./Chap6-6.png)
 
 [cronjob.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/cron-job-1.yaml)
 

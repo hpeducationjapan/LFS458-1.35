@@ -6,12 +6,12 @@ spec:
   schedule: "*/2 * * * *"
   jobTemplate:
     spec:
+      activeDeadlineSeconds: 10
       template:
         spec:
-          activeDeadlineSeconds: 10
           containers:
           - name: resting
-            image: busybox:1.30
+            image: busybox
             command: ["/bin/sleep"]
             args: ["30"]
           restartPolicy: Never
