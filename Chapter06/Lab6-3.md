@@ -132,7 +132,7 @@ student@setX-cp:~$ vim job.yaml
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-2.yaml)
 
 
-**10. Job を再作成します。Pod が合計5 つになるまで、2 つずつデプロイされるはずです。**
+**10. job を再度作成します。すべての 5 つが完了するまで、Pod が一度に2つデプロイされているのが表示されるはずです。**
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
@@ -149,15 +149,16 @@ sleepy-xjqnf   1/1     Running             0          5s
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   3/5           11s        11s
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+sleepy   Complete   5/5           23s        39s
+
 ```
 
-**11. 特定の秒数が経過した時点でJob を停止するパラメータを追加しましょう。activeDeadlineSeconds: を15 に設定します。起動して15 秒経ったら、Job と関連するすべてのPod が停止します。また、sleep コマンドの引数を5 に増やし、15 秒のうちに実行できるPod の数を減らしてみます（3 秒ならPod は5 回まで、5 秒ならPod は3 回まで実行できるはずです）。**
+**11. 特定の秒数後に Job を停止するパラメータを追加します。activeDeadlineSeconds: を 15 に設定します。Job とすべてのPod は、15 秒間実行すると終了します。また、スリープ引数を5に増やしてから、自分で期限切れにならないようにします。**
 ```
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-4](/uploads/ae8a138ce1addf033703943555b0d8ad/chap6-4.png)
+![chap6-4](./Chap6-4.png)
 
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-3.yaml)
 
