@@ -115,7 +115,7 @@ student@setX-cp:~$ kubectl create -f hog2.yaml
 deployment.apps/hog created 
 ```
 
-**11. Deployment の一覧を表示します。hog という同じ名前のDeployment が2 つ、それぞれ異なるnamespace で起動していることに注目しましょう。**
+**11. deployment を表示します。同じ名前 hog を持つものが異なる名前空間に 2 つあることに注意してください。また、ciliumdeployment には Pod がなく、要求されていないことに気付くかもしれません。小さいクラスタはこのオートスケーラーを介してCilium Pod を追加する必要がありません。**
 ```
 student@setX-cp:~$ kubectl get deployments --all-namespaces
 
@@ -127,22 +127,18 @@ low-usage-limit   hog                       1/1     1            1           26s
 low-usage-limit   limited-hog               1/1     1            1           5m11s
 ```
 
-**12. 他のターミナルで実行中のtop の出力内容を確認します。メモリの割り当てが完了した時点で、両方のhog Deployment がほぼ同じ量のリソースを利用しているはずです。各Deployment ごとの設定がnamespace のグローバルな設定を上書きしています。各ノードで次のような内容を出力しているでしょう。これはプロセッサー1 つと合計8G のメモリのうち12% を利用していることを示しています。**
+**12. 他のターミナルで実行されている top 出力を見てください。メモリが完全に割り当てられると、両方の hog deployment がほぼ同じ量のリソースを使用していることがわかります。Per-deployment 設定はグローバル名前空間設定をオーバーライドします。各ノードから 1 つずつ、次のような行が表示されるはずです。これは、合計8Gのシステムであれば、1つのプロセッサと約12 パーセントのメモリの使用を示しています。**
 <br>
 <br>
 25128 root 20 0 958532 954672 3180 R 100.0 11.7 0:52.27 stress  
 24875 root 20 0 958532 954800 3180 R 100.3 11.7 41:04.97 stress  
 
-**13. システムリソースを解放するため、2 つのDeployment hog を削除します。**
+**13. hog deployment を削除してシステムリソースを回復します。**
 ```
-student@setX-cp:~$ kubectl -n low-usage-limit delete deployment hog
+student@setX-cp:~$ kubectl -n low-usage-limit delete deployment hog limited-hog
 
 deployment.apps "hog" deleted
-```
-```
-student@setX-cp:~$ kubectl delete deployment hog
-
-deployment.apps "hog" deleted
+deployment.apps "limited-hog" deleted
 ```
 
 
