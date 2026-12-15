@@ -87,7 +87,7 @@ student@setX-cp:~$ vim job.yaml
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-1.yaml)
 
 
-**6. Job を再作成し、確認しましょう。COMPLETIONS が0/5 から始まることがわかるでしょう。**
+**6. Job を再度作成します。Job を表示するにつれて、COMPLETIONS が 0/5 として開始されることに注意してください。**
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
@@ -96,11 +96,11 @@ job.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get jobs.batch
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   0/5           5s         5s
+NAME     STATUS    COMPLETIONS   DURATION   AGE
+sleepy   Running   1/5           8s         8s
 ```
 
-**7. 起動中のPod を確認します。確認したタイミング次第で、出力内容は異なるかもしれません。**
+**7. 実行中のPod を表示します。ここでも、出力は入力の速度に応じて異なります。**
 ```
 student@setX-cp:~$ kubectl get pods
 
@@ -110,12 +110,12 @@ sleepy-zd692   1/1     Running     0          3s
 < 省略>
 ```
 
-**8. しばらく待ってから再度確認をすると、すべてのJob が完了しているはずです。確認ができたら、Job を削除します。**
+**8. 最終的には、すべてのジョブが完了しています。確認してからJobを削除します。**
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   5/5           26s        10m
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+sleepy   Complete   5/5           40s        57s
 ```
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
@@ -123,11 +123,11 @@ student@setX-cp:~$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
 ```
 
-**9. 再度YAML を編集しましょう。今回はparallelism: パラメータを追加します。Pod を一度に2 つずつデプロイするように2 に設定します。**
+**9. YAML を再度編集します。今回はparallelism: パラメータを追加します。2 に設定して、一度に 2 つの Pod がデプロイされるようにします。**
 ```
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-3](/uploads/e948bf0ae7753054d2d633b7940f91ef/chap6-3.png)
+![chap6-3](./Chap6-3.png)
 
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-2.yaml)
 

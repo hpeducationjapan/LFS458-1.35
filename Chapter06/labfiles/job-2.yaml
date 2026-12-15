@@ -13,4 +13,3 @@ spec:
         command: ["/bin/sleep"]
         args: ["3"]
       restartPolicy: Never
-
