@@ -113,7 +113,7 @@ I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory
 student@setX-cp:~$ vim hog.yaml
 ```
 
-![chap4-2](/uploads/9dcb0c5c0a4c6102605f83f2daf5fbe7/chap4-2.png)
+![chap4-2](./Chap4-2.png)
 
 [hog.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog-1.yaml)
 
