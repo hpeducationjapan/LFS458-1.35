@@ -1,21 +1,24 @@
-# 課題6.3: Job の利用
+# 課題6.3: Jobs の操作
 
-多くのAPI オブジェクトはデプロイすると起動し続けますが、特定の回数だけ実行したい場合にはJob、定期的に実行したい場合にはCronJob を利用することができます。
+ほとんどのAPI オブジェクトは、利用できるように継続するようにデプロイされていますが、特定の回数実行したいJobと呼ばれるものと、定期的に実行したいCronJob と呼ばれるものがあります。  <br>
+<br>
+<br>
 
-**[Job の作成]**
 
-**1. 3 秒sleep してから停止するコンテナを起動するJob を作成します。サンプルをコピーして使います。**
+**[Job を作成]**
+
+**1. 3 秒間スリープしてから停止するコンテナを実行するJobを作成します。サンプルをコピーして使います。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_06/job.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_06/job.yaml .
 
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-1](/uploads/cad7db1566ace19631b1205579d1e7e8/chap6-1.png)
+![chap6-1](./Chap6-1.png)
 
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-0.yaml)
 
 
-**2. Job を作成し、詳細を確認します。この例では3 秒以内にJob を確認し、完了後にもう一度確認します。入力のスピードによって異なる出力が表示される場合があります。**
+**2. Job を作成し、確認して詳細を表示します。例では、Job が 3 秒でチェックされ、その後に完了してから再度チェックされています。入力の速度に応じて異なる出力が表示される場合があります。**
 ```
 student@setX-cp:~$ kubectl create -f job.yaml
 
@@ -24,8 +27,8 @@ job.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get job
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   0/1           3s         3s
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+sleepy   Complete   1/1           10s        24s
 ```
 ```
 student@setX-cp:~$ kubectl describe jobs.batch sleepy
@@ -48,11 +51,11 @@ Pods Statuses:  0 Running / 1 Succeeded / 0 Failed
 ```
 student@setX-cp:~$ kubectl get job
 
-NAME     COMPLETIONS   DURATION   AGE
-sleepy   1/1           5s         17s
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+sleepy   Complete   1/1           10s        64s
 ```
 
-**3. Job の設定情報を確認しましょう。Job の実行方法を変更する3 つのパラメータがあり、これらは-o yaml オプションをつけると確認できます。backoffLimit、completions、parallelism の3 つです。次はこれらのパラメータを追加していきます。**
+**3. Job の構成情報を表示します。Job の実行方法に影響を与えるために使用できる3つのパラメータがあります。-o yaml を使用してこれらのパラメータを確認します。backoffLimit、completions、および parallelism を確認できます。これらのパラメータを次に追加します。**
 ```
 student@setX-cp:~$ kubectl get jobs.batch sleepy -o yaml
 
@@ -74,12 +77,12 @@ student@setX-cp:~$ kubectl delete jobs.batch sleepy
 job.batch "sleepy" deleted
 ```
 
-**5. YAML を編集します。completions: パラメータを追加し、5 に設定します。**
+**5. YAML を編集し、completions: パラメータを追加し、5 に設定します。**
 ```
 student@setX-cp:~$ vim job.yaml
 ```
 
-![chap6-2](/uploads/a46c6819dd2f4e9b45f53701c6c67eb1/chap6-2.png)
+![chap6-2](./Chap6-2.png)
 
 [job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-1.yaml)
 
