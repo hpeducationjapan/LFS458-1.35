@@ -3,16 +3,13 @@ kind: Deployment
 metadata:
   annotations:
     deployment.kubernetes.io/revision: "1"
-  creationTimestamp: null
   generation: 1
   labels:
     app: hog
   name: hog
-  selfLink: /apis/apps/v1/namespaces/default/deployments/hog
+  namespace: default
 spec:
-  progressDeadlineSeconds: 600
   replicas: 1
-  revisionHistoryLimit: 10
   selector:
     matchLabels:
       app: hog
@@ -23,7 +20,6 @@ spec:
     type: RollingUpdate
   template:
     metadata:
-      creationTimestamp: null
       labels:
         app: hog
     spec:
@@ -31,7 +27,7 @@ spec:
       - image: vish/stress
         imagePullPolicy: Always
         name: stress
-        resources: 
+        resources:
           limits:
             memory: "4Gi"
           requests:
@@ -43,4 +39,3 @@ spec:
       schedulerName: default-scheduler
       securityContext: {}
       terminationGracePeriodSeconds: 30
-status: {}
