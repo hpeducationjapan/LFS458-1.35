@@ -69,14 +69,14 @@ student@setX-cp:~$ vim hog.yaml
 
 
 
-**5. 今修正したファイルを利用してDeployment を置き換えます。**
+**5. 新しく編集されたファイルを使用してdeployment を置き換えます。**
 ```
 student@setX-cp:~$ kubectl replace -f hog.yaml
 
 deployment.apps/hog replaced
 ```
 
-**6. 修正内容が反映されていることを確認します。リソースの制限が表示されるはずです。**
+**6. 変更が行われたことを確認します。deployment はリソース制限を表示するはずです。**
 ```
 student@setX-cp:~$ kubectl get deployment hog -o yaml
 
@@ -90,7 +90,7 @@ student@setX-cp:~$ kubectl get deployment hog -o yaml
 < 省略>
 ```
 
-**7. hog コンテナのログを表示し、割り当てられたメモリの量を確認します。**
+**7. hog コンテナの stdio を表示します。割り当てられているメモリ容量に注意してください。**
 ```
 student@setX-cp:~$ kubectl get po
 
@@ -105,7 +105,7 @@ I1102 16:16:42.638972 1 main.go:26] Allocating "0" memory, in "4Ki" chunks, with
 I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory 
 ```
 
-**8. コントロールプレーンノードとセカンドノードの両方にアクセスするため、2 つ目のターミナルと3 つ目のターミナルを開きます。リソースの利用状況を見るためにtop コマンドを実行します。この時点では、異常なリソース利用はないはずです。dockerd とtop がほぼ同量のリソースを利用していることがわかるでしょう。一方、stress コマンドは特筆するほどのリソースを利用していません。。kubectl get events を使って、消費量のリソースが多すぎる場合に、Pod が追い出されているかどうかを確認して下さい。**
+**8. 2 番目と 3 番目のターミナルを開いて、コントロールプレーンとワーカーノードの両方にアクセスします。topを実行してリソース使用を表示します。この時点では異常なリソース使用は表示されないはずです。ontainerd と top プロセスは同じ量のリソースを使用しているはずです。stress コマンドは十分なリソースを使用していないため、表示されるべきではありません。kubectl get events を使用して、リソースが多すぎる場合にPodが排出されているかどうかを確認します。**
 
 **9. hog 設定ファイルを修正します。stress がCPU とメモリを消費するように引数を追加します。args: の行のインデント幅をresources: の行のインデント幅と揃えます。**
 ```
