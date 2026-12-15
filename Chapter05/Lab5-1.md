@@ -2,9 +2,10 @@
 
 **概要**
 
-kubectl はKubernetes のAPI 呼び出しを行うコマンドラインツールです。適切なTLS キーを利用すると、golang クライアントやcurl でのAPI 呼び出しが可能になります。kube-apiserver へのAPI 呼び出しにより、PodSpec などの対象状態の取得や設定ができます。リクエストが新しい状態を示していれば、Kubernetes Control Plane は、オブジェクトの現在の状態と設定した状態が一致するまでクラスタを更新します。最終的な状態によっては、複数のリクエストが必要となる可能性があります。例えば、ReplicaSet を削除する場合、まずレプリカ数を0 に設定してから、ReplicaSet を削除します。  
-API リクエストはJSON 形式で情報を渡す必要があります。kubectl はAPI リクエストを行う際に、.yamlファイルをJSON に変換します。API リクエストには設定が多くありますが、Pod(コンテナ) をデプロイする際にapiVersion、kind、metadata、specの設定が必須です。spec のフィールドは作成するオブジェクトに依存します。  
-まずは、kube-apiserver へのリモートアクセスを設定してから、API の他の部分をさらに見ていきます。  
+Kubernetes API を使用すると、kubectl があなたに代わって API 呼び出しを行います。適切な TLS キーを使用すると、curlを実行し、golang クライアントも使用できます。kube-apiserver への呼び出しは、PodSpec または目的の状態を取得または設定します。リクエストが新しい状態を表す場合、Kubernetes Control Plane は、現在の状態が指定された状態と一致するまで、クラスタを更新します。いくつかの終了状態には複数のリクエストが必要な場合があります。たとえば、ReplicaSet を削除するには、最初にレプリカの数をゼロに設定し、その後、ReplicaSet を削除します。  <br>
+API リクエストは JSON として情報を渡す必要があります。kubectl は API リクエストを行う際に .yaml を JSON に変換します。API リクエストには多くの設定がありますが、apiVersion、kind、metadata、および spec 設定を含める必要があり、デプロイするコンテナの種類を宣言します。spec フィールドは、作成されるオブジェクトに依存します。  <br>
+kube-apiserver へのリモートアクセスを設定してから、API のさらに多くを探索します。  <br>
+  
 
 **1. まずホームディレクトリに戻りkubectl 設定ファイルを確認します。3 つの証明書とAPI サーバアドレスを利用します。**
 ```
