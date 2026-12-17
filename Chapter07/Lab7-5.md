@@ -1,16 +1,17 @@
-# 課題7.5: ローリングアップデートとロールバック
+# 課題7.5: DaemonSet を使用したロールアウトおよびロールバック
 
-マイクロサービスの利点の 1 つは、クライアントリクエストに応答し続けながらもコンテナを置き換えたりアップグレードできることです。前のコンテナを削除したときにコンテナをアップグレードする OnDelete 設定を利用し、その後に、ローリングアップデートを即時開始する RollingUpdate 機能も利用します。  
+マイクロサービスの利点の1つは、クライアントリクエストへの応答を継続しながらコンテナを置き換えて更新できることです。先行者が削除されたときにコンテナをアップグレードする OnDelete 設定を使用します。  <br>
+
+<br>
 
 
-**nginx のバージョン**
+**nginx バージョン**
 
-nginx ソフトウェアは、Kubernetes のアップデートとは異なるタイムラインに則ってアップデートされます。演習で古いバージョンを使用している場合、新しいデフォルトバージョンを利用してください。nginx のバージョンは次のコマンドで閲覧できます：  
-```
-student@setX-cp:~$ sudo crictl image ls | grep nginx
-```
+nginx ソフトウェアは Kubernetes から区別されたタイムラインで更新されます。ラボに古いバージョンが表示されている場合は、現在のデフォルトを使用してから、新しいバージョンを使用してください。バージョンはこのコマンドで確認できます：sudo docker image ls nginx  <br>
+<br>
+<br>
 
-**1. まず、前述のセクションで作成したDaemonSet の現在のupdateStrategy の設定を確認します。**
+**1. 前のセクションで作成した DaemonSet の現在の updateStrategy 設定を表示することから始めます。**
 ```
 student@setX-cp:~$ kubectl get ds ds-one -o yaml | grep -A 4 Strategy
 
@@ -21,7 +22,7 @@ student@setX-cp:~$ kubectl get ds ds-one -o yaml | grep -A 4 Strategy
   type: RollingUpdate
 ```
 
-**2. OnDelete アップデートストラテジを使うようにオブジェクトを編集します。これにより、Pod のいくつかを手動で強制終了できるようになり、それらが再作成されたら、イメージを更新します。**
+**2. オブジェクトを編集してOnDelete更新戦略を使用させます。これにより、Pod の一部を手動で終了できるようになり、再作成時に更新されたイメージで実行されます。**
 ```
 student@setX-cp:~$ kubectl edit ds ds-one
 
@@ -34,21 +35,21 @@ status:
 ....
 ```
 
-**3. nginx サーバの新しいバージョンを利用するようにDaemonSet を更新しましょう。今回はedit コマンドではなくset コマンドを利用します。バージョンは1.16.1-alpine に設定します。**
+**3. DaemonSetを新しいバージョンの nginx サーバーを使用するように更新します。今回は edit の代わりに set コマンドを使用します。バージョンを1.26.1-alpineに設定します。**
 ```
-student@setX-cp:~$ kubectl set image ds ds-one nginx=nginx:1.16.1-alpine
+student@setX-cp:~$ kubectl set image ds ds-one nginx=nginx:1.26.1-alpine
 
 daemonset.apps/ds-one image updated
 ```
 
-**4. 前述のセクションで確認したPod のImage: パラメータは変わっていないことを確認します。**
+**4.  前のセクションで確認した Image: パラメータが Pod に対して変更されていないことを確認します。**
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-b1dcv |grep Image:
 
-Image: nginx:1.15.1
+Image: nginx:1.22.1
 ```
 
-**5. Pod を削除します。代わりのPod が起動するまで待ち、もう一度バージョンを確認します。**
+**5. Pod を削除します。置き換え Pod が実行されるのを待機してからバージョンを確認します。**
 ```
 student@setX-cp:~$ kubectl delete pod ds-one-b1dcv
 
@@ -64,17 +65,17 @@ ds-one-z31r4   1/1     Running   0          4m8s
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-xc86w |grep Image:
 
-Image: nginx:1.16.1-alpine
+Image: nginx:1.26.1-alpine
 ```
 
-**6. 古い方のPod で実行しているイメージを確認します。バージョンはまだ1.15.1 と表示されるはずです。**
+**6.  古い Pod 上で実行されているイメージを表示します。まだバージョン1.22.1 を表示するはずです。**
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-z31r4 |grep Image:
 
-Image: nginx:1.15.1
+Image: nginx:1.22.1
 ```
 
-**7. DaemonSet の変更履歴を確認します。2 件の履歴があるはずです。change-cause アノテーションを使っていなかったので、なぜこのオブジェクトを更新したのかわからなくなっています。**
+**7. DaemonSet の変更履歴を表示します。2つのリビジョンがリストされているのが表示されるはずです。change-cause annotationを追加しなかったため、オブジェクトが更新された理由が表示されませんでした。**
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-one
 
@@ -84,7 +85,7 @@ REVISION  CHANGE-CAUSE
 2         <none>
 ```
 
-**8. DaemonSet のそれぞれのバージョンの設定を確認します。2 つの出力内容の違いはImage: の行のみのはずです。**
+**8.  DaemonSet の異なるバージョンの設定を表示します。Image: 行が 2 つの出力間の唯一の違いであるはずです。**
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-one --revision=1
 
@@ -93,7 +94,7 @@ Pod Template:
   Labels:       system=DaemonSetOne
   Containers:
    nginx:
-    Image:      nginx:1.15.1
+    Image:      nginx:1.22.1
     Port:       80/TCP
     Host Port:  0/TCP
     Environment:        <none>
@@ -104,11 +105,11 @@ Pod Template:
 student@setX-cp:~$ kubectl rollout history ds ds-one --revision=2
 
 ....
-Image: nginx:1.16.1-alpine
+Image: nginx:1.26.1-alpine
 .....
 ```
 
-**9. kubectl rollout undo を利用してDaemonSet を過去のバージョンに戻しましょう。まだOnDelete 機能を利用しているので、Pod に変更はないはずです。**
+**9. kubectl rollout undo を使用して、DaemonSet を以前のバージョンに戻します。まだ OnDelete 戦略を使用しているため、Pod に変更はないはずです。**
 ```
 student@setX-cp:~$ kubectl rollout undo ds ds-one --to-revision=1
 
@@ -117,10 +118,10 @@ daemonset.apps/ds-one rolled back
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-xc86w |grep Image:
 
-Image: nginx:1.16.1-alpine 
+Image: nginx:1.26.1-alpine 
 ```
 
-**10. Pod を削除し、代わりのPod が作成されるのを待ってから、もう一度イメージのバージョンを確認しましょう。**
+**10. Pod を削除して、置き換えの生成を待機してからイメージバージョンを確認します。**
 ```
 student@setX-cp:~$ kubectl delete pod ds-one-xc86w
 
@@ -137,17 +138,17 @@ ds-one-z31r4   1/1     Running     0          28m
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-qc72k |grep Image:
 
-Image: nginx:1.15.1
+Image: nginx:1.22.1
 ```
 
-**11. DaemonSet の詳細を確認します。イメージがv1.15.1 と表示されるはずです。**
+**11.  DaemonSet の詳細を表示します。イメージは出力には v1.22.1 である必要があります。**
 ```
 student@setX-cp:~$ kubectl describe ds |grep Image:
 
-Image: nginx:1.15.1
+Image: nginx:1.22.1
 ```
 
-**12. DaemonSet の現在の設定をYAML で出力します。。updateStrategy: のtype: を探します。**
+**12. DaemonSet の現在の設定を YAML 出力で表示します。updateStrategy:とtype:を探します**
 ```
 student@setX-cp:~$ kubectl get ds ds-one -o yaml
 
@@ -162,13 +163,13 @@ status:
 .....
 ```
 
-**13. アップデートポリシーをRollingUpdate に設定して、新しいDaemonSet を作成しましょう。まずは新しい設定ファイルを生成します。**
+**13. 新しい DaemonSet を作成し、今回は更新ポリシーを RollingUpdate に設定します。新しい設定ファイルを生成することから始めます。**
 ```
 student@setX-cp:~$ kubectl get ds ds-one -o yaml > ds2.yaml
 ```
 (テキストでは  --export  をつけていてこのバージョンではエラーになります。)　　
 
-**14. ファイルを修正します。名前を ds-two に、 42 行目あたりのアップデートストラテジをデフォルトのRollingUpdate に変更します。**
+**14. ファイルを編集します。名前を変更して、更新戦略をデフォルトのRollingUpdateに戻します。**
 ```
 student@setX-cp:~$ vim ds2.yaml
 
