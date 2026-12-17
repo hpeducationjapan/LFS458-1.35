@@ -13,7 +13,7 @@ student@setX-cp:~$ cp rs.yaml ds.yaml
 student@setX-cp:~$ vim ds.yaml
 ```
 
-![chap7-2](/uploads/64cb53689fa1b623f8737e19e53e9a46/chap7-2.png)
+![chap7-3](./Chap7-3.png)
 
 [ds.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/ds.yaml)
 
