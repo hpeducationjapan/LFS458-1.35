@@ -2,21 +2,21 @@
 
 まずNFS サーバーを展開します。テスト後、コンテナがクレームできるように永続NFSボリュームを作成します。  
 
-**1. コントロールプレーンノードにNFS サーバをインストールしましょう。**
+**1. コントロールプレーンノードにNFS サーバをインストールします。**
 ```
 student@setX-cp:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
 
 < 省略>
 ```
 
-**2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
+**2. 共有するディレクトリを作成して入力します。また、/tmp/ と同様のアクセス許可を付与します。**
 ```
 student@setX-cp:~$ sudo mkdir /opt/sfw
 student@setX-cp:~$ sudo chmod 1777 /opt/sfw/
 student@setX-cp:~$ sudo bash -c 'echo software > /opt/sfw/hello.txt'
 ```
 
-**3. NFS サーバの設定ファイルを編集し、新規に作成したディレクトリを共有するようにしましょう。ここでは、どこからでもディレクトリを共有できるようにします。後からsnoop などのネットワーク監視ツールを利用してリクエストを確認し、このディレクトリへのアクセスを限定するこもが可能です。**
+**3. NFS サーバーファイルを編集して、新しく作成されたディレクトリを共有します。この場合、すべてでディレクトリを共有します。後のステップでsnoop を使用して、インバウンドリクエストを確認し、ファイルをより狭い範囲に更新できます。**
 ```
 student@setX-cp:~$ sudo vim /etc/exports
 
@@ -25,7 +25,7 @@ student@setX-cp:~$ sudo vim /etc/exports
 /opt/sfw/ *(rw,sync,no_root_squash,subtree_check)
 ```  
 
-**4. /etc/exportsの設定の変更を反映します。**
+**4. /etc/exportsを再度読み込みます。**
 ```
 student@setX-cp:~$ sudo exportfs -ra
 ```
@@ -52,21 +52,21 @@ total 4
 -rw-r--r-- 1 root root 9 Sep 28 17:55 hello.txt 
 ``` 
 
-**6. コントロールプレーンノードでPersistentVolume を作成するためのYAML ファイルを作成しましょう。マスタノードのホスト名と先ほど作成したディレクトリを利用します。YAML ファイルの構文確認しか行われないので、間違った名前やディレクトリを指定してもエラーは発生しません。ただし、設定に間違いのあるPersistentVolume を利用しようとするPod は起動に失敗します。また、現時点でaccessModes は実際にはアクセス制御を行わず、Label として利用されることに注意しましょう。**
+**6. コントロールプレーンノードに戻り、kind, PersistentVolume というオブジェクトの YAML ファイルを作成します。cp サーバーのホスト名と前のステップで作成したディレクトリを使用します。構文のみがチェックされ、不正な名前またはディレクトリはエラーを生成しません。ただし、リソースを使用するPodは開始しません。accessModes は現在実際のアクセスに影響を与えず、通常はラベルとして使用されます。**
 
 **コントロールプレーンノードで実施**
 
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/PVol.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/PVol.yaml .
 
 student@setX-cp:~$ vim PVol.yaml
 ```
-![chap8-6](/uploads/8cd950f5be50a11755f5105b4e5e62c3/chap8-6.png)
+![chap9-6](./Chap9-6.png)
 
-[PVol.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/PVol-0.yaml)
+[PVol.yaml](./labfiles/PVol-0.yaml)
 
 
-**7. PersistentVolume を作成し、作成できたことを確認しましょう。**
+**7.  永続ボリュームを作成し、その作成を確認します。**
 ```
 student@setX-cp:~$ kubectl create -f PVol.yaml
 
@@ -81,6 +81,6 @@ pvvol-1   1Gi        RWX            Retain           Available                  
 
 以上  
 
-[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-3.md)
+[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-3.md)
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
