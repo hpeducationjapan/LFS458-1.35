@@ -376,15 +376,18 @@ student@setX-cp:~$ vim PVol.yaml
 
 [PVol.yaml](./labfiles/PVol-1.yaml)
 
+**[Recycle リクレームポリシー]**
+Recycle リクレームポリシーが廃止予定であることを認識しています。推奨されるアプローチは、代わりに 動的プロビジョニングを使用することです。このポリシーは教育目的で含まれています。これは依然として一部の既存の環境で遭遇するためです。  <br>
 
-**31. namespace にLimitRange を追加します。以前利用したLimitRange を利用します。**
+
+**31. LimitRange を namespace に追加し、永続ボリュームと永続ボリュームクレームを再度作成しようとします。前に使用したLimitRange を使用できます。**
 ```
 student@setX-cp:~$ kubectl -n small create -f low-resource-range.yaml
 
 limitrange/low-resource-range created
 ```
 
-**32. namespace の設定を確認しましょう。クォータとリソースリミットの両方が表示されるはずです。**
+**32. namespace の設定を表示します。クォータとリソース制限の両方が表示される必要があります。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
@@ -396,7 +399,7 @@ Resource Limits
  Container  memory    -    -    100Mi            500Mi          -
 ```
 
-**33. PV を再作成し、Reclaim Policy がRecycle であることを確認します。**
+**33. 永続ボリュームを再度作成します。リソースを表示します。Reclaim Policy は Recycle であることに注意してください。**
 ```
 student@setX-cp:~$ kubectl -n small create -f PVol.yaml
 
@@ -411,21 +414,21 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      ...
 pvvol-1   1Gi        RWX            Recycle          Available   ...
 ```
 
-**34. PV とPVC の再作成を試みましょう。クォータは、リソースリミットもある場合のみ有効です。**
+**34. PersistentVolumeClaim を再度作成しようとします。リクエストが拒否されます。これは、定義された storage quota を超えているためです。これは、指定されたstorage request に基づいて適用されます。**
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 
 Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumeclaims "pvc-one" is forbidden: exceeded quota: storagequota, requested: requests.storage=200Mi, used: requests.storage=0, limited: requests.storage=100Mi
 ```
 
-**35. resourcequota を編集し、requests.storage を500Mi に増やしましょう。**
+**35. resourcequota を編集して、requests.storage を 500Mi に増やします。**
 ```
 student@setX-cp:~$ kubectl -n small edit resourcequota
 ```
-![chap8-13](/uploads/534f686ded953021cd94462ccd87d06a/chap8-13.png)
+![chap9-13](./Chap9-13.png)
 
 
-**36. PVC を再作成してみましょう。今回は成功するはずです。次に、Deployment を再作成します。**
+**36. pvc を再度作成します。今回は機能する必要があります。次にdeployment を再度作成します。**
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 
@@ -437,14 +440,14 @@ student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
 deployment.apps/nginx-nfs created
 ```
 
-**37. namespace の設定を確認しましょう。**
+**37. namespace の設定を表示します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
 < 省略>
 ```
 
-**38. Deployment を削除しましょう。それからPV とPVC の状態を確認します。**
+**38. deployment を削除します。pv と pvc のステータスを表示します。**
 ```
 student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
 
@@ -463,7 +466,7 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           ..
 pvvol-1   1Gi        RWX            Recycle          Bound    small/pvc-one   ...
 ```
 
-**39. PVC を削除し、PV の状態を確認しましょう。Available と表示されているはずです。**
+**39. pvc を削除し、pv のステータスを確認します。Available として表示する必要があります。**
 ```
 student@setX-cp:~$ kubectl -n small delete pvc pvc-one
 
@@ -476,7 +479,7 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORA..
 pvvol-1   1Gi        RWX            Recycle          Available                ...
 ```
 
-**40. PV を削除し、この演習で作成したリソースをすべて削除したことを確認しましょう。**
+**40. pv とこのラボの際に作成されたその他のリソースをすべて削除します。**
 ```
 student@setX-cp:~$ kubectl delete pv pvvol-1
 
@@ -486,6 +489,6 @@ persistentvolume "pvvol-1" deleted
 
 以上
 
-[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-5.md)
+[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-5.md)
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
