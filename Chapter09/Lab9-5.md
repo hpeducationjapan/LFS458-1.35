@@ -93,28 +93,28 @@ student@setX-cp:˜$ vim pod-sc.yaml
 [pod-sc.yaml](./labfiles/pod-sc.yaml)
 
 
-**8. ファイルを使用してポッドを作成します。**
+**8. ファイルを使用して pod を作成します。**
 ```
 student@setX-cp:˜$ kubectl create -f pod-sc.yaml
 
 pod/web-server created
 ```
 
-**9. 新しいファイルを作成し、ポッド内にコピーします。**
+**9. 新しいファイルを作成して、pod にコピーします。**
 ```
 student@setX-cp:˜$ echo "Welcome to the demo of storage class" > index.html
 
 student@setX-cp:˜$ kubectl cp index.html web-server:/usr/share/nginx/html
 ```
 
-**10. ファイルはnginxサーバーのデフォルトの場所にコピーされました。コンテナの一時的な読み取り/書き込みレイヤーの代わりに、PVを使用しているため、ファイルはNFSサーバーに保存されます。**
+**10. ファイルは nginx サーバーのデフォルトの場所にコピーされました。コンテナの一時的な読み書き可能層ではなく、PVを使用したため、ファイルはNFS サーバーに保存されます。**
 ```
 student@setX-cp:˜$ ls -l /opt/sfw/default-pvc-one-pvc-<Hit the Tab key>
 
 -rw-rw-r-- 1 student student 37 Jan 8 13:08 index.html
 ```
 
-**11. ポッド、ボリューム要求を削除してクリーンアップします。**
+**11. pod と volume claim を削除してクリーンアップします。**
 ```
 student@setX-cp:˜$ kubectl delete pod/web-server pvc/pvc-one
 
