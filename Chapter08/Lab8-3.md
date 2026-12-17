@@ -20,7 +20,7 @@ kubectl kustomize
 
 **2. ディレクトリ構造を作成し、リソースファイルを適切なディレクトリにコピーします。**
 ```
-student@setX-cp:˜$ mkdir-p myapp/base myapp/overlays/dev myapp/overlays/prod
+student@setX-cp:˜$ mkdir -p myapp/base myapp/overlays/dev myapp/overlays/prod
 
 student@setX-cp:~$  tree myapp
 
@@ -144,7 +144,7 @@ student@setX-cp:~$ kubectl kustomize myapp/overlays/prod
 
 **10. 検証されたら、kubectl と-k オプションを使用して構成をクラスタに適用できます。**
 ```
-student@setX-cp:~$ kubectl apply-k myapp/base/
+student@setX-cp:~$ kubectl apply -k myapp/base/
 
 
 service/lf-myapp created
@@ -169,7 +169,7 @@ replicaset.apps/lf-myapp-5b68c7d779 1       1       1     3m23s
 
 **12. 同様に、残りの構成にもパッチを適用できます。**
 ```
-student@setX-cp:~$ kubectl apply-k myapp/overlays/dev/
+student@setX-cp:~$ kubectl apply -k myapp/overlays/dev/
 
 service/dev-lf-myapp created
 deployment.apps/dev-lf-myapp created
@@ -179,7 +179,7 @@ deployment.apps/dev-lf-myapp created
 
 **14. リソースを削除してクリーンアップします。**
 ```
-student@setX-cp:~$ kubectl delete-k myapp/overlays/dev/
+student@setX-cp:~$ kubectl delete -k myapp/overlays/dev/
 
 service "dev-lf-myapp" deleted from default namespace
 deployment.apps "dev-lf-myapp" deleted from default namespace
