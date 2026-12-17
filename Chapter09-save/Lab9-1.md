@@ -23,7 +23,7 @@ student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_10/nginx-one.yaml .
 
 student@setX-cp:~$ vim nginx-one.yaml
 ```
-![chap9-4](/uploads/2cc1cde8f5ee709e95dd1813f0bf8da2/chap9-4.png)
+![chap9-1](/uploads/2cc1cde8f5ee709e95dd1813f0bf8da2/chap9-4.png)
 
 [nginx-one.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/labfiles/nginx-one-0.yaml)
 

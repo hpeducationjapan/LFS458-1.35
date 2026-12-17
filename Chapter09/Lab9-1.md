@@ -13,7 +13,7 @@ Volume は Pod 内のコンテナがアクセスできるディレクトリで�
 ConfigMap にデータを取り込む方法は3 つあります: リテラル値から、ファイルから、そしてディレクトリから取り込むことが可能です。  <br>
 <br>
 
-**1. データに色を含むConfigMap を作成しましょう。ConfigMap に取り込むためのファイルを作成します。まず、primary というディレクトリを作成し、4 つのファイルを作成します。次に、ホームディレクトリ内にあなたが好きな色を含むファイルを作成します。例では"blue" です。**
+**1. プライマリカラーを含む ConfigMap を作成します。ConfigMap に取り込むファイルの一連を作成します。まず、primary ディレクトリを作成し、4 つのファイルで入力します。次に、ホームディレクトリに好きな色のファイルを作成します。**
 
 ```
 student@setX-cp:~$ mkdir primary
@@ -25,14 +25,17 @@ student@setX-cp:~$ echo "known as key" >> primary/black
 student@setX-cp:~$ echo blue > favorite
 ```
 
-**2. 作成したファイルとリテラル値を含むConfigMap を作成します。**
+**2. これで、作成したファイルを使用してConfigMap を作成し、コマンドラインからのリテラル値を使用して入力します。**
 ```
-student@setX-cp:~$ kubectl create configmap colors --from-literal=text=black --from-file=./favorite --from-file=./primary/
+student@setX-cp:~$ kubectl create configmap colors \
+--from-literal=text=black \
+--from-file=./favorite \
+--from-file=./primar
 
 configmap/colors created
 ```
 
-**3. ConfigMap が保存されていることを確認します。まずyaml フォーマットで出力し、内容を確認します。-o json オプションを使ってjson フォーマットで出力することも可能です。**
+**3. クラスタ内のデータがどのように構成されているかを表示します。yamlフォーマットを使用し、次にjson 出力タイプを使用してフォーマットを確認します。**
 ```
 student@setX-cp:~$ kubectl get configmap colors
 
@@ -60,15 +63,15 @@ kind: ConfigMap
 < 省略>
 ```
 
-**4. 次に、ConfigMap を利用するPod を作成しましょう。サンプルをコピーします。ここでは環境変数ilike にConfigMap のデータを設定しています。**
+**4. これで、ConfigMap を使用する Pod を作成できます。この場合、特定のパラメーターが環境変数として定義されています。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/simpleshell.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/simpleshell.yaml .
 
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap8-1](/uploads/636b15c471c45cc0dce6eefcc42f19f9/chap8-1.png)
+![chap9-1](./Chap9-1.png)
 
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-0.yaml)
+[simpleshell.yaml]()
 
 
 **5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
