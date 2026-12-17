@@ -30,9 +30,7 @@ student@setX-cp:~$ vim storage-quota.yaml
 [storage-quota.yaml](./labfiles/storage-quota-0.yaml)
 
 
-**3. small というnamespace を新規作成しましょう。新しいクォータを適用する前のnamespace の情報を確認しましょう。**
-
-namespace は、正式名の「namespace」もしくは略称の「ns」で指定できます。  
+**3. small という新しい namespace を作成します。新しいクォータを実行する前に namespace 情報を表示します。ダブルダッシュ --namespace の長い名前か、ニックネーム ns がリソースで機能します**
 ```
 student@setX-cp:~$ kubectl create namespace small
 
@@ -51,9 +49,9 @@ No resource quota.
 No LimitRange resource.
 ```
 
-**4. small namespace 内に新しいPV とPVC を作成しましょう。**
+**4. small namespace で新しい pv と pvc を作成します。**
 ```
-student@setX-cp:~$ kubectl -n small create -f PVol.yaml
+student@setX-cp:~$ kubectl create -f PVol.yaml
 
 persistentvolume/pvvol-1 created
 ```
@@ -63,14 +61,14 @@ student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 persistentvolumeclaim/pvc-one created
 ```
 
-**5. small namespace にリソース制限を設定します。**
+**5. 新しいリソースクォータを作成して、このオブジェクトをsmall namespace に配置します。**
 ```
 student@setX-cp:~$ kubectl -n small create -f storage-quota.yaml
 
 resourcequota/storagequota created
 ```
 
-**6. small namespace のクォータが存在することを確認します。先の手順で同じコマンドを実行したときの出力と比較しましょう。**
+**6. small namespace にクォータがあることを確認します。出力を上記の同じコマンドと比較します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
@@ -91,19 +89,19 @@ No resource limits.
 ※pvc.yamlでpvcの容量は200MiにしているのでUsed=200Mi
 ```
 
-**7. nfs-pod.yamlファイルからnamespace の行を削除しましょう。11 行目辺りにあるはずです。これにより、コマンドラインで他のnamespace を指定することが可能になります。**
+**7. nfs-pod.yaml ファイルから namespace 行を削除します。行 11 付近にあります。これにより、コマンドラインで他の namespaceを渡すことができます。**
 ```
 student@setX-cp:~$ vim nfs-pod.yaml
 ```
 
-**8. 再度コンテナを作成しましょう。**
+**8. コンテナを再度作成します。**
 ```
 student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
 
 deployment.apps/nginx-nfs created
 ```
 
-**9. Deployment を確認し、Pod が設定通り起動しているか確認しましょう。**
+**9. デプロイメントに実行中のPod があるかどうかを判断します。**
 ```
 student@setX-cp:~$ kubectl -n small get deploy
 
@@ -116,7 +114,7 @@ student@setX-cp:~$ kubectl -n small describe deploy nginx-nfs
 < 省略>
 ```
 
-**10. Pod が準備完了な状態であるかを確認しましょう。**
+**10. Pod が準備できているかどうかを確認します。**
 ```
 student@setX-cp:~$ kubectl -n small get pod
 
@@ -124,7 +122,7 @@ NAME                         READY   STATUS    RESTARTS   AGE
 nginx-nfs-2854978848-g3khf   1/1     Running   0          37s  
 ```
 
-**11. Pod が起動し、NFS Volume がマウントされていることを確認しましょう。-n オプションの引数としてNamespace 名を指定すれば、Pod 名の指定にTab 補完が利用できます。**
+**11. Pod が実行中で、マウントされた NFS ボリュームを使用していることを確認します。namespace を最初に渡すと、Tab は Pod名を自動補完します。**
 ```
 student@setX-cp:~$ kubectl -n small describe pod nginx-nfs-2854978848-g3khf
 
@@ -136,7 +134,7 @@ Namespace:    small
 < 省略>
 ```
 
-**12. small namespace のクォータとストレージ使用量を確認しましょう。**
+**12. namespace のクォータ使用量を表示します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
@@ -151,7 +149,7 @@ Resource Quotas
 No resource limits.
 ```
 
-**13. ホスト上の/opt/sfwディレクトリ内に300M のファイルを作成し、ストレージ使用量を再度確認しましょう。NFS 共有ディレクトリ内のストレージ使用量は、namespace 内でのストレージ使用量に影響しないことに注目しましょう。**
+**13. ホストの /opt/sfw ディレクトリ内に 300M ファイルを作成し、クォータの使用状況をもう一度確認します。NFS では、共有のサイズはデプロイメントに対してカウントされないことに注意してください。**
 ```
 student@setX-cp:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
 
@@ -180,7 +178,7 @@ student@setX-cp:~$ du -h /opt/
 341M     /opt/
 ```
 
-**14. 次に、Deployment がクォータ以上のストレージを要求した場合について説明します。まずは既存のDeployment を削除しましょう。**
+**14. デプロイメントがクォータ以上を要求したときに何が起こるかを説明します。既存のデプロイメントをシャットダウンすることから始めます。**
 ```
 student@setX-cp:~$ kubectl -n small get deploy
 
@@ -193,7 +191,7 @@ student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
 deployment.apps "nginx-nfs" deleted 
 ```
 
-**15. Pod が停止したら、namespace のストレージ使用量を再度確認しましょう。Pod が削除された時点では、ストレージの削除が行われなかったことがわかります。**
+**15. Pod がシャットダウンした後、namespace のリソース使用状況をもう一度表示します。Pod がシャットダウンされたときにストレージがクリーンアップされなかったことに注意してください。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
@@ -206,7 +204,7 @@ Resource Quotas
  requests.storage        200Mi  500Mi
 ```
 
-**16. PVC を削除し、PVC が利用していたPV を確認してみましょう。RECLAIM POLICY とSTATUS を確認しましょう。**
+**16. pvc を削除し、それが使用していた pv を確認します。RECLAIM POLICY と STATUS に注意してください。**
 ```
 student@setX-cp:~$ kubectl -n small get pvc
 
@@ -225,11 +223,11 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM           
 pvvol-1   1Gi        RWX            Retain           Released   small/pvc-one                           44m
 ```
 
-**17. 動的プロビジョニングしたストレージはStorageClass のReclaimPolicy を利用します。ReclaimPolicy にはDelete、Retain、ストレージの種類によってはRecycle が設定できます。手動で作成したPV は、作成時に指定がなければ、デフォルトでRetain が設定されます。デフォルトのストレージポリシーはストレージを保持(Retain) し、データの復元を可能にします。ストレージポリシーを変更するために、まずPV 設定のYAML 出力を確認しましょう。**
+**17. 動的にプロビジョニングされたストレージはStorageClass の ReclaimPolicy を使用します。これは Delete, Retain, またはこれらの一部のタイプでRecycle である可能性があります。手動で作成された永続ボリュームは、作成時に別の設定がない限り、デフォルトで Retain です。デフォルトのストレージポリシーは、データの回復を可能にするためにストレージを保持することです。これを変更するには、まずyaml 出力を表示します。**
 ```
 student@setX-cp:~$ kubectl get pv/pvvol-1 -o yaml
 ```
-![chap8-10](/uploads/b675574faad5d8fd1db9fc57556980f1/chap8-10.png)
+![chap8-10](./Chap9-10.png)
 
 
 **18. 現時点ではオブジェクトを削除し、再作成する必要があります。削除プラグインは現在開発中です。まず、Retain ポリシーを利用するVolume を再作成しましょう。**
