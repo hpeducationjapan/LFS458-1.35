@@ -90,7 +90,7 @@ student@setX-cp:˜$ vim pod-sc.yaml
 
 ![chap9-15](./Chap9-15.png)
 
-[pod-sc.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/pod-sc.yaml)
+[pod-sc.yaml](./labfiles/pod-sc.yaml)
 
 
 **8. ファイルを使用してポッドを作成します。**
