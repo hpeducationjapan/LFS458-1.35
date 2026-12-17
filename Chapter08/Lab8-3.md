@@ -153,6 +153,9 @@ deployment.apps/lf-myapp created
 
 **11. リソースが正しくデプロイされたこと、および kustomization.yaml に従ってメタデータが注入されたことを確認します。**
 ```
+student@setX-cp:~$ kubectl get all -l company=linux-foundation
+
+
 NAME                          READY STATUS  RESTARTS AGE
 pod/lf-myapp-5b68c7d779-ngsq4 1/1   Running 0        3m23s
 
