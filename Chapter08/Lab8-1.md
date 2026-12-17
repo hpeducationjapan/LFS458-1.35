@@ -10,173 +10,226 @@ Helm をインストールする方法がいくつかあります。最新バー
 **[Helm のインストール]**
 <br>
 <br>
-**1. データに色を含むConfigMap を作成しましょう。ConfigMap に取り込むためのファイルを作成します。まず、primary というディレクトリを作成し、4 つのファイルを作成します。次に、ホームディレクトリ内にあなたが好きな色を含むファイルを作成します。例では"blue" です。**
+
+**1. コントロールプレーン ノードで wget を使用して圧縮された tar ファイルをダウンロードします。様々なバージョンはhttps://github.com/helm/helm/releases/で見つけることができます。**
 
 ```
-student@setX-cp:~$ mkdir primary
-student@setX-cp:~$ echo c > primary/cyan
-student@setX-cp:~$ echo m > primary/magenta
-student@setX-cp:~$ echo y > primary/yellow
-student@setX-cp:~$ echo k > primary/black
-student@setX-cp:~$ echo "known as key" >> primary/black
-student@setX-cp:~$ echo blue > favorite
-```
-
-**2. 作成したファイルとリテラル値を含むConfigMap を作成します。**
-```
-student@setX-cp:~$ kubectl create configmap colors --from-literal=text=black --from-file=./favorite --from-file=./primary/
-
-configmap/colors created
-```
-
-**3. ConfigMap が保存されていることを確認します。まずyaml フォーマットで出力し、内容を確認します。-o json オプションを使ってjson フォーマットで出力することも可能です。**
-```
-student@setX-cp:~$ kubectl get configmap colors
-
-NAME     DATA   AGE
-colors   6      30s
-```
-```
-student@setX-cp:~$ kubectl get configmap colors -o yaml
-
-apiVersion: v1
-data:
-  black: |
-    k
-    known as key
-  cyan: |
-    c
-  favorite: |
-    blue
-  magenta: |
-    m
-  text: black
-  yellow: |
-    y
-kind: ConfigMap
-< 省略>
-```
-
-**4. 次に、ConfigMap を利用するPod を作成しましょう。サンプルをコピーします。ここでは環境変数ilike にConfigMap のデータを設定しています。**
-```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/simpleshell.yaml .
-
-student@setX-cp:~$ vim simpleshell.yaml
-```
-![chap8-1](/uploads/636b15c471c45cc0dce6eefcc42f19f9/chap8-1.png)
-
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-0.yaml)
+student@setX-cp:~$ wget https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
 
 
-**5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
-```
-student@setX-cp:~$ kubectl create -f simpleshell.yaml
-
-pod/shell-demo created
-```
-```
-student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'echo $ilike'
-
-blue
-```
-```
-student@setX-cp:~$ kubectl delete pod shell-demo
-
-pod "shell-demo" deleted
+<省略>
+helm-v3.19.0-linux-amd64.tar.gz 100%[===================>] 17.18M--.-KB/s in 0.1s
+2025-10-18 13:38:09 (101 MB/s)- ‘helm-v3.19.0-linux-amd64.tar.gz’ saved [16624839/16624839]
 ```
 
-**6. ConfigMap のすべてのデータを環境変数として含むことも可能です。env: の段落をコメントアウトし、envFrom を追加します。前の設定と新しい設定を比較してみましょう。違いを理解するのに役立ちます。Pod を再作成し、すべての変数を確認してから、Pod を削除します。環境変数の出力にConfigMap に設定したすべてのデータが含まれているはずです。**
+**2.  ファイルを展開して解凍します。**
 ```
-student@setX-cp:~$ vim simpleshell.yaml
-```
-![chap8-2](/uploads/f52a350dd4f7b5a5af409bd1e3e0b3b7/chap8-2.png)
+student@setX-cp:~$ tar-xvf helm-v3.19.0-linux-amd64.tar.gz
 
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-1.yaml)
-
-```
-student@setX-cp:~$ kubectl create -f simpleshell.yaml
-
-pod/shell-demo created
-```
-```
-student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'env'
-
-black=k
-known as key
-
-KUBERNETES_SERVICE_PORT_HTTPS=443
-cyan=c
-< 省略>
-```
-```
-student@setX-cp:~$ kubectl delete pod shell-demo
-
-pod "shell-demo" deleted
+linux-amd64/
+linux-amd64/helm
+linux-amd64/README.md
+linux-amd64/LICENSE
 ```
 
-**7. ConfigMap をYAML ファイルから作成することも可能です。車を定義するパラメータを含むYAML ファイルを作成しましょう。**
+**3. helm バイナリを/usr/local/bin/ディレクトリにコピーして、シェルサーチパス経由で使用可能にします。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/car-map.yaml .
+student@setX-cp:~$  sudo cp linux-amd64/helm /usr/local/bin/helm
 
-student@setX-cp:~$ vim car-map.yaml
-```
-![chap8-3](/uploads/1fcfb61e58e507d693941346e3f793a0/chap8-3.png)
-
-[car-map.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/car-map.yaml)
-
-
-**8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
-```
-student@setX-cp:~$ kubectl create -f car-map.yaml
-
-configmap/fast-car created
-```
-```
-student@setX-cp:~$ kubectl get configmap fast-car -o yaml
 ```
 
-![chap8-4](/uploads/fb715df00ac6280dd1d9a84513083041/chap8-4.png)
-
-
-**9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
+**4.  Chartはアプリケーションをデプロイするためのファイルコレクションです。https://github.com/kubernetes/charts/tree/master/stableで入手可能な良い開始リポジトリがあります。ベンダーが提供する、または独自に作成できます。Helm ハブまたはMonocular のインスタンスで利用可能な安定したデータベースのChartsを現在検索します。リポジトリはしばしば変わるため、以下の出力は表示されるものと異なるかもしれません。**
 ```
-student@setX-cp:~$ vim simpleshell.yaml
-```
-![chap8-5](/uploads/8dc3699ae18ed83fc0568d3cf372de86/chap8-5.png)
+student@setX-cp:˜$ helm search hub database
 
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-2.yaml)
+URL　
+　　^^IAPP VERSION　　^^ICHART VERSION　　^^IDESCRIPTION
+https://artifacthub.io/packages/helm/drycc/data...^^I1.0.2
+^^I
+^^IA PostgreSQL database used by Drycc Workflow.
+https://artifacthub.io/packages/helm/drycc-cana...^^I1.0.0
+^^I
+^^IA PostgreSQL database used by Drycc Workflow.
+https://artifacthub.io/packages/helm/camptocamp...^^I0.0.6
+^^I1.0
+^^IExpose services and secret to access postgres d...
+https://artifacthub.io/packages/helm/cnieg/h2-d...^^I1.0.3
+^^I1.4.199
+^^IA helm chart to deploy h2-database
 
+<省略>
 
-**10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
-```
-student@setX-cp:~$ kubectl create -f simpleshell.yaml
-
-pod "shell-demo" created
-```
-```
-student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
-
-/dev/vda2        99G  8.0G   87G   9% /etc/cars
-```
-```
-student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
-
-Shelby　# に続いてあなたのプロンプトが表示されます。
 ```
 
-**11. 利用していたPod とConfigMap を削除しましょう。**
+**5. artifacthub.ioを検索することで見つけることが多い、様々なベンダーからリポジトリを追加することもできます。例えば、ealennは、echo プログラムを持っています。**
 ```
-student@setX-cp:~$ kubectl delete pods shell-demo
+student@setX-cp:~$ helm repo add ealenn https://ealenn.github.io/charts
 
-pod "shell-demo" deleted
+"ealenn" has been added to your repositories
 ```
 ```
-student@setX-cp:~$ kubectl delete configmap fast-car colors
+student@setX-cp:~$  helm repo update
 
-configmap "fast-car" deleted  
-configmap "colors" deleted
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "ealenn" chart repository
+Update Complete. Happy Helming!
 ```
-  
+
+**6. tester ツールをインストールします。--debug オプションは多くの出力を作成します。通常、出力はソフトウェアにアクセスする方法を示唆します。**
+```
+student@setX-cp:~$ helm upgrade-i tester ealenn/echo-server--debug
+
+history.go:56: [debug] getting history for release tester
+Release "tester" does not exist. Installing it now.
+install.go:173: [debug] Original chart version: ""
+install.go:190: [debug] CHART PATH: /home/student/.cache/helm/repository/echo-server-0.5.0.tgz
+client.go:122: [debug] creating 4 resource(s)
+NAME: tester
+
+<省略>
+
+```
+
+**7. 新しく作成されたtester-echo-serverPod が実行していることを確認します。実行されていない場合は、問題を修正します。**
+<br>
+
+**8. 新しく作成されたサービスを探します。ClusterIP に curl を送信します。多くの情報が返されるはずです。**
+```
+student@setX-cp:~$  kubectl get svc
+
+NAME               TYPE      CLUSTER-IP   EXTERNAL-IP PORT(S) AGE
+kubernetes         ClusterIP 10.96.0.1    <none>      443/TCP 26h
+tester-echo-server ClusterIP 10.98.252.11 <none>      80/TCP  11m
+ 
+```
+```
+student@setX-cp:~$ curl 10.98.252.11
+
+{"host":{"hostname":"10.98.252.11","ip":"::ffff:192.168.74.128","ips":
+[]},"http":{"method":"GET","baseUrl":"","originalUrl":"/","protocol":
+"http"},"request":{"params":{"0":"/"},"query":{},"cookies":{},"body":
+{},"headers":{"host":"10.98.252.11","user-agent":"curl/7.58.0","accept":
+"*/*"}},"environment":{"PATH":"/usr/local/sbin:/usr/local/bin:/usr/sbin:
+/usr/bin:/sbin:/bin","TERM":"xterm","HOSTNAME":"tester-echo-server
+786768d9f4-4zsz9","ENABLE__HOST":"true","ENABLE__HTTP":"true","ENABLE__
+<省略>
+
+```
+
+**9. システムのChartの履歴を表示します。-a オプションを使用するとすべてのCharts（deleted と failed の試行を含む）が表示されます。**
+```
+student@setX-cp:~$  helm list
+
+NAME ^^INAMESPACE^^IREVISION^^IUPDATED
+STATUS ^^ICHART
+^^IAPP VERSION
+tester^^Idefault ^^I1
+^^I2025-10-19 13:42:38.262327888 +0000 UTC^^I
+deployed^^Iecho-server-0.5.0^^I0.6.0
+
+```
+
+**10. tester Chartを削除します。tester のリリースは見つかりません。**
+```
+student@setX-cp:~$ helm uninstall tester
+
+release "tester" uninstalled
+```
+```
+student@setX-cp:~$ helm list
+
+NAME^^INAMESPACE^^IREVISION^^IUPDATED^^ISTATUS^^ICHART^^IAPP VERSION
+```
+
+**11. ダウンロードされたチャートを見つけます。ユーザーのホームディレクトリ下の圧縮tarball である必要があります。echo バージョンは多少異なる場合があります。**
+```
+student@setX-cp:~$ find $HOME-name *echo*
+
+/home/student/.cache/helm/repository/echo-server-0.5.0.tgz
+```
+
+**12.  archiveディレクトリに移動して tarball を抽出します。中のファイルを見てください。**
+```
+student@setX-cp:~$ cd $HOME/.cache/helm/repository ; tar-xvf echo-server-*
+
+echo-server/Chart.yaml
+echo-server/values.yaml
+echo-server/templates/_helpers.tpl
+echo-server/templates/configmap.yaml
+echo-server/templates/deployment.yaml
+<省略>
+```
+
+**13. values.yamlファイルを確認して、設定できた値の一部を確認します。** 
+```
+student@setX-cp:~/.cache/helm/repository$ cat echo-server/values.yaml
+```
+
+**14. また、インストールに進む前に確認または変更するためにvalues ファイルをダウンロードできます。準備ができたら、別のリポジトリを追加し、Metrics Server チャートをダウンロードします。**
+```
+student@setX-cp:~$ helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
+student@setX-cp:~$ helm fetch metrics-server/metrics-server--untar
+student@setX-cp:~$ cd metrics-server/
+
+```
+
+**15. チャートを見てみましょう。前のものと似ていることに気づくでしょう。:values.yaml: を読み進めます。デプロイする前に、values.yaml ファイルに変更を加えて–kubelet-insecure-tls 引数を含めます。**
+```
+student@setX-cp:~$ ls
+
+Chart.lock Chart.yaml README.md charts ci files templates
+values.schema.json values.yaml
+
+```
+```
+student@setX-cp:~$ less values.yaml
+
+# Default values for metrics-server.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+image:
+repository: registry.k8s.io/metrics-server/metrics-server
+##
+
+```
+
+```
+student@setX-cp:~$ vim values.yaml
+```
+[Chap8-1](./Chap8-1.png)
+
+
+**16. values.yamlファイルを使用してチャートをインストールします。出力を見て、Pod が実行していることを確認します。**
+```
+student@setXcp:~$ helm install metrics-server .-n kube-system
+
+NAME: metrics-server
+LAST DEPLOYED: Tue Oct 21 11:09:16 2025
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+* Metrics Server
+<省略>
+
+```
+
+**17. インストールされたメトリックスサーバーが正しく機能しており、メトリクスを表示できることを確認します。**
+```
+student@setX-cp:~$ kubectl get pods-n kube-system | grep metrics
+
+metrics-server-799f7ccf68-b9t8d 1/1 Running 0 2m38s
+
+```
+```
+student@setX-cp:~$ kubectl top nodes
+
+NAME        CPU(cores) CPU(%) MEMORY(bytes) MEMORY(%)
+set0-cp     202m       10%    1156Mi        14%
+set0-worker 41m        2%     717Mi         9%
+
+```
 
 以上
 
