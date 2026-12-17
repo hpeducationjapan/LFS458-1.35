@@ -230,7 +230,7 @@ student@setX-cp:~$ kubectl get pv/pvvol-1 -o yaml
 ![chap8-10](./Chap9-10.png)
 
 
-**18. 現時点ではオブジェクトを削除し、再作成する必要があります。削除プラグインは現在開発中です。まず、Retain ポリシーを利用するVolume を再作成しましょう。**
+**18. 現在、オブジェクトを削除して再作成する必要があります。デリータープラグインの今後の開発が予定されています。ボリュームを再作成し、Retain ポリシーを使用させてから、実行中に変更します。**
 ```
 student@setX-cp:~$ kubectl delete pv/pvvol-1
 
@@ -247,7 +247,7 @@ student@setX-cp:~$ kubectl create -f PVol.yaml
 persistentvolume "pvvol-1" created
 ```
 
-**19. kubectl patch を利用してReclaimPolicy をRetain からDelete に変更します。書式に関しては、先ほどのYAML 出力を参考にしましょう。**
+**19. kubectl patch を使用して、保持ポリシーを Delete に変更します。前の yaml 出力は正しい構文を得るのに役立ちます。**
 ```
 student@setX-cp:~$ kubectl patch pv pvvol-1 -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
 
@@ -260,7 +260,7 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGE
 pvvol-1   1Gi        RWX            Delete           Available                                   2m
 ```
 
-**20. 現時点のクォータ設定を確認しましょう。**
+**20. 現在のクォータ設定を表示します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
 
@@ -268,7 +268,7 @@ student@setX-cp:~$ kubectl describe ns small
  requests.storage        0     500Mi
 ```
 
-**21. PVC を再作成しましょう。Pod が起動していないにも関わらず、ストレージが使用されていることがわかります。**
+**21. pvc を再度作成します。Pod が実行されていない場合でも、リソースの使用状況に注意してください。**
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 
@@ -281,12 +281,12 @@ student@setX-cp:~$ kubectl describe ns small
  requests.storage        200Mi  500Mi
 ```
 
-**22. small namespace に設定されているクォータを削除しましょう。**
+**22. namespace から既存のクォータを削除します。**
 ```
 student@setX-cp:~$ kubectl -n small get resourcequota
 
-NAME           AGE     REQUEST                                                       LIMIT
-storagequota   8m11s   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi
+NAME         CREATED AT
+storagequota 2026-03-19T04:10:02Z
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete resourcequota storagequota
@@ -294,16 +294,16 @@ student@setX-cp:~$ kubectl -n small delete resourcequota storagequota
 resourcequota "storagequota" deleted
 ```
 
-**23. storagequota.yaml ファイルを編集し、容量を100Mi に減らしましょう。**
+**23. storagequota.yaml ファイルを編集し、容量を 100Mi に低下させます。**
 ```
 student@setX-cp:~$ vim storage-quota.yaml
 ```
-![chap8-11](/uploads/1fb36988ee839b7c9720586a32afabd3/chap8-11.png)
+![chap9-11](./Chap9-11.png)
 
-[storage-quota.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/storage-quota-1.yaml)
+[storage-quota.yaml](./labfiles/storage-quota-1.yaml)
 
 
-**24. 新しいストレージクォータを作成し、確認しましょう。ハードリミットを既に超えていることがわかるはずです。**
+**24. 新新しいストレージクォータを作成して確認します。ハード制限が既に超過されていることに注意してください。**
 ```
 student@setX-cp:~$ kubectl -n small create -f storage-quota.yaml
 
@@ -319,7 +319,7 @@ student@setX-cp:~$ kubectl describe ns small
 No resource limits. 
 ```
 
-**25. Deployment を再作成しましょう。それから詳細を確認してみましょう。エラーは表示されていません。**
+**25. デプロイメントを再度作成します。その後デプロイメントを表示します。エラーは表示されていないことに注意してください。**
 ```
 student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
 
@@ -333,7 +333,7 @@ Namespace:              small
 < 省略>  
 ```
 
-**26. Pod が実際に起動しているかどうかを確認しましょう。**
+**26. Pod を確認して、実際に実行されているかどうかを確認します。**
 ```
 student@setX-cp:~$ kubectl -n small get po
 
@@ -341,7 +341,7 @@ NAME                         READY   STATUS    RESTARTS   AGE
 nginx-nfs-2854978848-vb6bh   1/1     Running   0          58s  
 ```
 
-**27. ハードクォータを設定したにも関わらず、それを超える容量のPod をデプロイしたので、ストレージの再要求が行われるかどうかを検証しましょう。Deployment とPVC を削除してみましょう。**
+**27. クォータが設定されているように見えるにもかかわらず、より多くの Pod を展開できたため、ストレージの再利用が行われるかどうかをテストします。デプロイメントと永続ボリュームクレームを削除します。**
 ```
 student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
 
@@ -353,7 +353,7 @@ student@setX-cp:~$ kubectl -n small delete pvc/pvc-one
 persistentvolumeclaim "pvc-one" deleted
 ```
 
-**28. PV がまだ存在しているかを確認しましょう。削除に失敗しています。kubectl -n small describe pv で詳しく見てみると、原因はNFS のdeleter volume plugin がないためであることがわかります。他のストレージプロトコルにはプラグインが存在します。**
+**28. 永続ボリュームが存在するかどうかを表示します。削除の試みが表示されます。もっと詳しく見ると、エラーが NFS 用のdeleter volume plugin の欠如に関連していることがわかります。他のストレージプロトコルはプラグインを持っています。**
 ```
 student@setX-cp:~$ kubectl -n small get pv
 
@@ -361,20 +361,20 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           ST
 pvvol-1   1Gi        RWX            Delete           Failed   small/pvc-one                           20m
 ```
 
-**29. PV を削除します。そして、Deployment、PVC、PV がすべて削除されていることをkubectl get で確認しましょう。**
+**29. デプロイメント、pvc、および pv がすべて削除されていることを確認してください。**
 ```
 student@setX-cp:~$ kubectl delete pv/pvvol-1
 
 persistentvolume "pvvol-1" deleted
 ```
 
-**30. ここからは、persistentVolumeReclaimPolicy: をRecycle に変更して実施してみましょう。PV のYAML ファイルを編集します。**
+**30. 永続ボリューム YAML ファイルを編集し、persistentVolumeReclaimPolicy: を Recycle に変更します。**
 ```
 student@setX-cp:~$ vim PVol.yaml
 ```
-![chap8-12](/uploads/0914a5c924aecdc4398b4bfe1a4b1356/chap8-12.png)
+![chap9-12](./Chap9-12.png)
 
-[PVol.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/PVol-1.yaml)
+[PVol.yaml](./labfiles/PVol-1.yaml)
 
 
 **31. namespace にLimitRange を追加します。以前利用したLimitRange を利用します。**
