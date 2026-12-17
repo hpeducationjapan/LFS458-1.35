@@ -1,8 +1,8 @@
-# 課題8.4: PVC 数と消費量の制限にResourceQuota を利用
+# 課題9.4: ResourceQuota を使用して PVC カウントと使用状況を制限する
 
-柔軟なクラウドベースのストレージを利用する際には、ストレージ使用量の制限が必要となるでしょう。ResourceQuota オブジェクトを利用して、全体のストレージ使用量とPVC の数を制限しましょう。
+クラウドベースのストレージの柔軟性には、ユーザー間での消費を制限する必要がある場合が多いです。ResourceQuota オブジェクトを使用して、総消費量と永続ボリュームクレーム数の両方を制限します。  
 
-**1. まずは、先ほどNFS を利用するために作成したDeployment と、PV とPVC を削除しましょう。削除している場合この手順は不要です。**
+**1. NFS を使用するために作成したデプロイメント、pv、および pvc を削除することから始めます。**
 ```
 student@setX-cp:~$ kubectl delete deploy nginx-nfs
 
@@ -19,15 +19,15 @@ student@setX-cp:~$ kubectl delete pv pvvol-1
 persistentvolume "pvvol-1" deleted
 ```
 
-**2. ResourceQuota 用のYAML ファイルを作成しましょう。ストレージの制限はPVC を10 個まで、全体の使用量を500Mi に設定します。**
+**2. ResourceQuota オブジェクトの yaml ファイルを作成します。ストレージ制限を 10 個のクレームと 500Mi の合計使用量に設定します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/storage-quota.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/storage-quota.yaml .
 
 student@setX-cp:~$ vim storage-quota.yaml
 ```
-![chap8-9](/uploads/800a33441990e0ed802a4d779a72f6c0/chap8-9.png)
+![chap9-9](./Chap9-9.png)
 
-[storage-quota.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/storage-quota-0.yaml)
+[storage-quota.yaml](./labfiles/storage-quota-0.yaml)
 
 
 **3. small というnamespace を新規作成しましょう。新しいクォータを適用する前のnamespace の情報を確認しましょう。**
