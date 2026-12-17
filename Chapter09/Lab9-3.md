@@ -52,14 +52,14 @@ student@setX-cp:~$ vim nfs-pod.yaml
 [nfs-pod.yaml](./labfiles/nfs-pod.yaml)
 
 
-**6. 修正したファイルを利用してPod を作成しましょう。**
+**6. 新しく編集されたファイルを使用してPod を作成します。**
 ```
 student@setX-cp:~$ kubectl create -f nfs-pod.yaml
 
 deployment.apps/nginx-nfs created
 ```
 
-**7. Pod の詳細を確認しましょう。DaemonSet のPod も起動しているかもしれません。**
+**7. Pod の詳細を確認します。daemonset pod が実行されているのも見えるかもしれません。**
 ```
 student@setX-cp:~$ kubectl get pods
 
@@ -114,6 +114,6 @@ persistentvolume "pvvol-1" deleted
 
 以上
 
-[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-4.md)
+[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-4.md)
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
