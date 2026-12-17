@@ -14,7 +14,7 @@ student@setX-cp:~$ cat dep.yaml
 ![chap7-2](./Chap7-2.png)
 
 
-**2. 新しい Deployment を作成し、検証します。クラスタ内に Pod の Replica が 2 つ作成されるはずです。**
+**2. 新しく形成されたDeployment を作成して検証します。クラスタに 2 つのレプリカの Pod が作成されるはずです。**
 ```
 student@setX-cp:~$ kubectl create -f dep.yaml
 
@@ -37,7 +37,7 @@ webserver-6cbc654ddc-lssbm   1/1     Running   0          42s
 webserver-6cbc654ddc-xpmtl   1/1     Running   0          42s  
 ```
 
-**3. Pod 内で動作するイメージを検証します。この情報は次のセクションで利用します。**
+**3. Pods 内で実行されているイメージを確認します。この情報を次のセクションで使用します。**
 ```
 student@setX-cp:~$ kubectl describe pod webserver-6cbc654ddc-lssbm | grep Image:
 
