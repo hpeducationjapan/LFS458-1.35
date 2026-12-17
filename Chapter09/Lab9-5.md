@@ -63,7 +63,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 [pcv-sc.yaml](./labfiles/pvc-sc.yaml)
 
 
-**6. 新しい PVC が作成されると、動的ボリュームがプロビジョニングされることを作成して確認します。**
+**6. 新しい pvc を作成して、動的ボリュームがプロビジョニングされていることを確認します。**
 ```
 student@setX-cp:˜$ kubectl create -f pvc-sc.yaml
 
@@ -81,14 +81,14 @@ NAME                          STATUS VOLUME                                   CA
 persistentvolumeclaim/pvc-one Bound  pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi          RWX   nfs-client   28s
 ```
 
-**7. PVC を使用するための新しいポッドを作成します。**
+**7. pvc を使用する新しい pod を作成します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pod-sc.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/pod-sc.yaml .
 
 student@setX-cp:˜$ vim pod-sc.yaml
 ```
 
-![chap8-16](/uploads/2fdf87235694a3b37e0b3476e541114d/chap8-16.png)
+![chap9-15](./Chap9-15.png)
 
 [pod-sc.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/pod-sc.yaml)
 
