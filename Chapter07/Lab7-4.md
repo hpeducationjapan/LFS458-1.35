@@ -18,7 +18,7 @@ student@setX-cp:~$ vim ds.yaml
 [ds.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/ds.yaml)
 
 
-**2. DaemonSet を作成し、状態を確認します。クラスタ内のノード1 つにつきPod が1 つあるはずです。**
+**2. 新しく形成されたDaemonSet を作成して検証します。クラスタ内のノードごとに 1 つの Pod があるはずです。**
 ```
 student@setX-cp:~$ kubectl create -f ds.yaml
 
@@ -38,11 +38,11 @@ ds-one-b1dcv   1/1     Running   0          2m
 ds-one-z31r4   1/1     Running   0          2m  
 ```
 
-**3. Pod 内で実行しているイメージを確認しましょう。この情報は次のセクションで利用します。**
+**3. Pods 内で実行されているイメージを確認します。この情報を次のセクションで使用します。**
 ```
 student@setX-cp:~$ kubectl describe po ds-one-b1dcv | grep Image:
 
-Image: nginx:1.15.1
+Image: nginx:1.22.1
 ```
 
 以上
