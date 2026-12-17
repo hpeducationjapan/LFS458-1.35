@@ -120,18 +120,18 @@ student@setX-cp:~$ kubectl delete pod shell-demo
 pod "shell-demo" deleted
 ```
 
-**7. ConfigMap をYAML ファイルから作成することも可能です。車を定義するパラメータを含むYAML ファイルを作成しましょう。**
+**7. ConfigMap は YAML ファイルからも作成できます。車を説明するいくつかのパラメーターを使用して 1 つを作成します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/car-map.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/car-map.yaml .
 
 student@setX-cp:~$ vim car-map.yaml
 ```
-![chap8-3](/uploads/1fcfb61e58e507d693941346e3f793a0/chap8-3.png)
+![chap9-3](./Chap9-3.png)
 
-[car-map.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/car-map.yaml)
+[car-map.yaml](./labfiles/car-map.yaml)
 
 
-**8. ConfigMap を作成しましょう。それから設定を検証しましょう。**
+**8. CConfigMap を作成し、設定を確認します。**
 ```
 student@setX-cp:~$ kubectl create -f car-map.yaml
 
@@ -141,14 +141,14 @@ configmap/fast-car created
 student@setX-cp:~$ kubectl get configmap fast-car -o yaml
 ```
 
-![chap8-4](/uploads/fb715df00ac6280dd1d9a84513083041/chap8-4.png)
+![chap9-4](./Chap9-4.png)
 
 
-**9. 次に、ConfigMap のデータをPod 内のコンテナにVolume としてマウントします。以前の環境設定をコメントアウトし、次の設定を追加します。containers: とvolumes: の行は、同じインデント幅です。**
+**9. これで、ConfigMap をマウントされたボリュームとして Pod で利用できるようにします。前の環境設定をコメントアウトし、以下の新しいセクションを追加できます。containers: と volumes: エントリは同じ数のスペースでインデントされています。**
 ```
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap8-5](/uploads/8dc3699ae18ed83fc0568d3cf372de86/chap8-5.png)
+![chap9-5](./Chap9-5.png)
 
 [simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-2.yaml)
 

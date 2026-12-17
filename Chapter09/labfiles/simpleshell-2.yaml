@@ -5,7 +5,7 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: nginx
+    image: nginx:1.29.6
     volumeMounts:
     - name: car-vol
       mountPath: /etc/cars
