@@ -71,7 +71,7 @@ student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap9-1](./Chap9-1.png)
 
-[simpleshell.yaml]()
+[simpleshell.yaml](./labfiles/simpleshell-0.yaml)
 
 
 **5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
