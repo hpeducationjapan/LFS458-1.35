@@ -97,7 +97,7 @@ student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap9-2](./Chap9-2.png)
 
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-1.yaml)
+[simpleshell.yaml](./labfiles/simpleshell-1.yaml)
 
 ```
 student@setX-cp:~$ kubectl create -f simpleshell.yaml
