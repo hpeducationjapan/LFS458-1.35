@@ -60,7 +60,8 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 
 ![chap9-14](./Chap9-14.png)
 
-[pcv-sc.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/pvc-sc.yaml)
+[pcv-sc.yaml](./labfiles/pvc-sc.yaml)
+
 
 **6. 新しい PVC が作成されると、動的ボリュームがプロビジョニングされることを作成して確認します。**
 ```
