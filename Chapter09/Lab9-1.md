@@ -150,7 +150,7 @@ student@setX-cp:~$ vim simpleshell.yaml
 ```
 ![chap9-5](./Chap9-5.png)
 
-[simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-2.yaml)
+[simpleshell.yaml](./labfiles/simpleshell-2.yaml)
 
 
 **10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
