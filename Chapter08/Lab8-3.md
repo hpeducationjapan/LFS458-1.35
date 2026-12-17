@@ -1,4 +1,4 @@
-# 課題8.3: Persistent Volume Claim (PVC) の作成
+# 課題8.3: Kustomize での作業
 
 Pod が新しいPV を利用するためには、まずPersistent Volume Claim (PVC) を作成しなければなりません。  
 
