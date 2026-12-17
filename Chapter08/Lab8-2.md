@@ -15,7 +15,7 @@ student@setX-cp:~$ vim hpa-deploy.yaml
 ```
 ![Chap8-2](./Chap8-2.png)
 
-
+[hpa-deploy.yaml](./labfiles/hpa-deploy.yaml)
 
 **3.  Deploymentを作成します。**
 ```
