@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: pvc-one
+  name: pvc-two
 spec:
   storageClassName: nfs-client
   accessModes:

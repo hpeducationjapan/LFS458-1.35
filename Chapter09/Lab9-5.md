@@ -1,20 +1,22 @@
-# 課題8.5: StorageClass を使用してボリュームを動的にプロビジョニングする
+# 課題9.5: StorageClass を使用してボリュームを動的にプロビジョニング
 
 **この演習にはhelmが必要です**
   
-Kubernetes の StorageClasses は、ストレージ リソースのプロビジョニングと管理のプロセスを簡素化および自動化し、ユーザーにワークロードに適したストレージ タイプを選択する柔軟性を提供し、管理者がポリシーを適用してストレージ インフラストラクチャをより効率的に管理できるようにします。StorageClasses を使用すると、ストレージ リソースの動的なプロビジョニングが可能になります。StorageClasses がない場合、管理者はユーザーが作成した PersistentVolumeClaim (PVC) ごとに PersistentVolumes (PV) を手動で作成する必要があります。StorageClasses を使用すると、このプロセスは自動化されます。ユーザーが PVC を作成し、StorageClasses を指定すると、システムは要件を満たす対応する PV を自動的に作成します。  
+StorageClasses は Kubernetes でストレージリソースのプロビジョニングと管理のプロセスを簡素化および自動化し、ユーザーにワークロードに適した適切なストレージタイプを選択する柔軟性を提供し、管理者がポリシーを適用し、ストレージインフラストラクチャをより効果的に管理できます。StorageClasses はストレージリソースの動的プロビジョニングを実現します。StorageClasses がない場合、管理者は各ユーザーによって行われたPersistentVolumeClaim (PVC) に対して PersistentVolumes (PV) を手動で作成する必要があります。StorageClasses を使用すると、このプロセスが自動化されます。ユーザーがPVCを作成し、StorageClasses
+を指定すると、システムは要件を満たす対応するPVを自動的に作成します。  <br>
 
-**1. まず、クラスターで使用可能なストレージ クラスがあるかどうかを一覧表示して確認します。**
+
+**1. クラスタで利用可能なstorage class があるかどうかを確認するためにリストします。**
 ```
 student@setX-cp:~$ kubectl get sc
 
 No resources found
 ```
 
-**2. StorageClass はまだ作成されていません。sc を作成する前に、プロビジョナーをデプロイする必要があります。Kubernetesには内部 NFS プロビジョナーが含まれていません。NFS 用の StorageClass を作成するには、外部プロビジョナーを使用する必要があります。nfs プロビジョナーをデプロイしましょう。**
+**2. Storage Class が作成されていません。sc を作成する前に、プロビジョナーをデプロイする必要があります。Kubernetes には内部NFS プロビジョナーが含まれていません。NFSのStorageClass を作成するには、外部プロビジョナーを使用する必要があります。nfs プロビジョナーをデプロイしましょう。**
 
 ```
-student@setX-cp:˜$ helm repo add nfs-subdir-external-provisioner \
+student@setX-cp:˜$  helm repo add nfs-subdir-external-provisioner \
 https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
 
 
@@ -23,19 +25,19 @@ https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
 ```
 student@setX-cp:˜$ helm install nfs-subdir-external-provisioner \
 nfs-subdir-external-provisioner/nfs-subdir-external-provisioner \
---set nfs.server=k8scp \
+--set nfs.server=cp \
 --set nfs.path=/opt/sfw/
 
 
 NAME: nfs-subdir-external-provisioner
-LAST DEPLOYED: Mon Jan 8 12:11:39 2024
+LAST DEPLOYED: Mon Mar 19 12:11:39 2026
 NAMESPACE: default
 STATUS: deployed
 REVISION: 1
 TEST SUITE: None
 ```
 
-**3. インストールにより、StorageClass も作成されました。**
+**3. インストールにより、StorageClass が作成されました。**
 ```
 student@setX-cp:˜$ kubectl get sc
 
@@ -43,20 +45,20 @@ NAME         PROVISIONER                                   RECLAIMPOLICY     VOL
 nfs-client   cluster.local/nfs-subdir-external-provisioner Delete            Immediate         true                 12m
 ```  
 
-**4. 使用可能な PV および PVC があるかどうかを確認するためのリスト。前のラボでのクリーンアップで、それらはすべて削除されているはずです。**
+**4. 利用可能なPVとPVCがあるかどうかを確認するためにリストします。前のラボのクリーンアップですべてを削除する必要があります。**
 ```
 student@setX-cp:˜$ kubectl get pv,pvc
 
 No resources found
 ```
 
-**5. 新しい PVC 用の YAML ファイルを作成します。**
+**5. 新しい pvc の YAML ファイルを作成します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pvc-sc.yaml .
+student@setX-cp:˜$ /home/student/LFS458-JP/SOLUTIONS/s_09/pvc-sc.yaml .
 student@setX-cp:˜$ vim pvc-sc.yaml
 ```
 
-![chap8-15](/uploads/233140d3f0db1f442bba918ba6c7da44/chap8-15.png)
+![chap9-14](./Chap9-14.png)
 
 [pcv-sc.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/pvc-sc.yaml)
 
