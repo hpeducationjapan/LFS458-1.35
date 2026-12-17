@@ -6,7 +6,7 @@ metadata:
   generation: 1
   labels:
     run: nginx
-  name: nginx-nfs                  #<-- Edit name
+  name: nginx-nfs                  #<-- Name has been changed 
   namespace: default
 spec:
   replicas: 1
@@ -25,10 +25,9 @@ spec:
         run: nginx
     spec:
       containers:
-      - image: nginx
-        imagePullPolicy: Always
+      - image: nginx:1.29.6
         name: nginx
-        volumeMounts:               #<--  Add these three lines
+        volumeMounts:               #<--  volume mounts has been added
         - name: nfs-vol
           mountPath: /opt
         ports:
@@ -37,7 +36,7 @@ spec:
         resources: {}
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
-      volumes:                           #<-- Add these four lines
+      volumes:                           #<--Volume has been added 
       - name: nfs-vol
         persistentVolumeClaim:
           claimName: pvc-one

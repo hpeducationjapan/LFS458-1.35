@@ -20,7 +20,7 @@ student@setX-cp:~$ vim pvc.yaml
 [pvc.yaml](./labfiles/pvc.yaml)
 
 
-**3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
+**3. 新しい pvc を作成し、バウンドされていることを確認します。サイズは1Giですが、200Mi が提案されました。そのサイズ以上のボリュームのみを使用できます。**
 ```
 student@setX-cp:~$ kubectl create -f pvc.yaml
 
@@ -33,7 +33,7 @@ NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 pvc-one   Bound    pvvol-1   1Gi        RWX                           4s
 ```
 
-**4. PV が利用されているかどうかを確認するため、PV の状態を再確認しましょう。STATUS がBound になっているはずです。**
+**4. pv のステータスをもう一度確認して、使用中かどうかを判断します。ステータスはBoundを表示する必要があります。**
 ```
 student@setX-cp:~$ kubectl get pv
 
@@ -41,13 +41,13 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             
 pvvol-1   1Gi        RWX            Retain           Bound    default/pvc-one                           5m
 ```
 
-**5. PVC を利用する新しいDeployment を作成しましょう。サンプルをコピーして確認します。spec.template.spec.containers.< コンテナ>.volumeMounts.name とspec.template.spec.volumes.< ボリューム>.name で一致させる必要があります。また、claimName に設定する値と同じ名前のPVC が存在しなければなりません。volumes 行は、containers 行とdnsPolicy 行と同じインデントです。**
+**5. pvc を使用する新しいデプロイメントを作成します。既存のデプロイメントyamlファイルをコピーして編集します。デプロイメント名を変更してから、コンテナの下にvolumeMounts セクションを追加し、一般的な spec に volumes セクションを追加します。使用される名前は両方の場所で一致する必要があります。どの名前を使用していても問題ありません。claimName は既存のpvc と一致する必要があります。次の例に示すように。volumes 行は containers と dnsPolicy と同じインデントです。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/nfs-pod.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/nfs-pod.yaml .
 
 student@setX-cp:~$ vim nfs-pod.yaml
 ```
-![chap8-14](/uploads/6a985c7b37c7e7bd8009f4cbf3266da4/chap8-14.png)
+![chap9-8](./Chap9-8.png)
 
 [nfs-pod.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/nfs-pod.yaml)
 
