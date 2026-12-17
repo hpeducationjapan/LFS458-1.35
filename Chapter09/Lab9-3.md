@@ -1,23 +1,23 @@
-# 課題8.3: Persistent Volume Claim (PVC) の作成
+# 課題9.3: Persistent Volume Claim (PVC) の作成
 
-Pod が新しいPV を利用するためには、まずPersistent Volume Claim (PVC) を作成しなければなりません。  
+新しいPVを利用する前に、Persistent Volume Claim (PVC) を作成する必要があります。  
 
-**1. まず、既存のPVC があるかどうかを調べます。**
+**1. 現在存在するかどうかを判断することから始めます。**
 ```
 student@setX-cp:~$ kubectl get pvc
 
 No resources found in default namespace.
 ```
 
-**2. PVC を作成するためのYAML ファイルを作成しましょう。**
+**2. 新しい pvc の YAML ファイルを作成します。**
 ```
-student@setX-cp:˜$ cp /home/student/LFS458/SOLUTIONS/s_09/pvc.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/pvc.yaml .
 
 student@setX-cp:~$ vim pvc.yaml
 ```
-![chap8-7](/uploads/61a1833e2ea088693971499eb6f77836/chap8-7.png)
+![chap9-7](./Chap9-7.png)
 
-[pvc.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/pvc.yaml)
+[pvc.yaml](./labfiles/pvc.yaml)
 
 
 **3. PVC を作成し、STATUS がBound になっていることを確認しましょう。サイズは200Mi を指定したにも関わらず、1Gi を利用しています。使用可能なPersistent Volume が1Gi のもののみだったためです。**
