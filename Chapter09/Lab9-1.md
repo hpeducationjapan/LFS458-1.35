@@ -153,7 +153,7 @@ student@setX-cp:~$ vim simpleshell.yaml
 [simpleshell.yaml](./labfiles/simpleshell-2.yaml)
 
 
-**10. Pod を再作成しましょう。Volume がマウントされていることと、Volume 内のあるファイルの内容を確認します。ファイルは改行を含んでいないため、次のプロンプトはShelby という出力と同じ行に表示される可能性があります。**
+**10. Pod を再度作成します。ボリュームが存在することを確認し、内部のファイルのコンテンツを確認します。ファイルにキャリッジリターンがないため、次のプロンプトが出力Shelby と同じ行に表示される可能性があります。**
 ```
 student@setX-cp:~$ kubectl create -f simpleshell.yaml
 
@@ -162,7 +162,7 @@ pod "shell-demo" created
 ```
 student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
 
-/dev/vda2        99G  8.0G   87G   9% /etc/cars
+/dev/root        9.6G  3.2G   6.4G   34% /etc/cars
 ```
 ```
 student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim'
@@ -170,7 +170,7 @@ student@setX-cp:~$ kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.tr
 Shelby　# に続いてあなたのプロンプトが表示されます。
 ```
 
-**11. 利用していたPod とConfigMap を削除しましょう。**
+**11. これまで使用していた Pod と ConfigMaps を削除します。**
 ```
 student@setX-cp:~$ kubectl delete pods shell-demo
 
@@ -186,7 +186,7 @@ configmap "colors" deleted
 
 以上
 
-[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)
+[Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab9-2.md)
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
 
