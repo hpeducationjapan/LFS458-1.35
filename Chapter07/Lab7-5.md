@@ -176,13 +176,13 @@ student@setX-cp:~$ vim ds2.yaml
 ....  
 name: ds-two  
 ....  
-type: RollingUpdate 
+  type: RollingUpdate 
 ```
 
 [ds2.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/ds2.yaml)
 
 
-**15. 新しいDaemonSet を作成し、新しいPod のnginx のバージョンを確認します。**
+**15. 新しい DaemonSet を作成し、新しい Pod の nginx バージョンを確認します。**
 ```
 student@setX-cp:~$ kubectl create -f ds2.yaml
 
@@ -200,19 +200,19 @@ ds-two-kzp9g   1/1     Running   0          5m
 ```
 student@setX-cp:~$ kubectl describe pod ds-two-10khc |grep Image:
 
-Image: nginx:1.15.1 
+Image: nginx:1.22.1 
 ```
 
-**16. 設定ファイルを修正し、新しいバージョンに設定しましょう。**
+**16. 設定ファイルを編集して、イメージを 1.26-alpine などの新しいバージョンに設定します。**
 ```
 student@setX-cp:~$ kubectl edit ds ds-two
 
 ....  
-  - image: nginx:1.16.1-alpine  
+  - image: nginx:1.26.1-alpine  
 .....
 ``` 
 
-**17. DaemonSet の作成時からの経過時間を確認します。確認したタイミングによりますが、作成時からの経過時間は10 分程になっているはずです。**
+**17. DaemonSets の経過時間 (AGE) を表示します。入力にかかった時間にもよりますが、約 10 分経過しているはずです。**
 ```
 student@setX-cp:~$ kubectl get ds ds-two
 
@@ -220,7 +220,7 @@ NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AG
 ds-two   2         2         2       2            2           <none>          10m
 ```
 
-**18. 今度はPod の作成時からの経過時間を確認します。2 つのPod がDaemonSet より直近に作成されているはずです。また、ローリングアップデートではPod を1 つずつ停止・再作成するため、2 つのPod の間に数秒の差があるはずです。**
+**18. 次に Pod の経過時間 (AGE) を表示します。2 つはDaemonSetよりも大幅に経過時間が短いはずです。また、ローリング更新の性質上、一方のPodがもう一方より数秒遅れて終了・再作成されるため、両者の時間差が数秒生じます。**
 ```
 student@setX-cp:~$ kubectl get pod
 
@@ -231,14 +231,14 @@ ds-two-2p8vz   1/1     Running   0          34s
 ds-two-8lx7k   1/1     Running   0          32s  
 ```
 
-**19. Pod がソフトウェアの新しいバージョンを利用していることを確認します。**
+**19.  Pod がソフトウェアの新しいバージョンを使用していることを確認します。**
 ```
 student@setX-cp:~$ kubectl describe pod ds-two-8lx7k |grep Image:
 
-Image: nginx:1.16.1-alpine
+Image: nginx:1.26.1-alpine
 ```
 
-**20. ロールアウトのステータスとDaemonSet の履歴を確認します。**
+**20. DaemonSets のロールアウトステータスと履歴を表示します。**
 ```
 student@setX-cp:~$ kubectl rollout status ds ds-two
 
@@ -259,10 +259,10 @@ REVISION  CHANGE-CAUSE
 student@setX-cp:~$ kubectl rollout history ds ds-two --revision=2
 
 ...  
-Image: nginx:1.16.1-alpine 
+Image: nginx:1.26.1-alpine 
 ```
 
-**22. 最後にDaemonSet を削除します。**
+**22.  DaemonSets を削除してシステムをクリーンアップします。**
 ```
 student@setX-cp:~$ kubectl delete ds ds-one ds-two
 
