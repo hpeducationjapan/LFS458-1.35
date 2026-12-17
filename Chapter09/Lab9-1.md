@@ -74,9 +74,9 @@ student@setX-cp:~$ vim simpleshell.yaml
 [simpleshell.yaml](./labfiles/simpleshell-0.yaml)
 
 
-**5. Pod を作成し、環境変数を確認しましょう。パラメータを確認後、Pod からexit し、Pod を削除します。**
+**5. Pod を作成し、環境変数を表示します。パラメーターを表示した後、終了してPodを削除します。**
 ```
-student@setX-cp:~$ kubectl create -f simpleshell.yaml
+student@setX-cp:~$ kubectl create-f simpleshell.yaml
 
 pod/shell-demo created
 ```
@@ -91,11 +91,11 @@ student@setX-cp:~$ kubectl delete pod shell-demo
 pod "shell-demo" deleted
 ```
 
-**6. ConfigMap のすべてのデータを環境変数として含むことも可能です。env: の段落をコメントアウトし、envFrom を追加します。前の設定と新しい設定を比較してみましょう。違いを理解するのに役立ちます。Pod を再作成し、すべての変数を確認してから、Pod を削除します。環境変数の出力にConfigMap に設定したすべてのデータが含まれているはずです。**
+**6.  ファイルのすべての変数を環境変数として含めることもできます。前のenv: セクションをコメントアウトし、少し異なる envFromをファイルに追加します。新しいコードと古いコードを同時に持つと、違いを確認および理解するのに役立ちます。Podを再作成し、すべての変数をチェックし、Pod を再度削除します。これらは環境変数の出力全体に分散して見つかります。**
 ```
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap8-2](/uploads/f52a350dd4f7b5a5af409bd1e3e0b3b7/chap8-2.png)
+![chap9-2](./Chap9-2.png)
 
 [simpleshell.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/simpleshell-1.yaml)
 
