@@ -49,7 +49,7 @@ student@setX-cp:~$ vim nfs-pod.yaml
 ```
 ![chap9-8](./Chap9-8.png)
 
-[nfs-pod.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/labfiles/nfs-pod.yaml)
+[nfs-pod.yaml](./labfiles/nfs-pod.yaml)
 
 
 **6. 修正したファイルを利用してPod を作成しましょう。**
