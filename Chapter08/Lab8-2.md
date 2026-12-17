@@ -1,13 +1,11 @@
-# 課題8.2: NFS によるPersistent Volume の作成
+# 課題8.2: Horizontal Pod Autoscaler (HPA)
 
-まずNFS サーバをデプロイします。NFS サーバの検証後、Pod がClaim(要求) するNFS のPersistent Volume を作成します。  
+<br>
 
-**1. コントロールプレーンノードにNFS サーバをインストールしましょう。**
-```
-student@setX-cp:~$ sudo apt-get update && sudo apt-get install -y nfs-kernel-server
 
-< 省略>
-```
+**1. この演習では、Kubernetes がリアルタイムのリソース使用量に基づいてアプリケーションを自動スケーリングする方法を探索します。Horizontal Pod Autoscaler（HPA）は Pod のレプリカ数を調整して、ターゲットの CPU 利用率を維持します。前のラボですでに metrics-server をインストール済みです。これは HPA がパフォーマンスメトリクスを収集するために必要です。**  <br>
+
+<br>
 
 **2. NFS で共有するためのディレクトリを作成し、ファイルを作成します。/tmp/ディレクトリと同じパーミッションを設定します。**
 ```
