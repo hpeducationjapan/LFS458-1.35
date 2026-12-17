@@ -1,11 +1,9 @@
-# 課題7.2: Deployment の利用
+# 課題7.2:  Deployment の操作
 
-Deployment は、これまでの演習で扱ってきたウォッチループ・オブジェクトです。Deployment は Pod と ReplicaSet の宣言的な更新を可能にし、一般的に指定された数の Pod が作成されることを保証します。いくつかの Pod は単一のノードに作成される場合もあります。Deployment はハイレベルなリソースオブジェクトで、コンテナ化されたアプリケーションのロールアウトおよびスケーリングを管理します。Deployment は、レプリカの数や利用するコンテナイメージといった、アプリケーションの望ましい状態を記述します。  
-Deployment が作成されると、Kubernetes は自動的に必要な ReplicaSet を作成・管理します。ReplicaSet は、アプリケーションの望ましい状態を満たすよう、必要な Pod を作成・管理します。Deployment はローリングアップデートを提供し、古いレプリカを順に新しいもので置き換えることで、ダウンタイム無しでアプリケーションを新しいバージョンに更新することを可能にします。 
- Kubernetes にてDeployment を使うことで、コンテナ化されたアプリケーションを簡単に管理・スケールしながら高い可用性や信頼性を実現できます。   
+Deployment は、前のラボで作業してきた監視ループオブジェクトです。Deployment は、Pod および ReplicaSet に宣言型の更新を提供し、一般的に一定の数のPodが作成されることを確認します。複数のPodが単一ノードにある可能性があります。Deploymentは、コンテナ化されたアプリケーションのロールアウトとスケーリングを管理するために使用される高レベルのリソースオブジェクトです。Deployment は、レプリカの数とコンテナイメージなど、アプリケーションの希望状態を説明します。Deployment が作成されるとき、Kubernetes は必要な ReplicaSet を自動的に作成して管理します。次に、アプリケーションの希望状態が満たされるように、必要なPod を作成および管理します。Deployment はローリング更新も提供します。これにより、ダウンタイムなくアプリケーションを新しいバージョンに更新できます。古いレプリカを新しいレプリカで段階的に置き換えることで実現されます。Kubernetesで Deploymentを使用することで、高可用性と信頼性を確保しながら、コンテナ化されたアプリケーションを簡単に管理およびスケーリングできます。  <br> 
 <br>
 
-**1. はじめに yaml ファイルを作成します。ここでは、kind を deployment に設定します。yaml ファイルは Imperative メソッドを使って生成できます。**
+**1.  YAML ファイルを作成することから始めます。この場合、kind は deployment に設定されます。命令型の方法を使用してYAML ファイルを生成できます。**
 ```
 student@setX-cp:~$  kubectl create deploy webserver --image nginx:1.22.1 --replicas=2 \
 --dry-run=client -o yaml | tee dep.yaml
@@ -13,7 +11,7 @@ student@setX-cp:~$  kubectl create deploy webserver --image nginx:1.22.1 --repli
 student@setX-cp:~$ cat dep.yaml
 ```
 
-![chap7-3](/uploads/306b382d3dd1ec0654dbce0b52668e3d/chap7-3.png)
+![chap7-2](./Chap7-2.png)
 
 
 **2. 新しい Deployment を作成し、検証します。クラスタ内に Pod の Replica が 2 つ作成されるはずです。**
