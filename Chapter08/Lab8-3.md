@@ -4,7 +4,7 @@
 
 **1. Kustomize は、kubectl CLI に組み込まれている Kubernetes 構成をカスタマイズするためのツールです。**
 ```
-student@setX-cp:~$ kubectl kustomize--help
+student@setX-cp:~$ kubectl kustomize --help
 
 
 Build a set of KRM resources using a 'kustomization.yaml' file. The DIR argument must be a path to a directory 
