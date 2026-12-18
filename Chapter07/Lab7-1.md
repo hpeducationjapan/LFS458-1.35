@@ -21,9 +21,9 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_07/rs.yaml .
 
 student@setX-cp:~$ vim rs.yaml
 ```
-![chap7-1](./Chap7-1.png)
+![chap7-1](./pic/Chap7-1.png)
 
-[rs.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/rs.yaml)
+[rs.yaml](./labfiles/rs.yaml)
 
 
 **3. ReplicaSet を作成します。**
