@@ -129,7 +129,7 @@ myapp
 student@setX-cp:~$ vim myapp/base/kustomization.yaml
 
 ```
-![Chap8-3](./Chap8-3.png)
+![Chap8-3](./pic/Chap8-3.png)
 
 [kustomization.yaml](./labfiles/kustomization.yaml-base)
 
