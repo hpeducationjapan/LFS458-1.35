@@ -11,7 +11,7 @@ student@setX-cp:~$  kubectl create deploy webserver --image nginx:1.22.1 --repli
 student@setX-cp:~$ cat dep.yaml
 ```
 
-![chap7-2](./Chap7-2.png)
+![chap7-2](./pic/Chap7-2.png)
 
 
 **2. 新しく形成されたDeployment を作成して検証します。クラスタに 2 つのレプリカの Pod が作成されるはずです。**
