@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-  - host: www.external.com
+  - host: www.example.com
     http:
       paths:
       - backend:
