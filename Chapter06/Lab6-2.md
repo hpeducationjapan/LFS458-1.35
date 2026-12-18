@@ -54,7 +54,7 @@ student@setX-cp:~$ curl http://127.0.0.1:8001/api/v1/namespaces
 student@setX-cp:~$ kill 22500
 ```
 
-以上  
+以上 
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-3.md)
 
