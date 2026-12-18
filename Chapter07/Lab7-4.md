@@ -13,9 +13,9 @@ student@setX-cp:~$ cp rs.yaml ds.yaml
 student@setX-cp:~$ vim ds.yaml
 ```
 
-![chap7-3](./Chap7-3.png)
+![chap7-3](./pic/Chap7-3.png)
 
-[ds.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/ds.yaml)
+[ds.yaml](./labfiles/ds.yaml)
 
 
 **2. 新しく形成されたDaemonSet を作成して検証します。クラスタ内のノードごとに 1 つの Pod があるはずです。**
