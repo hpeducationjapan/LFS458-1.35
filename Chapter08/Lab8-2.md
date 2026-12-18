@@ -1,4 +1,4 @@
- 課題8.2: Horizontal Pod Autoscaler (HPA)
+# 課題8.2: Horizontal Pod Autoscaler (HPA)
 
 <br>
 
@@ -13,7 +13,7 @@ student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_08/hpa-deploy.yaml .
 
 student@setX-cp:~$ vim hpa-deploy.yaml
 ```
-![Chap8-2](./Chap8-2.png)
+![Chap8-2](./pic/Chap8-2.png)
 
 [hpa-deploy.yaml](./labfiles/hpa-deploy.yaml)
 
