@@ -196,7 +196,7 @@ repository: registry.k8s.io/metrics-server/metrics-server
 ```
 student@setX-cp:~$ vim values.yaml
 ```
-![Chap8-1](./Chap8-1.png)
+![Chap8-1](./pic/Chap8-1.png)
 
 
 **16. values.yamlファイルを使用してチャートをインストールします。出力を見て、Pod が実行していることを確認します。**
