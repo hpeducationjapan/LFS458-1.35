@@ -15,7 +15,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/pvc.yaml .
 
 student@setX-cp:~$ vim pvc.yaml
 ```
-![chap9-7](./Chap9-7.png)
+![chap9-7](./pic/Chap9-7.png)
 
 [pvc.yaml](./labfiles/pvc.yaml)
 
@@ -47,7 +47,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/nfs-pod.yaml .
 
 student@setX-cp:~$ vim nfs-pod.yaml
 ```
-![chap9-8](./Chap9-8.png)
+![chap9-8](./pic/Chap9-8.png)
 
 [nfs-pod.yaml](./labfiles/nfs-pod.yaml)
 
