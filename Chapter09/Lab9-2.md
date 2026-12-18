@@ -61,7 +61,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/PVol.yaml .
 
 student@setX-cp:~$ vim PVol.yaml
 ```
-![chap9-6](./Chap9-6.png)
+![chap9-6](./pic/Chap9-6.png)
 
 [PVol.yaml](./labfiles/PVol-0.yaml)
 
