@@ -78,9 +78,9 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_05/curlpod.json .
 student@setX-cp:~$ vim curlpod.json
 ```
 
-![chap5-2](./Chap5-2.png)
+![chap5-2](./pic/Chap5-2.png)
 
-[curlpod.json](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/labfiles/curlpod.json)
+[curlpod.json](./labfiles/curlpod.json)
 
 
 **9. 前の curl コマンドを使用して XPOST API 呼び出しを構築できます。スケジューラーとタイントを含む多くの出力があります。出力を読み直してください。最後の数行で、フェーズはおそらくPending を示し、作成プロセスの始まり付近です。**
