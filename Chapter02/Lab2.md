@@ -29,6 +29,6 @@ Kubernetes のように急速に変化するプロジェクトの場合、常に
 
 **6. 特定の検索結果を除外したい場合もあるでしょう。is:issue is:open -label:kind/bug となるようにLabel の頭にマイナス記号を追加して、もう一度URL を更新します。今度は、バグレポート以外が表示されたはずです。**
 
-以上
+以上  
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
