@@ -25,9 +25,9 @@ low-usage-limit   Active   42s
 student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_04/low-resource-range.yaml .
 student@setX-cp:~$ vim low-resource-range.yaml
 ```
-![chap4-3](./Chap4-3.png)
+![chap4-3](./pic/Chap4-3.png)
 
-[low-resource-range.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/low-resource-range.yaml)
+[low-resource-range.yaml](./labfiles/low-resource-range.yaml)
 
 
 **3. LimitRange オブジェクトを作成し、新しく作成された名前空間 low-usage-limit に割り当てます。--namespaceまたは-nを使用して名前空間を宣言することができます。**
@@ -102,9 +102,9 @@ spec:
 student@setX-cp:~$ cp hog.yaml hog2.yaml
 student@setX-cp:~$ vim hog2.yaml
 ```
-![chap4-4](./Chap4-4.png)
+![chap4-4](./pic/Chap4-4.png)
 
-[hog2.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog2.yaml)
+[hog2.yaml](./labfiles/hog2.yaml)
 
 
 **10. 各々で top を実行できるように、余分なターミナルセッションを開きます。新しい deployment が作成されたとき、それはおそらく、まだストレス下にないノードにスケジュールされます。<br>
