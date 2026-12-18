@@ -136,7 +136,7 @@ student@setX-cp:~$  kubectl delete deploy webserver
 deployment.apps "webserver" deleted
 ```
 
-以上  
+以上
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-4.md)
 
