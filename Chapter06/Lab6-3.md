@@ -13,9 +13,9 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_06/job.yaml .
 
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-1](./Chap6-1.png)
+![chap6-1](./pic/Chap6-1.png)
 
-[job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-0.yaml)
+[job.yaml](./labfiles/job-0.yaml)
 
 
 **2. Job を作成し、確認して詳細を表示します。例では、Job が 3 秒でチェックされ、その後に完了してから再度チェックされています。入力の速度に応じて異なる出力が表示される場合があります。**
@@ -82,9 +82,9 @@ job.batch "sleepy" deleted from default namespace
 student@setX-cp:~$ vim job.yaml
 ```
 
-![chap6-2](./Chap6-2.png)
+![chap6-2](./pic/Chap6-2.png)
 
-[job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-1.yaml)
+[job.yaml](./labfiles/job-1.yaml)
 
 
 **6. Job を再度作成します。Job を表示するにつれて、COMPLETIONS が 0/5 として開始されることに注意してください。**
@@ -127,9 +127,9 @@ job.batch "sleepy" deleted from default namespace
 ```
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-3](./Chap6-3.png)
+![chap6-3](./pic/Chap6-3.png)
 
-[job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-2.yaml)
+[job.yaml](./labfiles/job-2.yaml)
 
 
 **10. job を再度作成します。すべての 5 つが完了するまで、Pod が一度に2つデプロイされているのが表示されるはずです。**
@@ -158,9 +158,9 @@ sleepy   Complete   5/5           23s        39s
 ```
 student@setX-cp:~$ vim job.yaml
 ```
-![chap6-4](./Chap6-4.png)
+![chap6-4](./pic/Chap6-4.png)
 
-[job.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/job-3.yaml)
+[job.yaml](./labfiles/job-3.yaml)
 
 
 **12. Job を削除して再度作成します。15 秒間実行してから、通常は 3/5 で、それ以上完了することなく経過時間だけが増え続けるはずです。**
@@ -234,9 +234,9 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_06/cronjob.yaml .
 ```
 student@setX-cp:~$ vim cronjob.yaml
 ```
-![chap6-8](./Chap6-5.png)
+![chap6-8](./pic/Chap6-5.png)
 
-[cronjob.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/cronjob.yaml)
+[cronjob.yaml](./labfiles/cronjob.yaml)
 
 
 **3. 新しい CronJob を作成します。Job を表示します。CronJob が実行され、新しいバッチ Job を生成するには 2 分かかります。**
@@ -285,9 +285,9 @@ sleepy-29939544   Complete   1/1           8s         8s
 student@setX-cp:~$ vim cronjob.yaml
 ```
 
-![chap6-7](./Chap6-6.png)
+![chap6-7](./pic/Chap6-6.png)
 
-[cronjob.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/labfiles/cron-job-1.yaml)
+[cronjob.yaml](./labfiles/cron-job-1.yaml)
 
 
 **6. CronJob を削除して再度作成します。バッチ Job が作成され、タイマーのため期限切れになるまで、数分かかります。実際の表示と異なる場合があります。**
