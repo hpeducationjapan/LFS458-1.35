@@ -179,7 +179,7 @@ name: ds-two
   type: RollingUpdate 
 ```
 
-[ds2.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/labfiles/ds2.yaml)
+[ds2.yaml](./labfiles/ds2.yaml)
 
 
 **15. 新しい DaemonSet を作成し、新しい Pod の nginx バージョンを確認します。**
