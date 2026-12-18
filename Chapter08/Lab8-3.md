@@ -189,7 +189,7 @@ deployment.apps "dev-lf-myapp" deleted from default namespace
 ```
 
 
-以上
+以上  
 
 
 [Top](https://github.com/hpeducationjapan/LFS458-1.35)
