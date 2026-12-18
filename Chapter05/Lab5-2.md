@@ -75,7 +75,7 @@ student@setX-cp:.$ python3 -m json.tool v1/serverresources.json
 < 省略>
 ```
 
-![chap5-3](./Chap5-3.png)
+![chap5-3](./pic/Chap5-3.png)
 
 
 **7. オブジェクトの一部にはshortName があり、コマンドラインで使用しやすくします。endpoints の shortName を探します。**
@@ -85,7 +85,7 @@ student@setX-cp:.$ python3 -m json.tool v1/serverresources.json | less
 < 省略>
 ```
 
-![chap5-1](./Chap5-4.png)
+![chap5-1](./pic/Chap5-4.png)
 
 
 **8. shortName を使用してエンドポイントを表示します。前述のコマンドの出力と一致するはずです。**
