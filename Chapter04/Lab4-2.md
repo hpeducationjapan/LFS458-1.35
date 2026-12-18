@@ -63,9 +63,9 @@ student@setX-cp:~$ kubectl get deployment hog -o yaml > hog.yaml
 ```
 student@setX-cp:~$ vim hog.yaml
 ```
-![chap4-1](./Chap4-1.png)
+![chap4-1](./pic/Chap4-1.png)
 
-[hog.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog-0.yaml)
+[hog.yaml](./labfiles/hog-0.yaml)
 
 
 
@@ -113,9 +113,9 @@ I1102 16:16:42.639064 1 main.go:29] Allocated "0" memory
 student@setX-cp:~$ vim hog.yaml
 ```
 
-![chap4-2](./Chap4-2.png)
+![chap4-2](./pic/Chap4-2.png)
 
-[hog.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/labfiles/hog-1.yaml)
+[hog.yaml](./labfiles/hog-1.yaml)
 
 
 **10. deployment を削除して再作成します。CPU 使用率がほぼ即座に増加し、メモリ割り当てが 100M チャンクで実行されて、実行中のtop コマンドを通じてstress プログラムに割り当てられます。両方のノードをチェックします。コンテナは両方のいずれかに展開される可能性があります。メモリまたはCPUの小さな量を持つノードは問題が発生する可能性があることに注意してください。症状には、cp ノードインフラストラクチャ Pod が失敗することが含まれます。使用されるリソースの量を調整して、標準Pod がエラーなしで実行できるようにします。**
