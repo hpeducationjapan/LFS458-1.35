@@ -25,7 +25,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/storage-quota.yaml
 
 student@setX-cp:~$ vim storage-quota.yaml
 ```
-![chap9-9](./Chap9-9.png)
+![chap9-9](./pic/Chap9-9.png)
 
 [storage-quota.yaml](./labfiles/storage-quota-0.yaml)
 
@@ -227,7 +227,7 @@ pvvol-1   1Gi        RWX            Retain           Released   small/pvc-one   
 ```
 student@setX-cp:~$ kubectl get pv/pvvol-1 -o yaml
 ```
-![chap8-10](./Chap9-10.png)
+![chap8-10](./pic/Chap9-10.png)
 
 
 **18. 現在、オブジェクトを削除して再作成する必要があります。デリータープラグインの今後の開発が予定されています。ボリュームを再作成し、Retain ポリシーを使用させてから、実行中に変更します。**
@@ -298,7 +298,7 @@ resourcequota "storagequota" deleted
 ```
 student@setX-cp:~$ vim storage-quota.yaml
 ```
-![chap9-11](./Chap9-11.png)
+![chap9-11](./pic/Chap9-11.png)
 
 [storage-quota.yaml](./labfiles/storage-quota-1.yaml)
 
@@ -372,7 +372,7 @@ persistentvolume "pvvol-1" deleted
 ```
 student@setX-cp:~$ vim PVol.yaml
 ```
-![chap9-12](./Chap9-12.png)
+![chap9-12](./pic/Chap9-12.png)
 
 [PVol.yaml](./labfiles/PVol-1.yaml)
 
@@ -425,7 +425,7 @@ Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumec
 ```
 student@setX-cp:~$ kubectl -n small edit resourcequota
 ```
-![chap9-13](./Chap9-13.png)
+![chap9-13](./pic/Chap9-13.png)
 
 
 **36. pvc を再度作成します。今回は機能する必要があります。次にdeployment を再度作成します。**
