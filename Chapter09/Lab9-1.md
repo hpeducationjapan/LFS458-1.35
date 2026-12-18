@@ -69,7 +69,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/simpleshell.yaml .
 
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap9-1](./Chap9-1.png)
+![chap9-1](./pic/Chap9-1.png)
 
 [simpleshell.yaml](./labfiles/simpleshell-0.yaml)
 
@@ -95,7 +95,7 @@ pod "shell-demo" deleted
 ```
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap9-2](./Chap9-2.png)
+![chap9-2](./pic/Chap9-2.png)
 
 [simpleshell.yaml](./labfiles/simpleshell-1.yaml)
 
@@ -126,7 +126,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/car-map.yaml .
 
 student@setX-cp:~$ vim car-map.yaml
 ```
-![chap9-3](./Chap9-3.png)
+![chap9-3](./pic/Chap9-3.png)
 
 [car-map.yaml](./labfiles/car-map.yaml)
 
@@ -141,14 +141,14 @@ configmap/fast-car created
 student@setX-cp:~$ kubectl get configmap fast-car -o yaml
 ```
 
-![chap9-4](./Chap9-4.png)
+![chap9-4](./pic/Chap9-4.png)
 
 
 **9. これで、ConfigMap をマウントされたボリュームとして Pod で利用できるようにします。前の環境設定をコメントアウトし、以下の新しいセクションを追加できます。containers: と volumes: エントリは同じ数のスペースでインデントされています。**
 ```
 student@setX-cp:~$ vim simpleshell.yaml
 ```
-![chap9-5](./Chap9-5.png)
+![chap9-5](./pic/Chap9-5.png)
 
 [simpleshell.yaml](./labfiles/simpleshell-2.yaml)
 
