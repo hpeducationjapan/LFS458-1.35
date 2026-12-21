@@ -1,9 +1,10 @@
-# 課題3.5: クラスタ外からアクセス 
+# 課題3.5: クラスタの外からアクセスする 
 
 
-DNS アドオンや環境変数を利用してクラスタの外からService にアクセスすることができます。ここでは、環境変数を利用してPod にアクセスしてみます。
+DNS アドオンまたは環境変数を使用して、クラスタの外からサービスにアクセスできます。環境変数を使用してPodへのアクセスを取得します。  <br>
 
-**1. まずはPod の一覧を確認しましょう。**
+
+**1. Pod のリストを取得することから始めます。**
 ```
 student@setX-cp:~$ kubectl get po
 
@@ -13,7 +14,7 @@ nginx-1423793266-8w2nk  1/1     Running   0          8m2s
 nginx-1423793266-fbt4b  1/1     Running   0          8m2s
 ```
 
-**2. Pod をどれか1 つ選んで、exec コマンドを利用してPod 内でprintenv を実行します。次の例では、1 つ目のPod を選んでいます。**
+**2. Pod の 1 つを選択し、exec コマンドを使用して Pod 内で printenv を実行します。以下の例では、上にリストされた最初のPod を使用します。**
 ```
 student@setX-cp:~$ kubectl exec nginx-1423793266-13p69 -- printenv |grep KUBERNETES
 
@@ -24,7 +25,7 @@ KUBERNETES_PORT=tcp://10.96.0.1:443
 < 省略>
 ```
 
-**3. nginx 用の既存のService を見つけて削除します。**
+**3. nginx の既存のサービスを見つけて削除します。**
 ```
 student@setX-cp:~$ kubectl get svc
 
@@ -33,14 +34,14 @@ kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP   4h
 nginx        ClusterIP   10.100.61.122   <none>        80/TCP    17m  
 ```
 
-**4. Service を削除します。**
+**4. サービスを削除します。**
 ```
 student@setX-cp:~$ kubectl delete svc nginx
 
 service "nginx" deleted
 ```
 
-**5. 再度Service を作成します。今回はService Type にLoadBalancer を指定します。ステータスと外部ポートを確認しましょう。External-IP がpending になっているはずです。クラウドプロバイダのロードバランサが応答しない限り、pending のままになります。**
+**5. サービスを再度作成しますが、今回は LoadBalancer タイプを渡します。ステータスを確認して、記載された外部ポートに注意してください。出力には External-IP が pending として表示されます。プロバイダーがロードバランサーで応答しない限り、それは保留中として表示され続けます。**
 ```
 student@setX-cp:~$ kubectl expose deployment nginx --type=LoadBalancer
 
@@ -54,16 +55,16 @@ Kubernetes   ClusterIP      10.96.0.1      <none>        443/TCP        4h
 nginx        LoadBalancer   10.104.249.102 <pending>     80:32753/TCP   6s  
 ```
 
-**6. 演習用ノードではなくローカルシステムでブラウザを開き、ノードのパブリックIP アドレスと先の出力にある32753 番ポートを利用しましょう。AWS やGCE のようなリモートシステムで演習を実施しているなら、PuTTY やSSH でのアクセス先のパブリックIP アドレスを使います。curl によって IP アドレスが検出できるかもしれません。**
+**6. ローカルシステムでブラウザを開き、ノードの公開 IP とノードポート32753を使用します。上記の出力で示されています。AWSまたはGCEなどのリモートノード上でラボを実行している場合は、PuTTY またはSSH でアクセスするために使用した公開IP を使用してください。curl を使用して IP アドレスを見つけることができるかもしれません。**
 ```
 student@setX-cp:~$ curl -4 ifconfig.io
 54.214.214.156
 
 ```
 
-![chap3-8](/uploads/512772f492511329efe7b3a351578aad/chap3-8.png)
+![chap3-7](./pic/Chap3-7.png)
 
-**7. Deployment のレプリカ数を0 にします。そして、再度ウェブページを確認します。すべてのPod が終了したら、ウェブサイトにアクセスできなくなります。**
+**7. デプロイメントを 0 レプリカにスケールします。次に、web ページを再度テストします。すべての Pod が終了を完了したら、webページへのアクセスに失敗するはずです。**
 ```
 student@setX-cp:~$ kubectl scale deployment nginx --replicas=0
 
@@ -75,7 +76,7 @@ student@setX-cp:~$ kubectl get po
 No resources found in default namespace.
 ```
 
-**8. レプリカが2 つになるようにDeployment をスケールします。再度ウェブページへのアクセスが成功するようになるはずです。**
+**8. デプロイメントを 2 レプリカまでスケールアップします。web ページは再び機能するはずです。**
 ```
 student@setX-cp:~$ kubectl scale deployment nginx --replicas=2
 
@@ -89,7 +90,7 @@ nginx-1423793266-7x181  1/1     Running   0          6s
 nginx-1423793266-s6vcz  1/1     Running   0          6s
 ```
 
-**9. システムリソースを回復するため、Deployment を削除します。deployment を削除しても、エンドポイントやService は削除されないことに注意しましょう。**
+**9. デプロイメントを削除してシステムリソースを復元します。deploymentを削除しても、エンドポイントやサービスは削除されないことに注意してください。**
 ```
 student@setX-cp:~$ kubectl delete deployments nginx
 
@@ -109,4 +110,4 @@ service "nginx" deleted
 
 以上
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35/tree/main)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
