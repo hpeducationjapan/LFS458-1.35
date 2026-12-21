@@ -21,21 +21,21 @@
 [・課題6.2: プロキシの使用](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-2.md)  
 [・課題6.3: Jobs の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-3.md)  
 ## Chapter07 Deployment による状態管理  
-[・Chapter07-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-1.md)  
-[・Chapter07-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-2.md)  
-[・Chapter07-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-3.md)  
-[・Chapter07-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-4.md)  
-[・Chapter07-Lab5](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-5.md)   
+[・課題7.1: ReplicaSet の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-1.md)  
+[・課題7.2: Deployment の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-2.md)  
+[・課題7.3: Deployment を使用したロールアウトおよびロールバック](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-3.md)  
+[・課題7.4: DaemonSet の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-4.md)  
+[・課題7.5: DaemonSet を使用したロールアウトおよびロールバック](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-5.md)   
 ## Chapter08 Volume と Data  
-[・Chapter08-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-1.md)  
-[・Chapter08-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)  
-[・Chapter08-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-3.md)  
+[・課題8.1: Helm とチャートでの作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-1.md)  
+[・課題8.2: Horizontal Pod Autoscaler (HPA)](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)  
+[・課題8.3: Kustomize での作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-3.md)  
 [・Chapter08-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-4.md)  
 ## Chapter09 Service  
-[・Chapter09-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-1.md)  
-[・Chapter09-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-2.md)  
-[・Chapter09-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-3.md)  
-[・Chapter09-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-4.md)  
+[・課題9.1: ConfigMap を作成する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-1.md)  
+[・課題9.2: 永続NFSボリューム(PV)の作成](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-2.md)  
+[・課題9.3: Persistent Volume Claim (PVC) の作成](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-3.md)  
+[・課題9.4: ResourceQuota を使用して PVC カウントと使用状況を制限する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-4.md)  
 ## Chapter10 Helm  
 [・Chapter10-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-1.md)    
 ## Chapter11 Ingress  
