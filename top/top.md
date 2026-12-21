@@ -26,19 +26,21 @@
 [・課題7.3: Deployment を使用したロールアウトおよびロールバック](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-3.md)  
 [・課題7.4: DaemonSet の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-4.md)  
 [・課題7.5: DaemonSet を使用したロールアウトおよびロールバック](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-5.md)   
-## Chapter08 Volume と Data  
+## Chapter08 HelmとKustomize  
 [・課題8.1: Helm とチャートでの作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-1.md)  
 [・課題8.2: Horizontal Pod Autoscaler (HPA)](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)  
 [・課題8.3: Kustomize での作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-3.md)  
 [・Chapter08-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-4.md)  
-## Chapter09 Service  
+## Chapter09 ボリュームとデータ  
 [・課題9.1: ConfigMap を作成する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-1.md)  
 [・課題9.2: 永続NFSボリューム(PV)の作成](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-2.md)  
 [・課題9.3: Persistent Volume Claim (PVC) の作成](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-3.md)  
 [・課題9.4: ResourceQuota を使用して PVC カウントと使用状況を制限する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-4.md)  
-## Chapter10 Helm  
-[・Chapter10-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-1.md)    
-## Chapter11 Ingress  
+## Chapter10 サービス  
+[・課題10.1: 新しいService をデプロイします](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-1.md) 
+[・課題10.2: NodePort を設定します](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-2.md)  
+[・課題10.3: CoreDNS を扱う](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-3.md)  
+## Chapter11 高度なトラフィック管理  
 [・Chapter11-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-1.md)  
 [・Chapter11-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-2.md)  
 ## Chapter12 スケジューリング  
@@ -48,13 +50,13 @@
 [・Chapter13-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-1.md)  
 [・Chapter13-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-2.md)  
 [・Chapter13-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-3.md)  
-## Chapter14 Custom Resource Definition  
+## Chapter14 カスタムリソース定義  
 [・Chapter14-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter14/Lab14-1.md)  
 ## Chapter15 セキュリティ  
 [・Chapter15-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-1.md)  
 [・Chapter15-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-2.md)  
 [・Chapter15-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-3.md)  
-## Chapter16 High Availability  
+## Chapter16 高可用性  
 [・Chapter16-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-1.md)  
 [・Chapter16-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-2.md)  
 
