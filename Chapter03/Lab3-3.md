@@ -1,16 +1,16 @@
-# 課題3.3: クラスタのセットアップの仕上げ 
+# 課題3.3: クラスタセットアップを完了する
 
 
-**1. クラスタの有効なノードを確認します。1～2 分でステータスがNotReady からReady に変わります。NAME フィールドは詳細を確認するために使用します。あなたのノード名とは異なっているはずです。**
+**1. クラスタの利用可能なノードを表示します。ステータスが NotReadyから Readyに変わるまで、1分または2分かかる可能性があります。NAMEフィールドを使用して詳細を調べることができます。お客様のノード名は異なる可能性があります。将来のコマンドで、異なる場合は本のcontrol-plane名を使用してください。**
 ```
 student@setX-cp:~$ kubectl get node
 
 NAME          STATUS   ROLES           AGE   VERSION
-cp            Ready    control-plane   28m   v1.30.1
-set0-worker   Ready    <none>          50s   v1.30.1
+set0-cp       Ready    control-plane   28m   v1.34.2
+set0-worker   Ready    <none>          50s   v1.34.2
 ```
 
-**2. ノードの詳細を確認します。リソースとその現在のステータスを各行ごとに表示しています。Taints のステータスに注意しましょう。デフォルトでは、マスタノードではKubernetes システムに必要なPod の起動のみを許可します。リソース競合やセキュリティ上の理由によります。少し時間を取って、各出力の行を確認しましょう。いくつかはエラーとなっているかもしれませんが、そのうちステータスがFalse になるでしょう。**
+**2. ノードの詳細を確認してください。リソースとその現在のステータスを確認するために、1行ずつ作業してください。Taints のステータスに注意してください。cp は、セキュリティとリソース競合の理由からデフォルトでは非インフラストラクチャ Pod を許可しません。出力の各行を読むのに時間を取ってください。ステータスが False を示していることに気付くまで、いくつかはエラーであるように見えます。**
 ```
 student@setX-cp:~$ kubectl describe node setX-cp
 
@@ -32,7 +32,7 @@ CreationTimestamp: Wed, 26 May 2021 22:04:03 +0000
 Taints:            node-role.kubernetes.io/master:NoSchedule
 ```
 
-**3. では、コントロールプレーンサーバがKubernetes システムに必要ではないPod を実行することを許可しましょう。マスタノードはセキュリティとパフォーマンス上の理由から、Taint を持って起動しています。トレーニング環境としてマスタノードを利用できるようにしましょう。なお、本番環境ではこの手順を省いたほうがよいでしょう。末尾のマイナス記号(-) はtaint を削除するための書式です。2 番目のノードはtaint を有さないため、not found エラーとなりますが問題ありません。。複数の Taint があるかもしれません。全てがなくなるまで、確認・削除を繰り返します。**
+**3. cp サーバーが非インフラストラクチャ Pod を実行できるようにします。cp ノードはセキュリティとパフォーマンスの理由から汚染されて始まります。トレーニング環境での使用を許可しますが、このステップは本番環境ではスキップされる可能性があります。最後にマイナス記号(-) に注意してください。これはテイントを削除する構文です。2 番目のノードは汚染を持っていないため、not foundエラーが表示されます。複数のテイントがある可能性があります。チェックを続けて、すべてが削除されるまでそれらを削除します。**
 ```
 student@setX-cp:~$ kubectl describe node | grep -i taint
 
@@ -46,7 +46,7 @@ node/cp untainted
 error: taint "node-role.kubernetes.io/control-plane" not found 
 ```
 
-**4. DNS とCalico の使用準備が完了しているかどうかを確認します。すべてのステータスがRunning となっているはずです。Pending からの移行には1～2 分かかる場合もあります。**  
+**4. DNS の Pod と Cilium の Pod が使用準備ができているかどうかを判定します。すべてのステータスがRunningを表示する必要があります。Pendingから移行するには 1 分か 2 分かかる場合があります。**  
 ```
 student@setX-cp:~$ kubectl get pods --all-namespaces
 
@@ -58,7 +58,7 @@ kube-system coredns-5d78c9869d-t24p5         1/1 Running  0        100m
 < 省略>
 ```
 
-**5. coredns- Pod がContainerCreating ステータスで止まっている場合のみ、新しくPod を作成できるようにそれらを削除する必要があるかもしれません。両方のPod を削除し、Running ステータスになるかどうかを確認します。なお、Pod の名前はあなたのものとは異なります。**
+**5. coredns-Pod がContainerCreatingステータスで詰まっているのに気づいた場合のみ、それらを削除して新しいものを生成する必要があるかもしれません。両方のPod を削除し、Runningステータスを表示していることを確認してください。お客様のPod 名は異なります。**
 ```
 student@setX-cp:~$ kubectl get pods --all-namespaces
 
@@ -76,7 +76,7 @@ pod "coredns-576cbf47c7-vq5dz" deleted
 pod "coredns-576cbf47c7-rn6v4" deleted
 ```
 
-**6. 完了したら、新しいトンネルのtunl0 やcali インターフェイスが確認できるはずです。これには1 分ほどかかるかもしれません。オブジェクトを作成するにつれ、より多くのインターフェイスが作成されます。Pod をデプロイした際に次の出力に表示されるcali インターフェイスがそれに該当します。**
+**6. 完了したら、さらにインターフェースが作成されていることがわかります。作成されるまで1分かかるかもしれません。Pod をデプロイするときにciliumインターフェースなどのインターフェースに気付くでしょう。下記の出力で示されています。**
 ```
 student@setX-cp:~$ ip a
 
@@ -94,7 +94,7 @@ student@setX-cp:~$ ip a
 < 省略>
 ```
 
-**7. Containerd はruntime-endpoint の古い記法を未だ利用している場合があります。unix//: のような宣言されていないリソースタイプに関するエラーが見られるかもしれません。crictl 設定を更新します。設定可能な内容が多数あります。一つを設定し、作成された設定ファイルを確認します。**
+**7. CContainerd はruntime-endpointのまだ古い記法を使用している可能性があります。unix//: などの宣言されていないリソースタイプに関するエラーが表示される場合があります。crictl 設定を更新します。多くの可能な設定オプションがあります。1つを設定してください。また、作成される設定ファイルを表示してください。便宜上、ワーカーノードでもこの設定を設定します。**
 ```
 student@setX-cp:~$ sudo crictl config --set \
 runtime-endpoint=unix:///run/containerd/containerd.sock \
@@ -103,7 +103,8 @@ runtime-endpoint=unix:///run/containerd/containerd.sock \
 student@setX-worker:˜$ sudo crictl config --set \
 runtime-endpoint=unix:///run/containerd/containerd.sock \
 --set image-endpoint=unix:///run/containerd/containerd.sock
-
+```
+```
 student@setX-cp:~$ sudo cat /etc/crictl.yaml
 
 
