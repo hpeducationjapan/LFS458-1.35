@@ -39,6 +39,7 @@
 ## Chapter10 サービス  
 [・課題10.1: 新しいService をデプロイします](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-1.md) 
 [・課題10.2: NodePort を設定します](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-2.md)  
+
 [・課題10.3: CoreDNS を扱う](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-3.md)  
 [・課題10.4: ラベルを使用してリソースを管理します](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-4.md)
 ## Chapter11 高度なトラフィック管理  
