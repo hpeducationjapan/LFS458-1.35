@@ -61,7 +61,7 @@
 [・課題16.1: 高可用性セットアップガイドライン](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-1.md)  
 
 
-# Kubernates Administration Lab
+# キーファイルとアクセス方法
 <br>
 
 [キーファイル](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/key1.zip)
