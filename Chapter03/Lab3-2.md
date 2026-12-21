@@ -1,27 +1,25 @@
-# 課題3.2: クラスタの拡張 
+# 課題3.2: クラスタを拡張する 
 
-別の端末を開き、2 番目のノードに接続します。 containerd と Kubernetes ソフトウェアをインストールします。 これらは、cp ノードで実行した手順の多くですが、すべてではありません。  
-本書では、各ノード用のコマンドを正しく実行できるように、ここで追加するノードにはsetX-worker をプロンプトとして使用します。  
-注意：注意：プロンプトは、ユーザとコマンドを実行するシステムの両者を示します。正しいノードを把握するために、ターミナルセッションの色や文字を変更するのも有用です。  
+別のターミナルを開き、2 番目のノードに接続します。containerd と Kubernetes ソフトウェアをインストールします。これは cpノードで行った多くのステップですが、すべてではありません。
+このブックでは、worker プロンプトを使用します。追加されているノードは、正しいノードを追跡するのに役立つためです。プロンプトはユーザーとコマンドを実行するシステムの両方を示していることに注意してください。ターミナルセッションの色とフォントを変更して、正しいノードを追跡するのに役立つかもしれません。  <br>
 
-**1. 以前と同じ手順で、2 つ目のノードに接続します。**
 
-講師と対面でのトレーニングの場合、新しいノードには前と同じ.pemキーと、講師が提供する新しいIP アドレスを利用しましょう。見分けをつけるために、新しいターミナルウィンドウに1 つ目と異なる名前と色を与えるとよいでしょう。プロンプトが似ているためです。  
+**1. 前と同じプロセスを使用して、2 番目のノードに接続します。インストラクター主導のクラスセッションに参加している場合、同じ.pemキーと新しい IP を使用します。インストラクターが提供する新しいノードにアクセスします。新しいターミナルウィンドウに異なるタイトルまたは色を付けることは、2 つのシステムを追跡するための良いアイデアです。プロンプトは非常に似ているように見えることができます。**  
 
-**2. **
+**2.**
 ```
 student@setX-worker:~$ sudo -i
 ```
-**3. **
+**3.**
 ```
 root@setX-worker:~# apt-get update && apt-get upgrade -y
 ```
 < 質問された場合、サービスの再起動を許可し、現在ローカルにインストールされているバージョンを維持します>  
 
-**4. containerd エンジンをインストールし、依存ソフトウェアとともに起動します。**
+**4. containerd エンジンをインストールします。依存ソフトウェアから始めます。**
 ```
-root@setX-worker:~# apt install curl apt-transport-https vim git wget \
-software-properties-common lsb-release ca-certificates -y
+root@setX-worker:~#  apt install apt-transport-https \
+software-properties-common ca-certificates tree socat -y
 
 root@setX-worker:~# swapoff -a
 root@setX-worker:~# modprobe overlay
@@ -49,39 +47,37 @@ root@setX-worker:˜# containerd config default | tee /etc/containerd/config.toml
 root@setX-worker:˜# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
 root@set-Xworker:˜# systemctl restart containerd
 ```
-**5. Kubernetes リポジトリを追加します**
+**5. ソフトウェアの GPG キーを取得します。**
 ```
-root@set-Xworker:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key \
+root@set-Xworker:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key \
 | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 
-**6. ソフトウェアのための GPG 鍵を取得します**
+**6. Kubernetes リポジトリを追加します。**
 ```
 root@setX-worker:~#  echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
-https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" \
+https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" \
 | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 ```
 
-**7. リポジトリを更新し、Kubernetes ソフトウェアをインストールします。コントロールプレーンのバージョンと必ず一致させて下さい。**
+**7. リポジトリを更新してから Kubernetes ソフトウェアをインストールします。cp のバージョンと一致することを確認してください。**
 ```
 root@setX-worker:~# apt-get update
 ```
 
 **8.**  
 ```
-root@setX-worker:~# apt-get install -y kubeadm=1.30.1-1.1 kubelet=1.30.1-1.1 kubectl=1.30.1-1.1
+root@setX-worker:~# apt-get install-y kubeadm=1.34.2-1.1 kubelet=1.34.2-1.1 kubectl=1.34.2-1.1
 ```
 
-**9. システム更新時にバージョンが維持されるようにします**
+**9. システムが更新される場合、バージョンが残ることを確認します。**
 ```
 root@setX-worker:~# apt-mark hold kubeadm kubelet kubectl
 ```
 
-**10. コントロールプレーンサーバのIP アドレスを見つけます。**
-
-インターフェイスの名前は、ノードが起動している場所によって変わります。例ではGCE で起動しているので、このノードのプライマリインターフェイスはens4 です。受講者のインターフェイスの名前は異なるかもしれません。出力内容からマスタノードのIP アドレスは10.128.0.3 だということがわかります。 
+**10. cp サーバーの IP アドレスを見つけます。インターフェース名は、ノードが実行されている場所に応じて異なります。現在 GCE内では、このノードタイプのプライマリインターフェースはens4です。お客様のインターフェース名は異なる可能性があります。出力から、cp ノード IP が 10.128.0.3 であることがわかります。**
 ```
 student@setX-cp:~$ hostname -i
 
@@ -94,16 +90,17 @@ student@setX-cp:~$ ip addr show ens4 | grep inet
   inet6 fe80::4001:aff:fe8e:2/64 scope link  
 ```
 
-**11. この時点で、join コマンドをコントロールプレーンノードからコピー＆ペーストしましょう。**
-
-このコマンドは2 時間のみ有効なので、将来的には独自のjoin をビルドしノードを追加する必要があります。マスタノードのトークンを見つけます。このトークンはデフォルトで2 時間有効です。有効期限を過ぎてしまったり、トークンを紛失した場合、次の次に示すsudo kubeadm token create コマンドで新しいトークンを作成できます。  
-
+**11. この時点で、cp ノードから join コマンドをコピーアンドペーストできました。そのコマンドは 24 時間のみ機能します。将来ノードを追加したい場合は、独自のjoin コマンドを作成します。cp ノードのトークンを見つけます。トークンはデフォルトで 24 時間続きます。より長い場合、トークンが存在しない場合は、次のコマンドで見られるsudokubeadm token create コマンドで新しいトークンを生成できます。**
 ```
 studentsetX-master:~$ sudo kubeadm token create --print-join-command
 
+
+kubeadm join k8scp:6443--token kcu55w.7jso85i0e2dsn05y \--discovery-token-ca-cert-hash
+sha256:0fb62b3c47bfd3af3c15d21f2ab6082fad1f913b244d5980816f8147ce9936ef
+
 ```
 
-**12. ワーカノード上で、マスタサーバ用のローカルDNS エイリアスを追加しましょう。/etc/hostsファイルを編集し、マスタのIP アドレスを追加してk8scp という名前を割り当てます。**
+**12. ワーカーノードで、cp サーバーのローカル DNS エイリアスを追加します。/etc/hostsファイルを編集し、cpIP アドレスを追加してk8scpという名前を割り当てます。エントリは、cp で行った編集と正確に同じである必要があります。**
 ```
 root@setX-worker:~# vim /etc/hosts
 
@@ -112,7 +109,7 @@ root@setX-worker:~# vim /etc/hosts
 ...
 ```
 
-**13. トークンとハッシュ（この場合はsha256:hash）を利用して、ワーカとなる2 つ目のノードからクラスタにjoin しましょう。コントロールプレーンサーバのプライベートなIP アドレスと6443 番ポートを利用します。コントロールプレーンノードのkubeadm init の出力内容に例がありますので、残っていれば使用しましょう。**
+**13. トークンとハッシュをsha256:long-hashとして使用して、第 2 番目/ワーカーノードからクラスタに参加します。cp サーバーのプライベートIP アドレスとポート6443 を使用します。cp の kubeadm init の出力には、まだ利用可能な場合は使用する例があります。**
 ```
 root@setX-worker:~#  kubeadm join \
 k8scp:6443 --token wcal99.hxv9v0gtnz42g6dr \
@@ -136,7 +133,7 @@ Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
   
 ```
 
-**14. ワーカノードでkubectl コマンドを実行します。失敗するはずです。その理由は、ローカルの.kube/configファイルにクラスタと認証キーがないためです。**
+**14. セカンダリシステムで kubectl コマンドを実行してみます。失敗するはずです。ローカルの.kube/configファイルにはクラスタまたは認証キーがありません。**
 ```
 root@setX-worker:~# exit
 student@setX-worker:~$ kubectl get nodes
