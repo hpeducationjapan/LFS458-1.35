@@ -14,12 +14,12 @@
 [・課題4.2: CPU とメモリを制限する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-2.md)  
 [・課題4.3: 名前空間のリソース制限](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-3.md)  
 ## Chapter05 API とアクセス  
-[・Chapter05-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-1.md)  
-[・Chapter05-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-2.md)  
+[・課題5.1: TLS アクセスの設定](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-1.md)  
+[・課題5.2: API 呼び出しを探索](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-2.md)  
 ## Chapter06 API オブジェクト  
-[・Chapter06-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-1.md)  
-[・Chapter06-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-2.md)  
-[・Chapter06-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-3.md)  
+[・課題6.1: RESTful API アクセス](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-1.md)  
+[・課題6.2: プロキシの使用](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-2.md)  
+[・課題6.3: Jobs の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-3.md)  
 ## Chapter07 Deployment による状態管理  
 [・Chapter07-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-1.md)  
 [・Chapter07-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter7/Lab7-2.md)  
