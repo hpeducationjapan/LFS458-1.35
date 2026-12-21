@@ -121,5 +121,5 @@ disable-pull-on-run: false
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-4.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35/tree/main)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
 
