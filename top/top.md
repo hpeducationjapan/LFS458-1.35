@@ -2,7 +2,7 @@
 <br>
 
 ## Chapter02 Kubernetes の基本
-[・Chapter02-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter02/Lab2.md)  
+[・課題2.1: オンラインリソースの確認](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter02/Lab2.md)  
 ## Chapter03 インストールと設定
 [・Chapter03-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
 [・Chapter03-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
