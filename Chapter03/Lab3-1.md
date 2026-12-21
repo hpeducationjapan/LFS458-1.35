@@ -401,4 +401,4 @@ kind: InitConfiguration
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-2.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)

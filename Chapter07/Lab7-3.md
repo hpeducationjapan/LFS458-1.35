@@ -140,5 +140,5 @@ deployment.apps "webserver" deleted
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter07/Lab7-4.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
 

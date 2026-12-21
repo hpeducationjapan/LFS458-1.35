@@ -69,4 +69,4 @@ student@setX-cp:~$ curl https://k8scp:6443/api/v1/namespaces --header "Authoriza
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-2.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)

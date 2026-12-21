@@ -58,5 +58,5 @@ student@setX-cp:~$ kill 22500
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter06/Lab6-3.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
 

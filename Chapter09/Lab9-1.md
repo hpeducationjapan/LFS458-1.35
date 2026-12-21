@@ -188,5 +188,5 @@ configmap "colors" deleted
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-2.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
 
