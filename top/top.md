@@ -41,24 +41,24 @@
 [・課題10.3: CoreDNS を扱う](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-3.md)  
 [・課題10.4: ラベルを使用してリソースを管理します](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter10/Lab10-4.md)
 ## Chapter11 高度なトラフィック管理  
-[・Chapter11-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-1.md)  
-[・Chapter11-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-2.md)  
+[・課題11.1: Service Mesh](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-1.md)  
+[・課題11.2: Ingress Controller](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-2.md)  
+[・課題11.3: Gateway API](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter11/Lab11-3.md)  
 ## Chapter12 スケジューリング  
-[・Chapter12-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter12/Lab12-1.md)  
-[・Chapter12-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter12/Lab12-2.md)  
+[・課題12.1: ラベルを使用したPodの割り当て](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter12/Lab12-1.md)  
+[・課題12.2: Taints を使用した Pod のデプロイを制御する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter12/Lab12-2.md)  
 ## Chapter13 ロギングとトラブルシューティング  
-[・Chapter13-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-1.md)  
-[・Chapter13-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-2.md)  
-[・Chapter13-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-3.md)  
+[・課題13.1: ログファイルの場所の確認](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-1.md)  
+[・課題13.2: ログ出力の表示](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-2.md)  
+[・課題13.3: Headlamp（モダン Kubernetes UI）のインストール](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter13/Lab13-3.md)  
 ## Chapter14 カスタムリソース定義  
-[・Chapter14-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter14/Lab14-1.md)  
+[・課題14.1: カスタムリソース定義を作成する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter14/Lab14-1.md)  
 ## Chapter15 セキュリティ  
-[・Chapter15-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-1.md)  
-[・Chapter15-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-2.md)  
-[・Chapter15-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-3.md)  
+[・課題15.1: TLS の操作](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-1.md)  
+[・課題15.2: 認証と認可](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-2.md)  
+[・課題15.3: Admission Controllers](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter15/Lab15-3.md)  
 ## Chapter16 高可用性  
-[・Chapter16-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-1.md)  
-[・Chapter16-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-2.md)  
+[・課題16.1: 高可用性セットアップガイドライン](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter16/Lab16-1.md)  
 
 
 # Kubernates Administration Lab
