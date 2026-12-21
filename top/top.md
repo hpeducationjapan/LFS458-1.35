@@ -4,15 +4,15 @@
 ## Chapter02 Kubernetes の基本
 [・課題2.1: オンラインリソースの確認](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter02/Lab2.md)  
 ## Chapter03 インストールと設定
-[・Chapter03-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
-[・Chapter03-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
-[・Chapter03-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-3.md)  
-[・Chapter03-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-4.md)  
-[・Chapter03-Lab5](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-5.md)  
+[・課題3.1: Kubernetes をインストールする](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
+[・課題3.2: クラスタを拡張する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-1.md)  
+[・課題3.3: クラスタセットアップを完了する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-3.md)  
+[・課題3.4: シンプルなアプリケーションをデプロイする](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-4.md)  
+[・課題3.5: クラスタの外からアクセスする](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/Lab3-5.md)  
 ## Chapter04 Kubernetes アーキテクチャ  
-[・Chapter04-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-1.md)  
-[・Chapter04-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-2.md)  
-[・Chapter04-Lab3](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-3.md)  
+[・課題4.1: 基本的なノードのメンテナンス](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-1.md)  
+[・課題4.2: CPU とメモリを制限する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-2.md)  
+[・課題4.3: 名前空間のリソース制限](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-3.md)  
 ## Chapter05 API とアクセス  
 [・Chapter05-Lab1](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-1.md)  
 [・Chapter05-Lab2](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter05/Lab5-2.md)  
