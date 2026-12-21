@@ -45,9 +45,7 @@ $  tar-xvf LFS458-JP_V1.35.2_SOLUTIONS.tar.xz
 
 コントロールプレーン (cp) とワーカーノードにログインします。対面のインストラクター主導のトレーニングに参加している場合、ノードの IP アドレスはインストラクターによって提供されます。SSH ターミナルを使用しているかPuTTYを使用しているかに応じて、アクセスするために.pemまたは.ppkキーを使用する必要があります。インストラクターはこれを提供します。  
 
-**1. 1 つ目のノードでターミナルセッションを開きます。**
-
-例えば、PuTTYまたはSSHセッション経由で最初のGCPノードに接続します。ユーザー名は表示されているもの(student) と異なる場合があります。ユーザーが存在しない場合は、非 root ユーザーを作成します。例で使用されているIPは、使用するIPと異なります。pem または ppk キーのアクセスモードを調整する必要があるかもしれません。この例は、Mac または Linux システムでモードを変更する方法を示しています。Windows も同様のプロセスがあるかもしれません。  
+**1. 最初のノードでターミナルセッションを開きます。例えば、PuTTYまたはSSHセッション経由で最初のGCPノードに接続します。ユーザー名は表示されているもの(student) と異なる場合があります。ユーザーが存在しない場合は、非 root ユーザーを作成します。例で使用されているIPは、使用するIPと異なります。pem または ppk キーのアクセスモードを調整する必要があるかもしれません。この例は、Mac または Linux システムでモードを変更する方法を示しています。Windows も同様のプロセスがあるかもしれません。** 
 ```
 [student@laptop ~]$ chmod 400 LFS458-JP.pem
 [student@laptop ~]$ ssh -i LFS458.pem student@35.226.100.87
@@ -63,7 +61,7 @@ Warning: Permanently added '35.226.100.87' (ECDSA) to the list of known hosts.
 
 **3. コマンドを入力することをお勧めします。PDF または e ラーニングを使用している場合は、コピーアンドペーストの代わりにコマンドを入力してください。コマンドを入力することで、コマンドと概念の両方を覚える可能性が高くなります。いくつかの例外があります。例えば、長いハッシュまたは出力がコピーするのが容易で、学習の機会を提供しない場合です。**
 
-**4. rootになり、システムを更新およびアップグレードします。いくつかの質問が聞かれるかもしれません。その場合、再起動を許可し、現在インストールされているローカルバージョンを保持してください。これはyesその後2です。**
+**4. rrootになり、システムを更新およびアップグレードします。いくつかの質問が聞かれるかもしれません。その場合、再起動を許可し、現在インストールされているローカルバージョンを保持してください。これはyesその後2です**
  
 ```
 student@setX-cp:~$ sudo -i
@@ -98,19 +96,9 @@ N: Some packages may have been kept back due to phasing.
 
 ```
 
-**5. nano(使い勝手の良いエディタ)、vim、emacs のようなテキストエディタをインストールします。いずれも使えますが、この演習で
-は vim を使います。**
-```
-root@setX-cp:~# apt-get install -y vim
+**5. コンテナ環境の主な選択肢はcontainerd、cri-o、および古いクラスタでは Docker です。containerd をクラスに勧めます。デプロイが簡単で、クラウドプロバイダーによって一般的に使用されているためです。注意してください。コンテナエンジンは 1 つだけインストールしてください。複数のエンジンがインストールされている場合、kubeadm の初期化プロセス検索パターンは現在 Docker を使用します。また、containerd 以外のエンジンは一部のコマンドで異なる出力を表示する可能性があることに注意してください。**
 
-< 省略>
-```
-
-**6.  コンテナ環境の主な選択肢はcontainerd、cri-o、および古いクラスタでは Docker です。containerd をクラスに勧めます。デプロイが簡単で、クラウドプロバイダーによって一般的に使用されているためです。**
-
-コンテナエンジンは 1 つだけインストールしてください。複数のエンジンがインストールされている場合、kubeadm の初期化プロセス検索パターンは現在 Docker を使用します。また、containerd 以外のエンジンは一部のコマンドで異なる出力を表示する可能性があることに注意してください。    
-
-**7. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は削除できることに注意してください。**
+**6. 全ての依存関係を確保するため、いくつかのパッケージをインストール必要があります。バックスラッシュは必ずしも必要ではなく、一行で入力する場合は削除できることに注意してください。**
 ```
 root@setX-cp:~# apt install apt-transport-https tree \
 software-properties-common ca-certificates socat-y
@@ -118,19 +106,19 @@ software-properties-common ca-certificates socat-y
 < 省略 >
 ```
 
-**8. swap を無効化していない場合は、無効化してください。クラウドプロバイダーは、swap をイメージ内で無効化しています。**
+**7. まだ行われていない場合はスワップを無効にします。クラウドプロバイダーはイメージ上でスワップを無効にします。**
 ```
 root@setX-cp:~# swapoff -a
 ```
 
-**9. 今後のステップで使用できるようにモジュールをロードします。**
+**8. 今後のステップで使用できるようにモジュールをロードします。**
 ```
 root@setX-cp:~# modprobe overlay
 
 root@setX-cp:~# modprobe br_netfilter
 ```
 
-**10. 必要なトラフィックを許可するようにカーネルネットワークを更新します。シェルが大なり記号 (>) を追加して、キャリッジリターン後にコマンドが続くことを示すことに注意してください。**
+**9. 必要なトラフィックを許可するようにカーネルネットワークを更新します。シェルが大なり記号 (>) を追加して、キャリッジリターン後にコマンドが続くことを示すことに注意してください。**
 ```
 root@setX-cp:~# cat << EOF | tee /etc/sysctl.d/kubernetes.conf
 net.bridge.bridge-nf-call-ip6tables = 1
@@ -143,7 +131,7 @@ net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 ```
 
-**11. 変更が現在のカーネルでも使用されていることを確認します。**
+**10. 変更が現在のカーネルでも使用されていることを確認します。**
 ```
 root@setX-cp:~# sysctl --system
 
@@ -158,11 +146,11 @@ kernel.kptr_restrict = 1
 < 省略 >
 ```
 
-**12. ソフトウェアをインストールするために必要なキーをインストールします。**
+**11. ソフトウェアをインストールするために必要なキーをインストールします。**
 ```
 root@setX-cp:~# sudo mkdir -p /etc/apt/keyrings
-root@setX-cp:~# curl-fsSL https://download.docker.com/linux/ubuntu/gpg \
-| gpg--dearmor-o /etc/apt/keyrings/docker.gpg
+root@setX-cp:~# curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+| gpg--dearmor -o /etc/apt/keyrings/docker.gpg
 
 root@setX-cp:~# echo \
 "deb [arch=$(dpkg--print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
@@ -171,11 +159,11 @@ $(lsb_release-cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/
 
 ```
 
-**13. containerd ソフトウェアをインストールします**
+**12. containerd ソフトウェアをインストールします**
 ```
-root@setX-cp:~# apt-get update && apt-get install containerd.io-y
+root@setX-cp:~# apt-get update && apt-get install containerd.io -y
 root@setX-cp:~# containerd config default | tee /etc/containerd/config.toml
-root@setX-cp:~# sed-e 's/SystemdCgroup = false/SystemdCgroup = true/g'-i /etc/containerd/config.toml
+root@setX-cp:~# sed -e 's/SystemdCgroup = false/SystemdCgroup = true/g' -i /etc/containerd/config.toml
 root@setX-cp:~# systemctl restart containerd
 
 Reading package lists... Done
@@ -185,14 +173,14 @@ The following packages were automatically installed and are no longer required:
 < 省略 >
 ```
 
-**14. Kubernetes パッケージリポジトリの公開署名キーをダウンロードします。**
+**13. Kubernetes パッケージリポジトリの公開署名キーをダウンロードします。**
 ```
-root@setX-cp:˜# curl-fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key \
-| sudo gpg--dearmor-o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+root@setX-cp:˜# curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key \
+| sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 
 ```
 
-**15.  適切なKubernetes apt リポジトリを追加します。このリポジトリは Kubernetes 1.34 のみのパッケージを持っていることに注意してください。他の Kubernetes マイナーバージョンの場合は、URL の Kubernetes マイナーバージョンを希望のマイナーバージョンに変更する必要があります。**
+**14.  適切なKubernetes apt リポジトリを追加します。このリポジトリは Kubernetes 1.34 のみのパッケージを持っていることに注意してください。他の Kubernetes マイナーバージョンの場合は、URL の Kubernetes マイナーバージョンを希望のマイナーバージョンに変更する必要があります。**
 ```
 root@setX-cp:˜# echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
 https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" \
@@ -204,14 +192,14 @@ https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 
 ```  
 
-**16. 新しいリポジトリで更新します。これにより、更新されたリポジトリ情報がダウンロードされます。**
+**15. 新しいリポジトリで更新します。これにより、更新されたリポジトリ情報がダウンロードされます。**
 ```
 root@setX-cp:~# apt-get update
 
 < 省略>
 ```
 
-**17. Kubernetes ソフトウェアをインストールします。定期的なリリースがあり、最新のものはコマンドラインで等号とバージョン情報を省略することで使用できます。歴史的に、新しいバージョンには多くの変更があり、バグが発生する可能性が高いです。その結果、インストールするソフトウェアを最近ですが安定したバージョンに保持します。後のラボではクラスタを新しいバージョンに更新します。**
+**16. Kubernetes ソフトウェアをインストールします。定期的なリリースがあり、最新のものはコマンドラインで等号とバージョン情報を省略することで使用できます。歴史的に、新しいバージョンには多くの変更があり、バグが発生する可能性が高いです。その結果、インストールするソフトウェアを最近ですが安定したバージョンに保持します。後のラボではクラスタを新しいバージョンに更新します。**
 
 ```
 root@setX-cp:~# apt-get install-y kubeadm=1.34.2-1.1 kubelet=1.34.2-1.1 kubectl=1.34.2-1.1
@@ -226,7 +214,7 @@ kubeadm set on hold.
 kubectl set on hold.
 ```
 
-**18. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
+**17. コントロールプレーンサーバのプライマリインターフェイスのIP アドレスを探します。**
 
 以下の例ではens4インターフェースと IPは10.128.0.3です。お客様の IP アドレスは異なる可能性があります。IP アドレスを確認する 2 つの方法があります。  
     
@@ -248,7 +236,7 @@ valid_lft forever preferred_lft forever
 ....  
 ```
 
-**19. コントロールプレーン(cp) サーバーのローカル DNS エイリアスを追加します。/etc/hostsファイルを編集し、上記の IP アドレスを追加してk8scpという名前を割り当てます。**
+**18. コントロールプレーン(cp) サーバーのローカル DNS エイリアスを追加します。/etc/hostsファイルを編集し、上記の IP アドレスを追加してk8scpという名前を割り当てます。**
 ```
 root@setX-cp:~# vim /etc/hosts
 
@@ -258,7 +246,7 @@ root@setX-cp:~# vim /etc/hosts
 ....
 ```
 
-**20.  クラスタの設定ファイルを作成します。**
+**19.  クラスタの設定ファイルを作成します。**
 
 いくつかのオプションを含めることができますが、それらは containerd、Docker、cri-o で異なります。コースの tarball に含まれているファイルを使用してください。クラスタが初期化された後、使用される他のデフォルト値を確認します。将来のラボでロードバランサーをデプロイするときにネットワーク証明書が機能し続けるため、IP ではなく/etc/hostsに追加したノードエイリアスを使用してください。ファイルはすでにコースの tarball に含まれており、変更は必要ありません。    
 
@@ -273,7 +261,7 @@ root@setX-cp:˜# vim kubeadm-config.yaml
 [kubeadm-config.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/labfiles/kubeadm-config.yaml)
  
 
-**21. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
+**20. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
 
 。ソフトウェアが成熟するにつれて出力が変わることを期待してください。最後に、非root ユーザーとして実行する設定の指示があります。トークンも記載されています。この情報は後でkubeadm token list コマンドで見つけることができます。出力はまた、クラスタへのPodネットワークを作成するように指示します。これが次のステップになります。ネットワークの設定を渡します。Cilium は設定ファイルに持っています。注意してください: 出力は、以下の演習ステップで完了する複数のコマンドをリストします。   
 ```
@@ -305,7 +293,7 @@ kubeadm join k8scp:6443 --token vapzqi.et2p9zbkzk29wwth \
 ,→ sha256:f62bf97d4fba6876e4c3ff645df3fca969c06169dee3865aab9d0bca8ec9f8cd
 ```
 
-**22. 前の出力の最後の指示で示唆されているように、非ルートユーザーにクラスタへの管理者レベルのアクセスを許可します。コピーされた後の設定ファイルを簡単に見て、権限を修正します。**
+**21. 前の出力の最後の指示で示唆されているように、非ルートユーザーにクラスタへの管理者レベルのアクセスを許可します。コピーされた後の設定ファイルを簡単に見て、権限を修正します。**
 ```
 root@setX-cp:~# exit
 logout
@@ -322,7 +310,7 @@ clusters:
 < 省略>
 ```
 
-**23. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を
+**22. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を
 考慮する必要があります。クラスタごとに1つのPodネットワークのみを使用できます。ただし、Multus CNI プロジェクトはこ
 れを変更しようとしています。**
 
@@ -353,7 +341,7 @@ configmap/cilium-config created
 < 省略> 
 ```
 
-**24. 多くのオブジェクトは短い名前を持っていますが、kubectl コマンドは入力するのに多くの時間を要する可能性があります。bashオートコンプリートを有効にします。**
+**23. 多くのオブジェクトは短い名前を持っていますが、kubectl コマンドは入力するのに多くの時間を要する可能性があります。bashオートコンプリートを有効にします。**
 
 現在のシェルに設定を追加することから始めます。次に、$HOME/.bashrcファイルを更新して永続的にします。bash-completion パッケージがインストールされていることを確認してください。インストールされていない場合、シェル補完が機能するためにログアウトしてからログインします。  
 ```
@@ -365,7 +353,7 @@ student@setX-cp:~$ source <(kubectl completion bash)
 student@setX-cp:~$ echo "source <(kubectl completion bash)" >> ~/.bashrc
 ```
 
-**25. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
+**24. もう一度Node をdescribe するコマンドを実行し、自動補完が有効であることを確認しましょう。**
 
 サブコマンドの最初の3 文字を入力してからTab キーを押します。自動補完はdefault namespace を想定します。別のnamespace で自動補完を使用するためには、最初にnamespace を入力しましょう。Tab を何度も押すと、可能な値のリストが表示されます。必要な名前が使用できるまで入力を続けます。まず現在のノードを確認し(あなたのノード名はcpで始まっていないかもしれません)、次にkube-system 内のPod を確認しましょう。  
 もしPod 一覧の代わりに -bash: _get_comp_words_by_ref: command not found のようなエラーが表示されたら、前の手順に戻って、必要なソフトウェアをインストールし、ログアウトしてからログインし直します。  
@@ -374,14 +362,14 @@ student@setX-cp:~$ kubectl des<Tab> n<Tab><Tab> cp<Tab>
 student@setX-cp:~$ kubectl -n kube-s<Tab> g<Tab> po<Tab>
 ```
 
-**26. kubectl ヘルプコマンドを確認してください。出力はコマンドから省略されています。ヘルプトピックを確認する時間を取ってください。**
+**25. kubectl ヘルプコマンドを確認してください。出力はコマンドから省略されています。ヘルプトピックを確認する時間を取ってください。**
 ```
 student@setX-cp:~$ kubectl help
 
 student@setX-cp:~$ kubectl help create
 ```
 
-**27. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
+**26. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
 ```
 student@setX-cp:~$ sudo kubeadm config print init-defaults
 
