@@ -30,7 +30,6 @@
 [・課題8.1: Helm とチャートでの作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-1.md)  
 [・課題8.2: Horizontal Pod Autoscaler (HPA)](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-2.md)  
 [・課題8.3: Kustomize での作業](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-3.md)  
-[・Chapter08-Lab4](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter08/Lab8-4.md)  
 ## Chapter09 ボリュームとデータ  
 [・課題9.1: ConfigMap を作成する](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-1.md)  
 [・課題9.2: 永続NFSボリューム(PV)の作成](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter09/Lab9-2.md)  
