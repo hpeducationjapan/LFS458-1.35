@@ -482,4 +482,4 @@ set0-worker Ready  <none>        71m  v1.35.2
 
 [Next](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter04/Lab4-2.md)
 
-[Top](https://github.com/hpeducationjapan/LFS458-1.35/tree/main?ref_type=heads)
+[Top](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/top/top.md)
