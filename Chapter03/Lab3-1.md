@@ -256,14 +256,12 @@ root@setX-cp:˜#  cp /home/student/LFS458-JP/SOLUTIONS/s_03/kubeadm-config.yaml 
 root@setX-cp:˜# vim kubeadm-config.yaml
 
 ```
-![chap3-13](/uploads/7efb310bcd620702d72c87d488af3b83/chap3-13.png){width=900 height=203}
+![chap3-1](./pic/Chap3-1.png)
 
-[kubeadm-config.yaml](https://github.com/hpeducationjapan/LFS458-1.35/blob/main/Chapter03/labfiles/kubeadm-config.yaml)
+[kubeadm-config.yaml](./labfiles/kubeadm-config.yaml)
  
 
-**20. コントロールプレーンノードを初期化し、出力内容を一行ずつ読みましょう。**
-
-。ソフトウェアが成熟するにつれて出力が変わることを期待してください。最後に、非root ユーザーとして実行する設定の指示があります。トークンも記載されています。この情報は後でkubeadm token list コマンドで見つけることができます。出力はまた、クラスタへのPodネットワークを作成するように指示します。これが次のステップになります。ネットワークの設定を渡します。Cilium は設定ファイルに持っています。注意してください: 出力は、以下の演習ステップで完了する複数のコマンドをリストします。   
+**20. cp を初期化します。出力をスキャンします。ソフトウェアが成熟するにつれて出力が変わることを期待してください。最後に、非root ユーザーとして実行する設定の指示があります。トークンも記載されています。この情報は後でkubeadm token list コマンドで見つけることができます。出力はまた、クラスタへのPodネットワークを作成するように指示します。これが次のステップになります。ネットワークの設定を渡します。Cilium は設定ファイルに持っています。注意してください: 出力は、以下の演習ステップで完了する複数のコマンドをリストします。**
 ```
 root@setX-cp:~# kubeadm init--config=kubeadm-config.yaml--upload-certs--node-name=cp tee kubeadm-init.out 
 
@@ -310,24 +308,20 @@ clusters:
 < 省略>
 ```
 
-**22. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を
-考慮する必要があります。クラスタごとに1つのPodネットワークのみを使用できます。ただし、Multus CNI プロジェクトはこ
-れを変更しようとしています。**
+**22. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を考慮する必要があります。クラスタごとに1つのPodネットワークのみを使用できます。ただし、Multus CNI プロジェクトはこれを変更しようとしています。**
 
-ネットワークは、コンテナ間、Pod 間、Pod からサービス、および外部からサービスへの通信を許可する必要があります。ネットワ
-ークプラグインとしてCilium を使用します。これにより、コース内の後半でネットワークポリシーを使用できます。    
+ネットワークは、コンテナ間、Pod 間、Pod からサービス、および外部からサービスへの通信を許可する必要があります。ネットワークプラグインとしてCilium を使用します。これにより、コース内の後半でネットワークポリシーを使用できます。    <br>
 
-Cilium は通常、「cilium install」コマンドまたは「helm install」コマンドを使用してインストールされます。便利なため、
-以下のコマンドを使用してcilium-cni.yaml ファイルを生成しました。注: このボックスのコマンドを実行する必要はあり
-ません。参照用のみです。    
+Cilium は通常、「cilium install」コマンドまたは「helm install」コマンドを使用してインストールされます。便利なため、以下のコマンドを使用してcilium-cni.yaml ファイルを生成しました。注: このボックスのコマンドを実行する必要はありません。参照用のみです。    <br>
 
 $ helm repo add cilium https://helm.cilium.io/  
 $ helm repo update  
-$ helm template cilium cilium/cilium--version 1.19.1 \
---namespace kube-system > cilium.yaml  
+$ helm template cilium cilium/cilium--version 1.19.1 \  
+--namespace kube-system > cilium.yaml  <br>
+
 <br>
 
-以下のようにcilium-cni.yaml使ってインストールします。
+以下のようにcilium-cni.yaml使ってインストールします。  <br>
 
 ```
 student@setX-cp:~$ find $HOME -name cilium-cni.yaml
