@@ -310,16 +310,15 @@ clusters:
 
 **22. コンテナネットワーキングインターフェース (CNI) に使用する Pod ネットワークを決定するには、クラスタの予想される需要を考慮する必要があります。クラスタごとに1つのPodネットワークのみを使用できます。ただし、Multus CNI プロジェクトはこれを変更しようとしています。**
 
-ネットワークは、コンテナ間、Pod 間、Pod からサービス、および外部からサービスへの通信を許可する必要があります。ネットワークプラグインとしてCilium を使用します。これにより、コース内の後半でネットワークポリシーを使用できます。    <br>
+ネットワークは、コンテナ間、Pod 間、Pod からサービス、および外部からサービスへの通信を許可する必要があります。ネットワークプラグインとしてCilium を使用します。これにより、コース内の後半でネットワークポリシーを使用できます。
 
-Cilium は通常、「cilium install」コマンドまたは「helm install」コマンドを使用してインストールされます。便利なため、以下のコマンドを使用してcilium-cni.yaml ファイルを生成しました。注: このボックスのコマンドを実行する必要はありません。参照用のみです。    <br>
-
+Cilium は通常、「cilium install」コマンドまたは「helm install」コマンドを使用してインストールされます。便利なため、以下のコマンドを使用してcilium-cni.yaml ファイルを生成しました。注: このボックスのコマンドを実行する必要はありません。参照用のみです。
+```
 $ helm repo add cilium https://helm.cilium.io/  
 $ helm repo update  
 $ helm template cilium cilium/cilium--version 1.19.1 \  
 --namespace kube-system > cilium.yaml  <br>
-
-<br>
+```
 
 以下のようにcilium-cni.yaml使ってインストールします。  <br>
 
@@ -337,7 +336,7 @@ configmap/cilium-config created
 
 **23. 多くのオブジェクトは短い名前を持っていますが、kubectl コマンドは入力するのに多くの時間を要する可能性があります。bashオートコンプリートを有効にします。**
 
-現在のシェルに設定を追加することから始めます。次に、$HOME/.bashrcファイルを更新して永続的にします。bash-completion パッケージがインストールされていることを確認してください。インストールされていない場合、シェル補完が機能するためにログアウトしてからログインします。  
+現在のシェルに設定を追加することから始めます。次に、$HOME/.bashrcファイルを更新して永続的にします。bash-completion パッケージがインストールされていることを確認してください。インストールされていない場合、シェル補完が機能するためにログアウトしてからログインします。  <br>
 ```
 student@setX-cp:~$ sudo apt-get install bash-completion -y
 ```
@@ -363,7 +362,7 @@ student@setX-cp:~$ kubectl help
 student@setX-cp:~$ kubectl help create
 ```
 
-**26. クラスタを作成するときのkubeadm-config.yamlファイルに含まれている他の値を見てみましょう。**
+**26. クラスタを作成するときにkubeadm-config.yamlファイルに含めることができた他の値を表示します。**
 ```
 student@setX-cp:~$ sudo kubeadm config print init-defaults
 
