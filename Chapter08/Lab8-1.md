@@ -148,7 +148,7 @@ NAME    NAMESPACE       REVISION        UPDATED STATUS  CHART   APP VERSION
 
 **11. ダウンロードされたチャートを見つけます。ユーザーのホームディレクトリ下の圧縮tarball である必要があります。echo バージョンは多少異なる場合があります。**
 ```
-student@setX-cp:~$ find $HOME-name *echo*
+student@setX-cp:~$ find $HOME -name *echo*
 
 
 /home/student/.cache/helm/repository/echo-server-0.5.0.tgz
@@ -156,7 +156,7 @@ student@setX-cp:~$ find $HOME-name *echo*
 
 **12.  archiveディレクトリに移動して tarball を抽出します。中のファイルを見てください。**
 ```
-student@setX-cp:~$ cd $HOME/.cache/helm/repository ; tar-xvf echo-server-*
+student@setX-cp:~$ cd $HOME/.cache/helm/repository ; tar -xvf echo-server-*
 
 
 echo-server/Chart.yaml
@@ -176,7 +176,7 @@ student@setX-cp:~/.cache/helm/repository$ cat echo-server/values.yaml
 ```
 student@setX-cp:~$ helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
 
-student@setX-cp:~$ helm fetch metrics-server/metrics-server--untar
+student@setX-cp:~$ helm fetch metrics-server/metrics-server --untar
 
 student@setX-cp:~$ cd metrics-server/
 
@@ -212,7 +212,7 @@ student@setX-cp:~$ vim values.yaml
 
 **16. values.yamlファイルを使用してチャートをインストールします。出力を見て、Pod が実行していることを確認します。**
 ```
-student@setXcp:~$ helm install metrics-server .-n kube-system
+student@setXcp:~$ helm install metrics-server . -n kube-system
 
 
 NAME: metrics-server
@@ -229,7 +229,7 @@ NOTES:
 
 **17. インストールされたメトリックスサーバーが正しく機能しており、メトリクスを表示できることを確認します。**
 ```
-student@setX-cp:~$ kubectl get pods-n kube-system | grep metrics
+student@setX-cp:~$ kubectl get pods -n kube-system | grep metrics
 
 
 metrics-server-799f7ccf68-b9t8d 1/1 Running 0 2m38s
