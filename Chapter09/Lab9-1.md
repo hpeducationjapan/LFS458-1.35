@@ -76,7 +76,7 @@ student@setX-cp:~$ vim simpleshell.yaml
 
 **5. Pod を作成し、環境変数を表示します。パラメーターを表示した後、終了してPodを削除します。**
 ```
-student@setX-cp:~$ kubectl create-f simpleshell.yaml
+student@setX-cp:~$ kubectl create -f simpleshell.yaml
 
 pod/shell-demo created
 ```
