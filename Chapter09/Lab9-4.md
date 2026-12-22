@@ -401,7 +401,7 @@ NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           ST
 pvvol-1   1Gi        RWX            Delete           Failed   small/pvc-one                           20m
 ```
 
-**29. デプロイメント、pvc、および pv がすべて削除されていることを確認してください。**
+**29. pvを手動で削除します。デプロイメント、pvc、および pv がすべて削除されていることを確認してください。**
 ```
 student@setX-cp:~$ kubectl delete pv/pvvol-1
 
