@@ -72,7 +72,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 student@setX-cp:˜$ kubectl create -f pvc-sc.yaml
 
 
-persistentvolumeclaim/pvc-one created
+persistentvolumeclaim/pvc-two created
 ```
 ```
 student@setX-cp:˜$ kubectl get pv,pvc
@@ -122,11 +122,11 @@ student@setX-cp:˜$ ls -l /opt/sfw/default-pvc<Hit the Tab key>
 
 **11. pod と volume claim を削除してクリーンアップします。**
 ```
-student@setX-cp:˜$ kubectl delete pod/web-server pvc/pvc-one
+student@setX-cp:˜$ kubectl delete pod/web-server pvc/pvc-two
 
 
 pod "web-server" deleted
-persistentvolumeclaim "pvc-one" deleted
+persistentvolumeclaim "pvc-two" deleted
 ```
 
 
