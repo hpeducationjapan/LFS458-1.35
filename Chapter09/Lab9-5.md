@@ -114,7 +114,7 @@ student@setX-cp:˜$ kubectl cp index.html web-server:/usr/share/nginx/html
 
 **10. ファイルは nginx サーバーのデフォルトの場所にコピーされました。コンテナの一時的な読み書き可能層ではなく、PVを使用したため、ファイルはNFS サーバーに保存されます。**
 ```
-student@setX-cp:˜$ ls -l /opt/sfw/default-pvc-one-pvc-<Hit the Tab key>
+student@setX-cp:˜$ ls -l /opt/sfw/default-pvc<Hit the Tab key>
 
 
 -rw-rw-r-- 1 student student 37 Jan 8 13:08 index.html
