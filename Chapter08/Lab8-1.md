@@ -2,9 +2,8 @@
 
 **概要**
 
-helm は複雑な構成を簡単にデプロイできます。これはベンダーが複数パートのアプリケーションを1つのステップでデプロイするために役立つ可能性があります。Chartまたはテンプレートファイルを使用することで、必要なコンポーネントとそれらの関係が宣言されます。Tiller などのローカルエージェントは API を使用してあなたに代わってオブジェクトを作成します。効果的にはオーケストレーション用のオーケストレーションです。  <br>
-
-Helm をインストールする方法がいくつかあります。最新バージョンはソースコードからビルドする必要がある場合があります。最近の安定版をダウンロードします。インストール後、Chartをデプロイします。これにより、Kubernetes クラスタに MariaDBが構成されます。  <br>
+Helmを利用すると、複雑な構成を容易にデプロイできます。これは、ベンダーが複数の要素から成るアプリケーションを一度の操作でデプロイする際に非常に便利です。Helmでは「チャート」と呼ばれるテンプレートファイルを用いて、必要なコンポーネントとその相互関係を定義します。TillerのようなローカルエージェントがAPIを介して、ユーザーの代わりにオブジェクトを作成します。いわば、「オーケストレーションのためのオーケストレーション」と言えるでしょう。  <br>
+Helmのインストール方法にはいくつか種類があります。最新バージョンを利用する場合、ソースコードからビルドする必要があるかもしれません。ここでは、安定した比較的新しいバージョンをダウンロードして使用します。インストールが完了したら、チャートをデプロイして、クラスター上にMariaDBを構成します。  <br>
 <br>
  
 **[Helm のインストール]**
@@ -26,6 +25,7 @@ helm-v3.19.0-linux-amd64.tar.gz 100%[===================>] 17.18M--.-KB/s in 0.1
 ```
 student@setX-cp:~$ tar-xvf helm-v3.19.0-linux-amd64.tar.gz
 
+
 linux-amd64/
 linux-amd64/helm
 linux-amd64/README.md
@@ -41,6 +41,7 @@ student@setX-cp:~$  sudo cp linux-amd64/helm /usr/local/bin/helm
 **4.  Chartはアプリケーションをデプロイするためのファイルコレクションです。https://github.com/kubernetes/charts/tree/master/stableで入手可能な良い開始リポジトリがあります。ベンダーが提供する、または独自に作成できます。Helm ハブまたはMonocular のインスタンスで利用可能な安定したデータベースのChartsを現在検索します。リポジトリはしばしば変わるため、以下の出力は表示されるものと異なるかもしれません。**
 ```
 student@setX-cp:˜$ helm search hub database
+
 
 URL　
 　　^^IAPP VERSION　　^^ICHART VERSION　　^^IDESCRIPTION
@@ -65,10 +66,12 @@ https://artifacthub.io/packages/helm/cnieg/h2-d...^^I1.0.3
 ```
 student@setX-cp:~$ helm repo add ealenn https://ealenn.github.io/charts
 
+
 "ealenn" has been added to your repositories
 ```
 ```
 student@setX-cp:~$  helm repo update
+
 
 Hang tight while we grab the latest from your chart repositories...
 ...Successfully got an update from the "ealenn" chart repository
@@ -78,6 +81,7 @@ Update Complete. Happy Helming!
 **6. tester ツールをインストールします。--debug オプションは多くの出力を作成します。通常、出力はソフトウェアにアクセスする方法を示唆します。**
 ```
 student@setX-cp:~$ helm upgrade-i tester ealenn/echo-server--debug
+
 
 history.go:56: [debug] getting history for release tester
 Release "tester" does not exist. Installing it now.
@@ -97,6 +101,7 @@ NAME: tester
 ```
 student@setX-cp:~$  kubectl get svc
 
+
 NAME               TYPE      CLUSTER-IP   EXTERNAL-IP PORT(S) AGE
 kubernetes         ClusterIP 10.96.0.1    <none>      443/TCP 26h
 tester-echo-server ClusterIP 10.98.252.11 <none>      80/TCP  11m
@@ -104,6 +109,7 @@ tester-echo-server ClusterIP 10.98.252.11 <none>      80/TCP  11m
 ```
 ```
 student@setX-cp:~$ curl 10.98.252.11
+
 
 {"host":{"hostname":"10.98.252.11","ip":"::ffff:192.168.74.128","ips":
 []},"http":{"method":"GET","baseUrl":"","originalUrl":"/","protocol":
@@ -120,6 +126,7 @@ student@setX-cp:~$ curl 10.98.252.11
 ```
 student@setX-cp:~$  helm list
 
+
 NAME ^^INAMESPACE^^IREVISION^^IUPDATED
 STATUS ^^ICHART
 ^^IAPP VERSION
@@ -133,10 +140,12 @@ deployed^^Iecho-server-0.5.0^^I0.6.0
 ```
 student@setX-cp:~$ helm uninstall tester
 
+
 release "tester" uninstalled
 ```
 ```
 student@setX-cp:~$ helm list
+
 
 NAME^^INAMESPACE^^IREVISION^^IUPDATED^^ISTATUS^^ICHART^^IAPP VERSION
 ```
@@ -145,12 +154,14 @@ NAME^^INAMESPACE^^IREVISION^^IUPDATED^^ISTATUS^^ICHART^^IAPP VERSION
 ```
 student@setX-cp:~$ find $HOME-name *echo*
 
+
 /home/student/.cache/helm/repository/echo-server-0.5.0.tgz
 ```
 
 **12.  archiveディレクトリに移動して tarball を抽出します。中のファイルを見てください。**
 ```
 student@setX-cp:~$ cd $HOME/.cache/helm/repository ; tar-xvf echo-server-*
+
 
 echo-server/Chart.yaml
 echo-server/values.yaml
@@ -168,7 +179,9 @@ student@setX-cp:~/.cache/helm/repository$ cat echo-server/values.yaml
 **14. また、インストールに進む前に確認または変更するためにvalues ファイルをダウンロードできます。準備ができたら、別のリポジトリを追加し、Metrics Server チャートをダウンロードします。**
 ```
 student@setX-cp:~$ helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
+
 student@setX-cp:~$ helm fetch metrics-server/metrics-server--untar
+
 student@setX-cp:~$ cd metrics-server/
 
 ```
@@ -177,12 +190,14 @@ student@setX-cp:~$ cd metrics-server/
 ```
 student@setX-cp:~$ ls
 
+
 Chart.lock Chart.yaml README.md charts ci files templates
 values.schema.json values.yaml
 
 ```
 ```
 student@setX-cp:~$ less values.yaml
+
 
 # Default values for metrics-server.
 # This is a YAML-formatted file.
@@ -203,6 +218,7 @@ student@setX-cp:~$ vim values.yaml
 ```
 student@setXcp:~$ helm install metrics-server .-n kube-system
 
+
 NAME: metrics-server
 LAST DEPLOYED: Tue Oct 21 11:09:16 2025
 NAMESPACE: kube-system
@@ -219,11 +235,13 @@ NOTES:
 ```
 student@setX-cp:~$ kubectl get pods-n kube-system | grep metrics
 
+
 metrics-server-799f7ccf68-b9t8d 1/1 Running 0 2m38s
 
 ```
 ```
 student@setX-cp:~$ kubectl top nodes
+
 
 NAME        CPU(cores) CPU(%) MEMORY(bytes) MEMORY(%)
 set0-cp     202m       10%    1156Mi        14%
