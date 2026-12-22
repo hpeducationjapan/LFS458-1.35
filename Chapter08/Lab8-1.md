@@ -23,7 +23,7 @@ helm-v3.19.0-linux-amd64.tar.gz 100%[===================>] 17.18M--.-KB/s in 0.1
 
 **2.  ファイルを展開して解凍します。**
 ```
-student@setX-cp:~$ tar-xvf helm-v3.19.0-linux-amd64.tar.gz
+student@setX-cp:~$ tar -xvf helm-v3.19.0-linux-amd64.tar.gz
 
 
 linux-amd64/
