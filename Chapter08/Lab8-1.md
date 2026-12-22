@@ -10,7 +10,7 @@ Helmのインストール方法にはいくつか種類があります。最新�
 <br>
 <br>
 
-**1. コントロールプレーン ノードで wget を使用して圧縮された tar ファイルをダウンロードします。様々なバージョンはhttps://github.com/helm/helm/releases/で見つけることができます。**
+**1. コントロールプレーン ノードで wget を使用して圧縮された tar ファイルをダウンロードします。様々なバージョンは https\://github.com/helm/helm/releases/で見つけることができます。**
 
 ```
 student@setX-cp:~$ wget https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz
