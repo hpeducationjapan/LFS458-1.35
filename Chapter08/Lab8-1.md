@@ -174,17 +174,17 @@ student@setX-cp:~/.cache/helm/repository$ cat echo-server/values.yaml
 
 **14. また、インストールに進む前に確認または変更するためにvalues ファイルをダウンロードできます。準備ができたら、別のリポジトリを追加し、Metrics Server チャートをダウンロードします。**
 ```
-student@setX-cp:~$ helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
+student@setX-cp:~/.cache/helm/repository$ helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
 
-student@setX-cp:~$ helm fetch metrics-server/metrics-server --untar
+student@setX-cp:~/.cache/helm/repository$ helm fetch metrics-server/metrics-server --untar
 
-student@setX-cp:~$ cd metrics-server/
+student@setX-cp:~/.cache/helm/repository$ cd metrics-server/
 
 ```
 
 **15. チャートを見てみましょう。前のものと似ていることに気づくでしょう。:values.yaml: を読み進めます。デプロイする前に、values.yaml ファイルに変更を加えて–kubelet-insecure-tls 引数を含めます。**
 ```
-student@setX-cp:~$ ls
+student@setX-cp:~/.cache/helm/repository/metrics-server$ ls
 
 
 Chart.lock Chart.yaml README.md charts ci files templates
@@ -192,7 +192,7 @@ values.schema.json values.yaml
 
 ```
 ```
-student@setX-cp:~$ less values.yaml
+student@setX-cp:~/.cache/helm/repository/metrics-server$ less values.yaml
 
 
 # Default values for metrics-server.
@@ -205,7 +205,7 @@ repository: registry.k8s.io/metrics-server/metrics-server
 ```
 
 ```
-student@setX-cp:~$ vim values.yaml
+student@setX-cp:~/.cache/helm/repository/metrics-server$ vim values.yaml
 ```
 ![Chap8-1](./pic/Chap8-1.png)
 
@@ -213,7 +213,7 @@ student@setX-cp:~$ vim values.yaml
 
 **16. values.yamlファイルを使用してチャートをインストールします。出力を見て、Pod が実行していることを確認します。**
 ```
-student@setXcp:~$ helm install metrics-server . -n kube-system
+student@setXcp:~/.cache/helm/repository/metrics-server$ helm install metrics-server . -n kube-system
 
 
 NAME: metrics-server
@@ -230,14 +230,14 @@ NOTES:
 
 **17. インストールされたメトリックスサーバーが正しく機能しており、メトリクスを表示できることを確認します。**
 ```
-student@setX-cp:~$ kubectl get pods -n kube-system | grep metrics
+student@setX-cp:~/.cache/helm/repository/metrics-server$ kubectl get pods -n kube-system | grep metrics
 
 
 metrics-server-799f7ccf68-b9t8d 1/1 Running 0 2m38s
 
 ```
 ```
-student@setX-cp:~$ kubectl top nodes
+student@setX-cp:~/.cache/helm/repository/metrics-server$ kubectl top nodes
 
 
 NAME        CPU(cores) CPU(%) MEMORY(bytes) MEMORY(%)
@@ -245,6 +245,12 @@ set0-cp     202m       10%    1156Mi        14%
 set0-worker 41m        2%     717Mi         9%
 
 ```
+
+**18. Homeに戻っておきましょう。**
+```
+student@setX-cp:~/.cache/helm/repository/metrics-server$ cd ~
+```
+
 
 以上
 
