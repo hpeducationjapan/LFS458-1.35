@@ -38,7 +38,7 @@ student@setX-cp:~$  sudo cp linux-amd64/helm /usr/local/bin/helm
 
 ```
 
-**4.  Chartはアプリケーションをデプロイするためのファイルコレクションです。https://github.com/kubernetes/charts/tree/master/stableで入手可能な良い開始リポジトリがあります。ベンダーが提供する、または独自に作成できます。Helm ハブまたはMonocular のインスタンスで利用可能な安定したデータベースのChartsを現在検索します。リポジトリはしばしば変わるため、以下の出力は表示されるものと異なるかもしれません。**
+**4.  Chartはアプリケーションをデプロイするためのファイルコレクションです。<https://github.com/kubernetes/charts/tree/master/stable> で入手可能な良い開始リポジトリがあります。ベンダーが提供する、または独自に作成できます。Helm ハブまたはMonocular のインスタンスで利用可能な安定したデータベースのChartsを現在検索します。リポジトリはしばしば変わるため、以下の出力は表示されるものと異なるかもしれません。**
 ```
 student@setX-cp:˜$ helm search hub database
 
