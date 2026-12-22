@@ -54,7 +54,7 @@ No resource quota.
 No LimitRange resource.
 ```
 
-**4. small namespace で新しい pv と pvc を作成します。**
+**4. small namespace で新しい pv と pvc を作成します。（pvはクラスターワイドのリソースです）**
 ```
 student@setX-cp:~$ kubectl create -f PVol.yaml
 
