@@ -127,12 +127,8 @@ student@setX-cp:~$ curl 10.98.252.11
 student@setX-cp:~$  helm list
 
 
-NAME ^^INAMESPACE^^IREVISION^^IUPDATED
-STATUS ^^ICHART
-^^IAPP VERSION
-tester^^Idefault ^^I1
-^^I2025-10-19 13:42:38.262327888 +0000 UTC^^I
-deployed^^Iecho-server-0.5.0^^I0.6.0
+NAME    NAMESPACE       REVISION        UPDATED                                 STATUS          CHART                   APP VERSION
+tester  default         1               2026-12-22 11:39:49.647872206 +0900 JST deployed        echo-server-0.5.0       0.6.0
 
 ```
 
