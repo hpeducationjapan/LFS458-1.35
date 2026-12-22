@@ -209,7 +209,8 @@ student@setX-cp:~$ vim values.yaml
 ```
 ![Chap8-1](./pic/Chap8-1.png)
 
-[values.yaml](./labfiles/)
+[values.yaml](./labfiles/values.yaml)
+
 **16. values.yamlファイルを使用してチャートをインストールします。出力を見て、Pod が実行していることを確認します。**
 ```
 student@setXcp:~$ helm install metrics-server . -n kube-system
