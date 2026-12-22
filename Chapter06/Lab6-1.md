@@ -55,7 +55,7 @@ student@setX-cp:~$ curl https://k8scp:6443/api/v1 --header "Authorization: Beare
 < 省略>
 ```
 
-**5. 次に、namespace のリストを取得してみます。これはエラーを返すはずです。リクエストは systemserviceaccount: として表示されています。systemserviceacは、クラスタ内のすべてのnamespace を一覧表示するための RBAC 認可権限を持っていないのでエラーになります。**
+**5. 次に、namespace のリストを取得してみます。これはエラーを返すはずです。リクエストは systemserviceaccount: として表示されています。systemserviceacは、クラスタ内のすべてのnamespace を一覧表示するための RBAC 認可権限を持っていないのでエラーになります。RBACについてはセキュリティの章で取り扱います。**
 ```
 student@setX-cp:~$ curl https://k8scp:6443/api/v1/namespaces --header "Authorization: Bearer $token" -k
 
