@@ -279,7 +279,7 @@ sleepy-29939542   Complete   1/1           7s         2m8s
 sleepy-29939544   Complete   1/1           8s         8s  
 ```
 
-**5. Job が 10 秒以上続く場合は終了することを確認します。まず、sleep コマンドを編集して 30 秒実行してから、activeDeadlineSeconds: エントリをコンテナに追加します。**
+**5. Job が 10 秒以上続く場合は終了するように変更します。まず、sleep コマンドを編集して 30 秒実行としてから、activeDeadlineSeconds: エントリ 10秒をコンテナに追加します。**
 
 ```
 student@setX-cp:~$ vim cronjob.yaml
