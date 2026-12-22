@@ -14,7 +14,7 @@ student@setX-cp:~$ kubectl get sc
 No resources found
 ```
 
-**2. Storage Class が作成されていません。sc を作成する前に、プロビジョナーをデプロイする必要があります。Kubernetes には内部NFS プロビジョナーが含まれていません。NFSのStorageClass を作成するには、外部プロビジョナーを使用する必要があります。nfs プロビジョナーをデプロイしましょう。**
+**2. Storage Class が作成されていません。sc を作成する前に、プロビジョナーをデプロイする必要があります。Kubernetes には内部NFS プロビジョナーが含まれていません。NFSのStorageClass を作成するには、外部プロビジョナーを使用する必要があります。nfs プロビジョナーをデプロイしましょう。nfsサーバーのホスト名とディレクトリ設定に注意します。**
 
 ```
 student@setX-cp:˜$  helm repo add nfs-subdir-external-provisioner \
@@ -26,7 +26,7 @@ https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
 ```
 student@setX-cp:˜$ helm install nfs-subdir-external-provisioner \
 nfs-subdir-external-provisioner/nfs-subdir-external-provisioner \
---set nfs.server=cp \
+--set nfs.server=k8scp \
 --set nfs.path=/opt/sfw/
 
 
