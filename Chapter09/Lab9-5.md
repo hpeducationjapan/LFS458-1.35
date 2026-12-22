@@ -67,7 +67,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 [pcv-sc.yaml](./labfiles/pvc-sc.yaml)
 
 
-**6. 新しい pvc を作成して、動的ボリュームがプロビジョニングされていることを確認します。**
+**6. 新しい pvc を作成します。PVは作成されていません。pvcはPendingです。**
 ```
 student@setX-cp:˜$ kubectl create -f pvc-sc.yaml
 
@@ -78,12 +78,8 @@ persistentvolumeclaim/pvc-one created
 student@setX-cp:˜$ kubectl get pv,pvc
 
 
-NAME                                                      CAPACITY ACCESS MODES  RECLAIM POLICY STATUS CLAIM           STORAGECLASS REASON AGE
-persistentvolume/pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi    RWX           Delete         Bound  default/pvc-one nfs-client    
-       28s
-
-NAME                          STATUS VOLUME                                   CAPACITYACCESS MODES STORAGECLASS AGE
-persistentvolumeclaim/pvc-one Bound  pvc-71149612-33f1-4b18-916d-c67f79aca797 200Mi          RWX   nfs-client   28s
+NAME                            STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/pvc-two   Pending                                      nfs-client     <unset>                 98s
 ```
 
 **7. pvc を使用する新しい pod を作成します。**
