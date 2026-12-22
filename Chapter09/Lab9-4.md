@@ -316,9 +316,8 @@ student@setX-cp:~$ kubectl describe ns small
 ```
 student@setX-cp:~$ kubectl -n small get resourcequota
 
-
-NAME         CREATED AT
-storagequota 2026-03-19T04:10:02Z
+NAME           REQUEST                                                       LIMIT   AGE
+storagequota   persistentvolumeclaims: 1/10, requests.storage: 200Mi/500Mi           6m4s
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete resourcequota storagequota
