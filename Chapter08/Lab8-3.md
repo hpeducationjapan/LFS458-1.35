@@ -109,24 +109,19 @@ student@setX-cp:~$ tree myapp
 
 myapp
 |-- base
-|  
-|-- deployment.yaml
-|  
-|  
-|-- kustomization.yaml
-|-- service.yaml
+|   |-- deployment.yaml
+|   |-- kustomization.yaml
+|   |-- service.yaml
 |-- overlays
-|-- dev
-|  
-|-- deployment-patch.yaml
-|  
-|  
-|-- kustomization.yaml
-|-- service-patch.yaml
-|-- prod
-|-- deployment-patch.yaml
-|-- kustomization.yaml
-|-- service-patch.yaml
+    |-- dev
+    |   |-- deployment-patch.yaml
+    |   |-- kustomization.yaml
+    |   |-- service-patch.yaml
+    |-- prod
+        |-- deployment-patch.yaml
+        |-- kustomization.yaml
+        |-- service-patch.yaml
+        
 5 directories, 9 files
 ```
 
