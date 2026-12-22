@@ -10,6 +10,7 @@ StorageClasses は Kubernetes でストレージリソースのプロビジョ�
 ```
 student@setX-cp:~$ kubectl get sc
 
+
 No resources found
 ```
 
@@ -41,6 +42,7 @@ TEST SUITE: None
 ```
 student@setX-cp:˜$ kubectl get sc
 
+
 NAME         PROVISIONER                                   RECLAIMPOLICY     VOLUMEBINDINGMODE ALLOWVOLUMEEXPANSION AGE
 nfs-client   cluster.local/nfs-subdir-external-provisioner Delete            Immediate         true                 12m
 ```  
@@ -49,12 +51,14 @@ nfs-client   cluster.local/nfs-subdir-external-provisioner Delete            Imm
 ```
 student@setX-cp:˜$ kubectl get pv,pvc
 
+
 No resources found
 ```
 
 **5. 新しい pvc の YAML ファイルを作成します。**
 ```
 student@setX-cp:˜$ /home/student/LFS458-JP/SOLUTIONS/s_09/pvc-sc.yaml .
+
 student@setX-cp:˜$ vim pvc-sc.yaml
 ```
 
@@ -66,6 +70,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 **6. 新しい pvc を作成して、動的ボリュームがプロビジョニングされていることを確認します。**
 ```
 student@setX-cp:˜$ kubectl create -f pvc-sc.yaml
+
 
 persistentvolumeclaim/pvc-one created
 ```
@@ -97,6 +102,7 @@ student@setX-cp:˜$ vim pod-sc.yaml
 ```
 student@setX-cp:˜$ kubectl create -f pod-sc.yaml
 
+
 pod/web-server created
 ```
 
@@ -111,12 +117,14 @@ student@setX-cp:˜$ kubectl cp index.html web-server:/usr/share/nginx/html
 ```
 student@setX-cp:˜$ ls -l /opt/sfw/default-pvc-one-pvc-<Hit the Tab key>
 
+
 -rw-rw-r-- 1 student student 37 Jan 8 13:08 index.html
 ```
 
 **11. pod と volume claim を削除してクリーンアップします。**
 ```
 student@setX-cp:˜$ kubectl delete pod/web-server pvc/pvc-one
+
 
 pod "web-server" deleted
 persistentvolumeclaim "pvc-one" deleted
