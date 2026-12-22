@@ -67,7 +67,7 @@ student@setX-cp:˜$ vim pvc-sc.yaml
 [pcv-sc.yaml](./labfiles/pvc-sc.yaml)
 
 
-**6. 新しい pvc を作成します。PVは作成されていません。pvcはPendingです。**
+**6. 新しい pvc を作成します。pvは作成されていません。pvcはPendingです。**
 ```
 student@setX-cp:˜$ kubectl create -f pvc-sc.yaml
 
