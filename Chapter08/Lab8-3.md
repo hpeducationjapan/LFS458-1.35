@@ -64,7 +64,7 @@ myapp
 
 **4.  ベースディレクトリのマニフェストファイルの名前を変更します。**
 ```
-student@setX-cp:~$  cd myapp/base
+student@setX-cp:~$ cd myapp/base
 
 student@setX-cp:~/myapp/base$ for file in *.yaml-base; do mv "$file" "${file/-base/}"; done
 
