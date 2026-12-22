@@ -29,7 +29,7 @@ service/hpa-app created
 
 **4. デプロイメントが期待どおりに実行されていることを確認します。kubectl get コマンドは Deployment、ReplicaSet、Pods、およびService を表示します。各 Pod は、ワーカーノードの 1 つで Running である必要があり、スケジューリングとネットワークが成功したことを示しています。**
 ```
-student@setX-cp:~$ kubectl get deploy,rs,pods,svc-o wide
+student@setX-cp:~$ kubectl get deploy,rs,pods,svc -o wide
 
 
 NAME                    READY UP-TO-DATE AVAILABLE AGE  CONTAINERS IMAGES SELECTOR               
