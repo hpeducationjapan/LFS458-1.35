@@ -20,7 +20,8 @@ student@setX-cp:~$ vim hpa-deploy.yaml
 
 **3.  Deploymentを作成します。**
 ```
-student@setX-cp:~$ kubectl create-f hpa-deploy.yaml
+student@setX-cp:~$ kubectl create -f hpa-deploy.yaml
+
 
 deployment.apps/hpa-app created
 service/hpa-app created
@@ -49,11 +50,12 @@ service/kubernetes ClusterIP 10.96.0.1     <none>      443/TCP 20m  <none>
 **5.  HPA リソースを作成する前に、--dry-run=client フラグを使用して YAML ファイルを生成できます。これは、実際の変更を行わずにKubernetes が作成することをプレビューするための安全で強力な方法です。生成された YAML はバージョン管理することもカスタマイズすることもできます。**
 ```
 student@setX-cp:~$  kubectl autoscale deployment hpa-app \
---cpu=50%--min=2--max=10 \
---dry-run=client-o yaml > hpa.yaml
+--cpu=50% --min=2 --max=10 \
+--dry-run=client -o yaml > hpa.yaml
 ```
 ```
 student@setX-cp:~$ cat hpa.yaml
+
 
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -64,7 +66,7 @@ kind: HorizontalPodAutoscaler
 
 **6. HPA 定義を適用し、クラスタによって追跡されていることを確認します。HPA リストにエントリが即座に表示されますが、TARGETS 列は負荷が検出されるまで 0% のままです。**
 ```
-student@setX-cp:˜$  kubectl apply-f hpa.yaml
+student@setX-cp:˜$  kubectl apply -f hpa.yaml
 
 student@setX-cp:~$ kubectl get hpa
 
@@ -81,7 +83,7 @@ hpa-app Deployment/hpa-app cpu: 20%/50% 2       10      2        33s
 **7. 別のターミナルで、siege ツールを使用してデプロイメント hpa-app のサービスへの同時 HTTP トラフィックをシミュレートします。各リクエストはコンテナ内で CPU 作業をトリガーし、CPU 利用率がスパイクします。HPA メトリクスが安定化し、スケーリングをトリガーするために、テストを数分実行します。**
 ```
 student@setX-cp:~$ sudo apt-get update && sudo apt-get install-y siege
-student@setX-cp:~$ siege-q-c 5-t 2m http://10.107.208.86
+student@setX-cp:~$ siege -q -c 5 -t 2m http://10.107.208.86
 
 
 New configuration template added to /home/student/.siege
@@ -102,7 +104,7 @@ HPA コントローラーは 15 秒ごとにメトリクスをポーリングし
 
 **9. Pods を動的にスケーリングしているのを監視することもできます。新しい Pods は両方のノード間に分散され、スケジューラーがワークロードをバランスしていることを確認します。**
 ```
-student@setX-cp:~$ watch kubectl get pods-o wide
+student@setX-cp:~$ watch kubectl get pods -o wide
 
 
 NAME                     READY STATUS  RESTARTS AGE NODE
@@ -134,7 +136,7 @@ hpa-app Deployment/hpa-app cpu: 20%/50% 2       10      10       7m20s
 
 **12. 最後に、クラスタを他のラボのために解放するリソースをクリーンアップします。**
 ```
-student@setX-cp:~$ kubectl delete-f hpa.yaml-f hpa-deploy.yaml
+student@setX-cp:~$ kubectl delete -f hpa.yaml -f hpa-deploy.yaml
 
 
 horizontalpodautoscaler.autoscaling "hpa-app" deleted from default namespace
