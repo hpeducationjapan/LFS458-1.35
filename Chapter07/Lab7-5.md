@@ -182,6 +182,7 @@ student@setX-cp:~$ kubectl get ds ds-one -o yaml > ds2.yaml
 ```
 student@setX-cp:~$ vim ds2.yaml
 
+
 ....  
 name: ds-two  
 ....  
@@ -195,10 +196,12 @@ name: ds-two
 ```
 student@setX-cp:~$ kubectl create -f ds2.yaml
 
+
 daemonset.apps/ds-two created
 ```
 ```
 student@setX-cp:~$ kubectl get pod
+
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-qc72k   1/1     Running   0          28m  
@@ -209,12 +212,14 @@ ds-two-kzp9g   1/1     Running   0          5m
 ```
 student@setX-cp:~$ kubectl describe pod ds-two-10khc |grep Image:
 
+
 Image: nginx:1.22.1 
 ```
 
 **16. 設定ファイルを編集して、イメージを 1.26-alpine などの新しいバージョンに設定します。**
 ```
 student@setX-cp:~$ kubectl edit ds ds-two
+
 
 ....  
   - image: nginx:1.26.1-alpine  
@@ -225,6 +230,7 @@ student@setX-cp:~$ kubectl edit ds ds-two
 ```
 student@setX-cp:~$ kubectl get ds ds-two
 
+
 NAME     DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
 ds-two   2         2         2       2            2           <none>          10m
 ```
@@ -232,6 +238,7 @@ ds-two   2         2         2       2            2           <none>          10
 **18. 次に Pod の経過時間 (AGE) を表示します。2 つはDaemonSetよりも大幅に経過時間が短いはずです。また、ローリング更新の性質上、一方のPodがもう一方より数秒遅れて終了・再作成されるため、両者の時間差が数秒生じます。**
 ```
 student@setX-cp:~$ kubectl get pod
+
 
 NAME           READY   STATUS    RESTARTS   AGE
 ds-one-qc72k   1/1     Running   0          36m  
@@ -244,6 +251,7 @@ ds-two-8lx7k   1/1     Running   0          32s
 ```
 student@setX-cp:~$ kubectl describe pod ds-two-8lx7k |grep Image:
 
+
 Image: nginx:1.26.1-alpine
 ```
 
@@ -251,10 +259,12 @@ Image: nginx:1.26.1-alpine
 ```
 student@setX-cp:~$ kubectl rollout status ds ds-two
 
+
 daemon set "ds-two" successfully rolled out 
 ```
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-two 
+
 
 daemonsets "ds-two"  
 REVISION  CHANGE-CAUSE
@@ -267,6 +277,7 @@ REVISION  CHANGE-CAUSE
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-two --revision=2
 
+
 ...  
 Image: nginx:1.26.1-alpine 
 ```
@@ -274,6 +285,7 @@ Image: nginx:1.26.1-alpine
 **22.  DaemonSets を削除してシステムをクリーンアップします。**
 ```
 student@setX-cp:~$ kubectl delete ds ds-one ds-two
+
 
 daemonset.apps "ds-one" deleted  
 daemonset.apps "ds-two" deleted
