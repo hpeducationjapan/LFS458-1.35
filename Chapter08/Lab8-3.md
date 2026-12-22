@@ -26,6 +26,12 @@ student@setX-cp:~$  tree myapp
 
 
 myapp
+tqq base
+mqq overlays
+    tqq dev
+    mqq prod
+
+myapp
 |--base
 |-- overlays
 |-- dev
