@@ -143,7 +143,7 @@ release "tester" uninstalled
 student@setX-cp:~$ helm list
 
 
-NAME^^INAMESPACE^^IREVISION^^IUPDATED^^ISTATUS^^ICHART^^IAPP VERSION
+NAME    NAMESPACE       REVISION        UPDATED STATUS  CHART   APP VERSION
 ```
 
 **11. ダウンロードされたチャートを見つけます。ユーザーのホームディレクトリ下の圧縮tarball である必要があります。echo バージョンは多少異なる場合があります。**
