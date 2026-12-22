@@ -30,7 +30,7 @@ student@setX-cp:~$ echo blue > favorite
 student@setX-cp:~$ kubectl create configmap colors \
 --from-literal=text=black \
 --from-file=./favorite \
---from-file=./primar
+--from-file=./primary/
 
 configmap/colors created
 ```
