@@ -57,7 +57,7 @@ No resources found
 
 **5. 新しい pvc の YAML ファイルを作成します。**
 ```
-student@setX-cp:˜$ /home/student/LFS458-JP/SOLUTIONS/s_09/pvc-sc.yaml .
+student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_09/pvc-sc.yaml .
 
 student@setX-cp:˜$ vim pvc-sc.yaml
 ```
