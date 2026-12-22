@@ -9,6 +9,7 @@
 
 **2. 測定可能なCPUリソースを消費する軽量のWebアプリケーションをデプロイします。イメージ registry.k8s.io/hpa-exampleは、各リクエストで CPU 作業を実行する小さな HTTP サーバーです。resources.requests と resources.limits を明示的に設定することで、HPA が監視するCPU 境界を定義します。10m（10 ミリコア）の制限により、小さな負荷でも注目すべきスケーリングイベントがトリガーされます。**
 ```
+※ home に戻っておきます。
 student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_08/hpa-deploy.yaml .
 
 student@setX-cp:~$ vim hpa-deploy.yaml
