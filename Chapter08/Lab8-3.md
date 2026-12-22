@@ -26,16 +26,10 @@ student@setX-cp:~$  tree myapp
 
 
 myapp
-tqq base
-mqq overlays
-    tqq dev
-    mqq prod
-
-myapp
 |--base
 |-- overlays
-|-- dev
-|-- prod
+    |-- dev
+    |-- prod
 ```
 
 **3.  Solutions ディレクトリから適切なリソース yaml ファイルを上記で作成されたディレクトリ構造にコピーします。**
