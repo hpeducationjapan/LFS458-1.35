@@ -65,7 +65,9 @@ myapp
 **4.  ベースディレクトリのマニフェストファイルの名前を変更します。**
 ```
 student@setX-cp:~$  cd myapp/base
+
 student@setX-cp:~/myapp/base$ for file in *.yaml-base; do mv "$file" "${file/-base/}"; done
+
 student@setX-cp:~/myapp/base$ ls *.yaml
 
 
@@ -76,7 +78,9 @@ deployment.yaml kustomization.yaml service.yaml
 **5.  overlays/dev ディレクトリのマニフェストファイルの名前を変更します。**
 ```
 student@setX-cp:~/myapp/base$ cd ../overlays/dev/
+
 student@setX-cp:~/myapp/overlays/dev$ for file in *.yaml-dev; do mv "$file" "${file/-dev/}"; done
+
 student@setX-cp:~/myapp/overlays/dev$ ls *.yaml
 
 
@@ -87,7 +91,9 @@ deployment-patch.yaml kustomization.yaml service-patch.yaml
 **6. overlays/prod ディレクトリのマニフェストファイルの名前を変更します。**
 ```
 student@setX-cp:~/myapp/overlays/dev$ cd ../prod
+
 student@setX-cp:~/myapp/overlays/prod$ for file in *.yaml-prod; do mv "$file" "${file/-prod/}"; done
+
 student@setX-cp:~/myapp/overlays/prod$ ls *.yaml
 
 
@@ -97,6 +103,7 @@ deployment-patch.yaml kustomization.yaml service-patch.yaml
 **7. ファイルとディレクトリ構造が以下の出力と一致することを確認します。**
 ```
 student@setX-cp:~/myapp/overlays/prod$ cd
+
 student@setX-cp:~$ tree myapp
 
 
@@ -136,7 +143,9 @@ student@setX-cp:~$ vim myapp/base/kustomization.yaml
 **9. 構成をビルドして、クラスタに適用する前に出力をプレビューします。ベースリソース設定は基礎として使用され、特定の環境向けにビルドするときに環境固有の変更が適用されます。**
 ```
 student@setX-cp:~$ kubectl kustomize myapp/base
+
 student@setX-cp:~$ kubectl kustomize myapp/overlays/dev
+
 student@setX-cp:~$ kubectl kustomize myapp/overlays/prod
 
 ```
@@ -173,6 +182,7 @@ replicaset.apps/lf-myapp-5b68c7d779 1       1       1     3m23s
 ```
 student@setX-cp:~$ kubectl apply -k myapp/overlays/dev/
 
+
 service/dev-lf-myapp created
 deployment.apps/dev-lf-myapp created
 ```
@@ -182,6 +192,7 @@ deployment.apps/dev-lf-myapp created
 **14. リソースを削除してクリーンアップします。**
 ```
 student@setX-cp:~$ kubectl delete -k myapp/overlays/dev/
+
 
 service "dev-lf-myapp" deleted from default namespace
 deployment.apps "dev-lf-myapp" deleted from default namespace
