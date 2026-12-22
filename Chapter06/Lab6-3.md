@@ -163,7 +163,7 @@ student@setX-cp:~$ vim job.yaml
 [job.yaml](./labfiles/job-3.yaml)
 
 
-**12. Job を削除して再度作成します。15 秒間実行してから、通常は 2/5 で、それ以上完了することなく経過時間だけが増え続けるはずです。**
+**12. Job を削除して再度作成します。15 秒間実行してから、通常は 2/5か3/5 で、それ以上完了することなく経過時間だけが増え続けるはずです。**
 ```
 student@setX-cp:~$ kubectl delete jobs.batch sleepy
 
