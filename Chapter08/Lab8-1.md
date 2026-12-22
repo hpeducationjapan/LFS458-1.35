@@ -80,7 +80,7 @@ Update Complete. Happy Helming!
 
 **6. tester ツールをインストールします。--debug オプションは多くの出力を作成します。通常、出力はソフトウェアにアクセスする方法を示唆します。**
 ```
-student@setX-cp:~$ helm upgrade -i tester ealenn/echo-server--debug
+student@setX-cp:~$ helm upgrade -i tester ealenn/echo-server --debug
 
 
 history.go:56: [debug] getting history for release tester
