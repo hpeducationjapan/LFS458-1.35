@@ -392,7 +392,7 @@ student@setX-cp:~$ kubectl -n small delete pvc/pvc-one
 persistentvolumeclaim "pvc-one" deleted
 ```
 
-**28. 永続ボリュームが存在するかどうかを表示します。削除の試みが表示されます。もっと詳しく見ると、エラーが NFS 用のdeleter volume plugin の欠如に関連していることがわかります。他のストレージプロトコルはプラグインを持っています。**
+**28. 永続ボリューム（Persistent Volume）が存在するか確認してください。削除が試みられたものの、失敗したことが確認できるはずです。詳細を確認すると、NFS用のボリューム削除プラグインが存在しないことがエラーの原因であるとわかります。他のストレージプロトコルには、こうしたプラグインが用意されています。**
 ```
 student@setX-cp:~$ kubectl -n small get pv
 
