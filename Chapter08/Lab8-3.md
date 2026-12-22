@@ -72,7 +72,7 @@ student@setX-cp:~/myapp/base$ ls *.yaml
 
 
 deployment.yaml kustomization.yaml service.yaml
-^^I
+
 ```
 
 **5.  overlays/dev ディレクトリのマニフェストファイルの名前を変更します。**
