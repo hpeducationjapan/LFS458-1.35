@@ -83,6 +83,7 @@ hpa-app Deployment/hpa-app cpu: 20%/50% 2       10      2        33s
 **7. 別のターミナルで、siege ツールを使用してデプロイメント hpa-app のサービスへの同時 HTTP トラフィックをシミュレートします。各リクエストはコンテナ内で CPU 作業をトリガーし、CPU 利用率がスパイクします。HPA メトリクスが安定化し、スケーリングをトリガーするために、テストを数分実行します。**
 ```
 student@setX-cp:~$ sudo apt-get update && sudo apt-get install-y siege
+
 student@setX-cp:~$ siege -q -c 5 -t 2m http://10.107.208.86
 
 
