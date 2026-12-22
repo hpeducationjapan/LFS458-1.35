@@ -314,7 +314,7 @@ student@setX-cp:~$ kubectl get cronjobs.batch
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     1        72s             94s
 ```
-ACTIVEが1のまま（Running時）であることに注目して下さい。  
+ACTIVEが1（Running時）であることに注目して下さい。  
 ```
 student@setX-cp:~$ kubectl get jobs
 
@@ -332,9 +332,8 @@ sleepy-29939550   Running   0/1           9s         9s
 student@setX-cp:~$ kubectl get cronjobs.batch
 
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
-sleepy   */2 * * * *   False     2        31s             2m53s  
-```
-ACTIVEが2である事に注目して下さい。  
+sleepy   */2 * * * *   False     1        31s             2m53s  
+```  
 
 **7. CronJob を削除してクリーンアップします。**
 ```
