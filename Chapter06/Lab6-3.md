@@ -304,8 +304,8 @@ cronjob.batch/sleepy created
 ```
 student@setX-cp:~$ kubectl get jobs
 
-NAME              STATUS   COMPLETIONS   DURATION   AGE
-sleepy-29939548   Failed   0/1           38s        38s
+NAME              STATUS          COMPLETIONS   DURATION   AGE
+sleepy-29965066   FailureTarget   0/1           31s        31s
 ```
 COMPLETIONS は 0/1 です。  
 ```
@@ -314,7 +314,7 @@ student@setX-cp:~$ kubectl get cronjobs.batch
 NAME     SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 sleepy   */2 * * * *   False     1        72s             94s
 ```
-ACTIVEが1のままであることに注目して下さい。  
+ACTIVEが1のまま（Running時）であることに注目して下さい。  
 ```
 student@setX-cp:~$ kubectl get jobs
 
