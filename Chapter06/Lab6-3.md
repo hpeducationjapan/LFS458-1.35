@@ -234,7 +234,7 @@ student@setX-cp:˜$ cp /home/student/LFS458-JP/SOLUTIONS/s_06/cronjob.yaml .
 ```
 student@setX-cp:~$ vim cronjob.yaml
 ```
-![chap6-8](./pic/Chap6-5.png)
+![chap6-5](./pic/Chap6-5.png)
 
 [cronjob.yaml](./labfiles/cronjob.yaml)
 
