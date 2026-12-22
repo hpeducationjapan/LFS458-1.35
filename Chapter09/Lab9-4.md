@@ -6,15 +6,18 @@
 ```
 student@setX-cp:~$ kubectl delete deploy nginx-nfs
 
+
 deployment.apps "nginx-nfs" deleted
 ```
 ```
 student@setX-cp:~$ kubectl delete pvc pvc-one
 
+
 persistentvolumeclaim "pvc-one" deleted
 ```
 ```
 student@setX-cp:~$ kubectl delete pv pvvol-1
+
 
 persistentvolume "pvvol-1" deleted
 ```
@@ -34,10 +37,12 @@ student@setX-cp:~$ vim storage-quota.yaml
 ```
 student@setX-cp:~$ kubectl create namespace small
 
+
 namespace/small created
 ```
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 Name:         small
 Labels:       <none>
@@ -53,10 +58,12 @@ No LimitRange resource.
 ```
 student@setX-cp:~$ kubectl create -f PVol.yaml
 
+
 persistentvolume/pvvol-1 created
 ```
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
+
 
 persistentvolumeclaim/pvc-one created
 ```
@@ -65,12 +72,14 @@ persistentvolumeclaim/pvc-one created
 ```
 student@setX-cp:~$ kubectl -n small create -f storage-quota.yaml
 
+
 resourcequota/storagequota created
 ```
 
 **6. small namespace にクォータがあることを確認します。出力を上記の同じコマンドと比較します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 Name:         small
 Labels:       <none>
@@ -98,12 +107,14 @@ student@setX-cp:~$ vim nfs-pod.yaml
 ```
 student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
 
+
 deployment.apps/nginx-nfs created
 ```
 
 **9. デプロイメントに実行中のPod があるかどうかを判断します。**
 ```
 student@setX-cp:~$ kubectl -n small get deploy
+
 
 NAME        READY   UP-TO-DATE   AVAILABLE   AGE
 nginx-nfs   1/1     1            1           43s
@@ -118,6 +129,7 @@ student@setX-cp:~$ kubectl -n small describe deploy nginx-nfs
 ```
 student@setX-cp:~$ kubectl -n small get pod
 
+
 NAME                         READY   STATUS    RESTARTS   AGE
 nginx-nfs-2854978848-g3khf   1/1     Running   0          37s  
 ```
@@ -125,6 +137,7 @@ nginx-nfs-2854978848-g3khf   1/1     Running   0          37s
 **11. Pod が実行中で、マウントされた NFS ボリュームを使用していることを確認します。namespace を最初に渡すと、Tab は Pod名を自動補完します。**
 ```
 student@setX-cp:~$ kubectl -n small describe pod nginx-nfs-2854978848-g3khf
+
 
 Name:         nginx-nfs-2854978848-g3khf
 Namespace:    small
@@ -137,6 +150,7 @@ Namespace:    small
 **12. namespace のクォータ使用量を表示します。**
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 < 省略>  
 Resource Quotas
@@ -153,12 +167,14 @@ No resource limits.
 ```
 student@setX-cp:~$ sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
 
+
 300+0 records in  
 300+0 records out  
 314572800 bytes (315 MB, 300 MiB) copied, 0.196794 s, 1.6 GB/s
 ```
 ```
 student@setX-cp:~$ kubectl describe ns small  
+
 
 < 省略>  
 Resource Quotas
@@ -172,6 +188,7 @@ Resource Quotas
 ```
 student@setX-cp:~$ du -h /opt/
 
+
 301M     /opt/sfw  
 41M      /opt/cni/bin  
 41M      /opt/cni  
@@ -182,11 +199,13 @@ student@setX-cp:~$ du -h /opt/
 ```
 student@setX-cp:~$ kubectl -n small get deploy
 
+
 NAME        READY   UP-TO-DATE   AVAILABLE   AGE
 nginx-nfs   1/1     1            1           11m
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
+
 
 deployment.apps "nginx-nfs" deleted 
 ```
@@ -194,6 +213,7 @@ deployment.apps "nginx-nfs" deleted
 **15. Pod がシャットダウンした後、namespace のリソース使用状況をもう一度表示します。Pod がシャットダウンされたときにストレージがクリーンアップされなかったことに注意してください。**
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 < 省略>  
 Resource Quotas
@@ -208,16 +228,19 @@ Resource Quotas
 ```
 student@setX-cp:~$ kubectl -n small get pvc
 
+
 NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 pvc-one   Bound    pvvol-1   1Gi        RWX                           19m
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete pvc pvc-one
 
+
 persistentvolumeclaim "pvc-one" deleted
 ```
 ```
 student@setX-cp:~$ kubectl -n small get pv
+
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM           STORAGECLASS   REASON   AGE
 pvvol-1   1Gi        RWX            Retain           Released   small/pvc-one                           44m
@@ -234,15 +257,18 @@ student@setX-cp:~$ kubectl get pv/pvvol-1 -o yaml
 ```
 student@setX-cp:~$ kubectl delete pv/pvvol-1
 
+
 persistentvolume "pvvol-1" deleted
 ```
 ```
 student@setX-cp:~$ grep Retain PVol.yaml
 
+
 persistentVolumeReclaimPolicy: Retain
 ```
 ```
 student@setX-cp:~$ kubectl create -f PVol.yaml
+
 
 persistentvolume "pvvol-1" created
 ```
@@ -251,10 +277,12 @@ persistentvolume "pvvol-1" created
 ```
 student@setX-cp:~$ kubectl patch pv pvvol-1 -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
 
+
 persistentvolume/pvvol-1 patched
 ```
 ```
 student@setX-cp:~$ kubectl get pv/pvvol-1
+
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
 pvvol-1   1Gi        RWX            Delete           Available                                   2m
@@ -264,6 +292,7 @@ pvvol-1   1Gi        RWX            Delete           Available                  
 ```
 student@setX-cp:~$ kubectl describe ns small
 
+
 ....  
  requests.storage        0     500Mi
 ```
@@ -272,10 +301,12 @@ student@setX-cp:~$ kubectl describe ns small
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 
+
 persistentvolumeclaim/pvc-one created
 ```
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 ....  
  requests.storage        200Mi  500Mi
@@ -285,11 +316,13 @@ student@setX-cp:~$ kubectl describe ns small
 ```
 student@setX-cp:~$ kubectl -n small get resourcequota
 
+
 NAME         CREATED AT
 storagequota 2026-03-19T04:10:02Z
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete resourcequota storagequota
+
 
 resourcequota "storagequota" deleted
 ```
@@ -307,10 +340,12 @@ student@setX-cp:~$ vim storage-quota.yaml
 ```
 student@setX-cp:~$ kubectl -n small create -f storage-quota.yaml
 
+
 resourcequota/storagequota created
 ```
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 ....
  persistentvolumeclaims  1      10
@@ -323,10 +358,12 @@ No resource limits.
 ```
 student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
 
+
 deployment.apps/nginx-nfs created
 ```
 ```
 student@setX-cp:~$ kubectl -n small describe deploy/nginx-nfs
+
 
 Name:                   nginx-nfs
 Namespace:              small
@@ -337,6 +374,7 @@ Namespace:              small
 ```
 student@setX-cp:~$ kubectl -n small get po
 
+
 NAME                         READY   STATUS    RESTARTS   AGE
 nginx-nfs-2854978848-vb6bh   1/1     Running   0          58s  
 ```
@@ -345,10 +383,12 @@ nginx-nfs-2854978848-vb6bh   1/1     Running   0          58s
 ```
 student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
 
+
 deployment.apps "nginx-nfs" deleted
 ```
 ```
 student@setX-cp:~$ kubectl -n small delete pvc/pvc-one
+
 
 persistentvolumeclaim "pvc-one" deleted
 ```
@@ -357,6 +397,7 @@ persistentvolumeclaim "pvc-one" deleted
 ```
 student@setX-cp:~$ kubectl -n small get pv
 
+
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           STORAGECLASS   REASON   AGE
 pvvol-1   1Gi        RWX            Delete           Failed   small/pvc-one                           20m
 ```
@@ -364,6 +405,7 @@ pvvol-1   1Gi        RWX            Delete           Failed   small/pvc-one     
 **29. デプロイメント、pvc、および pv がすべて削除されていることを確認してください。**
 ```
 student@setX-cp:~$ kubectl delete pv/pvvol-1
+
 
 persistentvolume "pvvol-1" deleted
 ```
@@ -384,12 +426,14 @@ Recycle リクレームポリシーが廃止予定であることを認識して
 ```
 student@setX-cp:~$ kubectl -n small create -f low-resource-range.yaml
 
+
 limitrange/low-resource-range created
 ```
 
 **32. namespace の設定を表示します。クォータとリソース制限の両方が表示される必要があります。**
 ```
 student@setX-cp:~$ kubectl describe ns small
+
 
 < 省略>  
 Resource Limits
@@ -403,12 +447,14 @@ Resource Limits
 ```
 student@setX-cp:~$ kubectl -n small create -f PVol.yaml
 
+
 ※Warningが出ますが作成されます。
 Warning: spec.persistentVolumeReclaimPolicy: The Recycle reclaim policy is deprecated. Instead, the recommended approach is to use dynamic provisioning.
 persistentvolume/pvvol-1 created
 ```
 ```
 student@setX-cp:~$ kubectl get pv
+
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      ...
 pvvol-1   1Gi        RWX            Recycle          Available   ...
@@ -417,6 +463,7 @@ pvvol-1   1Gi        RWX            Recycle          Available   ...
 **34. PersistentVolumeClaim を再度作成しようとします。リクエストが拒否されます。これは、定義された storage quota を超えているためです。これは、指定されたstorage request に基づいて適用されます。**
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
+
 
 Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumeclaims "pvc-one" is forbidden: exceeded quota: storagequota, requested: requests.storage=200Mi, used: requests.storage=0, limited: requests.storage=100Mi
 ```
@@ -432,10 +479,12 @@ student@setX-cp:~$ kubectl -n small edit resourcequota
 ```
 student@setX-cp:~$ kubectl -n small create -f pvc.yaml
 
+
 persistentvolumeclaim/pvc-one created
 ```
 ```
 student@setX-cp:~$ kubectl -n small create -f nfs-pod.yaml
+
 
 deployment.apps/nginx-nfs created
 ```
@@ -444,6 +493,7 @@ deployment.apps/nginx-nfs created
 ```
 student@setX-cp:~$ kubectl describe ns small
 
+
 < 省略>
 ```
 
@@ -451,16 +501,19 @@ student@setX-cp:~$ kubectl describe ns small
 ```
 student@setX-cp:~$ kubectl -n small delete deploy nginx-nfs
 
+
 deployment.apps "nginx-nfs" deleted
 ```
 ```
 student@setX-cp:~$ kubectl -n small get pvc
+
 
 NAME      STATUS   VOLUME    CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 pvc-one   Bound    pvvol-1   1Gi        RWX                           7m
 ```
 ```
 student@setX-cp:~$ kubectl -n small get pv
+
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM           ...          
 pvvol-1   1Gi        RWX            Recycle          Bound    small/pvc-one   ...
@@ -470,10 +523,12 @@ pvvol-1   1Gi        RWX            Recycle          Bound    small/pvc-one   ..
 ```
 student@setX-cp:~$ kubectl -n small delete pvc pvc-one
 
+
 persistentvolumeclaim "pvc-one" deleted
 ```
 ```
 student@setX-cp:~$ kubectl -n small get pv
+
 
 NAME      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORA...
 pvvol-1   1Gi        RWX            Recycle          Available                ...
@@ -482,6 +537,7 @@ pvvol-1   1Gi        RWX            Recycle          Available                ..
 **40. pv とこのラボの際に作成されたその他のリソースをすべて削除します。**
 ```
 student@setX-cp:~$ kubectl delete pv pvvol-1
+
 
 persistentvolume "pvvol-1" deleted
 ```
