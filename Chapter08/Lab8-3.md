@@ -35,31 +35,30 @@ myapp
 **3.  Solutions ディレクトリから適切なリソース yaml ファイルを上記で作成されたディレクトリ構造にコピーします。**
 ```
 student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_08/*.yaml-base myapp/base/
+
 student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_08/*.yaml-dev myapp/overlays/dev
+
 student@setX-cp:~$ cp /home/student/LFS458-JP/SOLUTIONS/s_08/*.yaml-prod myapp/overlays/prod
+
 student@setX-cp:~$ tree myapp
 
 
 myapp
 |-- base
-|  
-|-- deployment.yaml-base
-|  
-|  
-|-- kustomization.yaml-base
-|-- service.yaml-base
+|   |
+|   |-- deployment.yaml-base
+|   |-- kustomization.yaml-base
+|   |-- service.yaml-base
 |-- overlays
-|-- dev
-|  
-|-- deployment-patch.yaml-dev
-|  
-|  
-|-- kustomization.yaml-dev
-|-- service-patch.yaml-dev
-|-- prod
-|-- deployment-patch.yaml-prod
-|-- kustomization.yaml-prod
-|-- service-patch.yaml-prod
+    |-- dev
+    |   |-- deployment-patch.yaml-dev
+    |   |-- kustomization.yaml-dev
+    |   |-- service-patch.yaml-dev
+    |-- prod
+        |-- deployment-patch.yaml-prod
+        |-- kustomization.yaml-prod
+        |-- service-patch.yaml-prod
+
 5 directories, 9 files
 ```
 
