@@ -79,7 +79,7 @@ Image: nginx:1.22.1
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-one
 
-daemonsets "ds-one"
+daemonset.apps/ds-one
 REVISION  CHANGE-CAUSE
 1         <none>
 2         <none>
@@ -89,7 +89,8 @@ REVISION  CHANGE-CAUSE
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-one --revision=1
 
-daemonsets "ds-one" with revision #1
+
+daemonset.apps/ds-one with revision #1
 Pod Template:
   Labels:       system=DaemonSetOne
   Containers:
@@ -104,6 +105,7 @@ Pod Template:
 ```
 student@setX-cp:~$ kubectl rollout history ds ds-one --revision=2
 
+
 ....
 Image: nginx:1.26.1-alpine
 .....
@@ -113,10 +115,12 @@ Image: nginx:1.26.1-alpine
 ```
 student@setX-cp:~$ kubectl rollout undo ds ds-one --to-revision=1
 
+
 daemonset.apps/ds-one rolled back 
 ```
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-xc86w |grep Image:
+
 
 Image: nginx:1.26.1-alpine 
 ```
@@ -125,10 +129,12 @@ Image: nginx:1.26.1-alpine
 ```
 student@setX-cp:~$ kubectl delete pod ds-one-xc86w
 
+
 pod "ds-one-xc86w" deleted
 ```
 ```
 student@setX-cp:~$ kubectl get pod
+
 
 NAME           READY   STATUS      RESTARTS   AGE
 ds-one-qc72k   1/1     Running     0          10s  
@@ -138,6 +144,7 @@ ds-one-z31r4   1/1     Running     0          28m
 ```
 student@setX-cp:~$ kubectl describe pod ds-one-qc72k |grep Image:
 
+
 Image: nginx:1.22.1
 ```
 
@@ -145,12 +152,14 @@ Image: nginx:1.22.1
 ```
 student@setX-cp:~$ kubectl describe ds |grep Image:
 
+
 Image: nginx:1.22.1
 ```
 
 **12. DaemonSet の現在の設定を YAML 出力で表示します。updateStrategy:とtype:を探します**
 ```
 student@setX-cp:~$ kubectl get ds ds-one -o yaml
+
 
 apiVersion: apps/v1
 kind: DaemonSet
