@@ -127,6 +127,7 @@ NAME    REFERENCE          TARGETS      MINPODS MAXPODS REPLICAS AGE
 hpa-app Deployment/hpa-app cpu: 20%/50% 2       10      10       7m20s
 ```
 デプロイメントは最終的にアイドルの状態で2つのPodに安定化します。  <br>
+<br>
 
 **11. トラブルシューティング時のヒント:**
 
