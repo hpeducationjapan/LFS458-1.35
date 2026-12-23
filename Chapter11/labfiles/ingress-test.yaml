@@ -11,7 +11,7 @@ spec:
               number: 80
         path: /
         pathType: ImplementationSpecific
-  - host: www.external.com
+  - host: www.example.com
     http:
       paths:
       - backend:
